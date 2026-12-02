@@ -10,6 +10,7 @@ import { SITE } from "@/data/site";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Button } from "@/components/ui/Button";
 import { ServiceVisualGallery } from "@/components/services/ServiceVisualGallery";
+import { ServiceSubcategoriesAccordion } from "@/components/services/ServiceSubcategoriesAccordion";
 import { ServiceProcessTimeline } from "@/components/services/ServiceProcessTimeline";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { ClosingBand } from "@/components/sections/ClosingBand";
@@ -190,86 +191,12 @@ export default async function ServiceDetailPage({
         </div>
       </section>
 
-      {/* 03 · Sub-Categories We Work Within */}
-      <section className="border-t border-[#111111]/10 dark:border-white/10 bg-white dark:bg-[#111111] py-16 lg:py-24 transition-colors duration-200">
-        <div className="intent-container space-y-12">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div className="space-y-4 max-w-2xl">
-              <SectionEyebrow>Sub-categories</SectionEyebrow>
-              <h2 className="type-h2 text-[#111111] dark:text-white">
-                Where we focus within{" "}
-                <span className="font-editorial font-normal">
-                  {service.shortName.toLowerCase()}.
-                </span>
-              </h2>
-              <p className="type-p2 text-[#52504C] dark:text-[#A3A09A]">
-                {config.subcategoriesIntro}
-              </p>
-            </div>
-          </div>
-
-          <div className="grid gap-4 md:grid-cols-2">
-            {config.subcategories.map((sub) => {
-              const cardBody = (
-                <div className="flex h-full flex-col justify-between gap-6">
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="tabular-nums text-[13px] font-semibold text-[#F24E1E]">
-                        {sub.index}
-                      </span>
-                      {sub.href && (
-                        <span className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[#52504C] dark:text-[#FFD1C2] group-hover:text-[#F24E1E] transition-colors">
-                          {sub.ctaLabel ?? "Explore"}
-                          <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </span>
-                      )}
-                    </div>
-                    <h3 className="type-h3 text-[#111111] dark:text-white">
-                      {sub.title}
-                    </h3>
-                    <p className="type-p2 text-[#52504C] dark:text-[#A3A09A]">
-                      {sub.summary}
-                    </p>
-                  </div>
-
-                  {/* Micro-deliverables per sub-category */}
-                  <div className="flex flex-wrap gap-1.5 border-t border-[#111111]/10 dark:border-white/10 pt-4">
-                    {sub.microDeliverables.map((item) => (
-                      <span
-                        key={item}
-                        className="inline-flex items-center rounded-full bg-[#F7F4F1] dark:bg-white/[0.08] px-3 py-1.5 text-[12px] font-medium text-[#111111] dark:text-white/90"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              );
-
-              if (sub.href) {
-                return (
-                  <Link
-                    key={sub.title}
-                    href={sub.href}
-                    className="group block rounded-[16px] border border-[#111111]/10 dark:border-white/10 bg-[#FAF9F7] dark:bg-[#1F1E1C] p-6 sm:p-8 transition-[border-color,transform] duration-200 hover:-translate-y-1 hover:border-[#F24E1E]/45"
-                  >
-                    {cardBody}
-                  </Link>
-                );
-              }
-
-              return (
-                <div
-                  key={sub.title}
-                  className="rounded-[16px] border border-[#111111]/10 dark:border-white/10 bg-[#FAF9F7] dark:bg-[#1F1E1C] p-6 sm:p-8"
-                >
-                  {cardBody}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      {/* 03 · Sub-Categories We Work Within (4-panel horizontal hover accordion with 90° vertical collapsed headings) */}
+      <ServiceSubcategoriesAccordion
+        serviceShortName={service.shortName}
+        intro={config.subcategoriesIntro}
+        subcategories={config.subcategories}
+      />
 
       {/* 04 · Expandable Visual Gallery + Fullscreen Lightbox */}
       <ServiceVisualGallery

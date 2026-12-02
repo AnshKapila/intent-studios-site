@@ -6,8 +6,9 @@ export interface ServiceSubcategory {
   title: string;
   summary: string;
   microDeliverables: string[];
-  href?: string;
-  ctaLabel?: string;
+  photo: LocalPhotoAsset;
+  href: string;
+  ctaLabel: string;
 }
 
 export interface ServiceGalleryItem {
@@ -72,6 +73,7 @@ export const SERVICE_PAGE_CONFIGS: Record<ServiceSlug, ServicePageConfig> = {
         summary:
           "Fast, editorial D2C storefronts engineered around mobile product discovery, clear storytelling, and frictionless add-to-cart flows.",
         microDeliverables: ["PDP Conversion UX", "Shopify / Headless Build", "Cart & Checkout Flow", "Mobile Speed Tuning"],
+        photo: PHOTOS.cosmeticBottle,
         href: "/services/website-design/ecommerce/",
         ctaLabel: "Explore E-commerce Sites",
       },
@@ -81,6 +83,7 @@ export const SERVICE_PAGE_CONFIGS: Record<ServiceSlug, ServicePageConfig> = {
         summary:
           "High-trust digital flagships for startups, studios, gyms, and service firms that turn warm traffic into booked discovery calls.",
         microDeliverables: ["Positioning Hierarchy", "Case Study Architecture", "Lead & Booking Flows", "CMS Setup"],
+        photo: PHOTOS.studioNotebook,
         href: "/services/website-design/business/",
         ctaLabel: "Explore Business Sites",
       },
@@ -90,6 +93,9 @@ export const SERVICE_PAGE_CONFIGS: Record<ServiceSlug, ServicePageConfig> = {
         summary:
           "Focused, message-matched campaign and launch pages built to capture paid and social traffic without leaking clicks.",
         microDeliverables: ["Offer Framing", "Above-the-Fold Testing", "Fast Static Delivery", "Analytics Events"],
+        photo: PHOTOS.darkLightTunnel,
+        href: "/work/?service=website-design",
+        ctaLabel: "See Landing Page Work",
       },
       {
         index: "04",
@@ -97,6 +103,9 @@ export const SERVICE_PAGE_CONFIGS: Record<ServiceSlug, ServicePageConfig> = {
         summary:
           "Structured content hubs and resource libraries your marketing team can publish and scale without breaking design consistency.",
         microDeliverables: ["Structured Schemas", "SEO Canonicals & Sitemaps", "Reusable Page Blocks", "Team Handover"],
+        photo: PHOTOS.stackedBooks,
+        href: "/contact/",
+        ctaLabel: "Discuss CMS Architecture",
       },
     ],
     galleryIntro:
@@ -237,27 +246,39 @@ export const SERVICE_PAGE_CONFIGS: Record<ServiceSlug, ServicePageConfig> = {
         summary:
           "Data-dense dashboards, operational workflows, and multi-role tools designed for speed, legibility, and zero cognitive clutter.",
         microDeliverables: ["Information Architecture", "Dashboard & Table UX", "Empty & Error States", "Responsive Web App UI"],
+        photo: PHOTOS.darkLightTunnel,
+        href: "/work/?service=product-design",
+        ctaLabel: "See SaaS UI Work",
       },
       {
         index: "02",
-        title: "Mobile App Design (iOS & Android)",
+        title: "Mobile App Design",
         summary:
           "Thumb-friendly consumer and wellness apps with tactile micro-interactions, clear habit loops, and effortless navigation.",
         microDeliverables: ["Native Navigation Patterns", "Gesture & Motion Specs", "App Store Preview Screens", "Dark + Light Modes"],
+        photo: PHOTOS.sunlitLamp,
+        href: "/work/?service=product-design",
+        ctaLabel: "See Mobile App Work",
       },
       {
         index: "03",
-        title: "Design Systems & Token Libraries",
+        title: "Design Systems & Tokens",
         summary:
           "Three-layer token architectures and documented Figma + code component libraries so your engineering team ships twice as fast.",
         microDeliverables: ["Primitive → Component Tokens", "Accessible Component States", "Figma Auto-Layout Kit", "Dev Handoff Specs"],
+        photo: PHOTOS.scatteredCard,
+        href: "/contact/",
+        ctaLabel: "Build a Design System",
       },
       {
         index: "04",
-        title: "Onboarding & Activation Flows",
+        title: "Onboarding & Activation",
         summary:
           "Fixing the critical first 3 minutes so new signups experience your product’s core value instead of dropping off.",
         microDeliverables: ["Drop-off UX Audit", "Guided Setup Flows", "Interactive Clickable Prototype", "Usability Validation"],
+        photo: PHOTOS.studioNotebook,
+        href: "/contact/",
+        ctaLabel: "Audit Your Onboarding",
       },
     ],
     galleryIntro:
@@ -398,27 +419,39 @@ export const SERVICE_PAGE_CONFIGS: Record<ServiceSlug, ServicePageConfig> = {
         summary:
           "Distinct, geometric wordmarks and brand symbols engineered to stay razor-sharp from 16px app favicons to physical signage.",
         microDeliverables: ["Primary Wordmark", "Brand Icon / Monogram", "Clearspace & Lockups", "Vector Master Pack"],
+        photo: PHOTOS.paperEdgesDark,
+        href: "/work/?service=brand-identity",
+        ctaLabel: "See Identity Work",
       },
       {
         index: "02",
-        title: "Typography & Color Architecture",
+        title: "Typography & Color Systems",
         summary:
           "Intentional font pairings and high-contrast Light/Dark color systems that make your brand recognizable even without the logo.",
         microDeliverables: ["Display + UI Font Pairing", "Hex / RGB / CMYK Tokens", "Contrast & Usage Rules", "Editorial Accent System"],
+        photo: PHOTOS.scatteredCard,
+        href: "/work/?service=brand-identity",
+        ctaLabel: "Explore Brand Systems",
       },
       {
         index: "03",
-        title: "Packaging & Physical Collateral",
+        title: "Packaging & Print Collateral",
         summary:
           "Tactile unboxing, label hierarchy, and print materials for D2C and hospitality brands that earn shelf presence and social shares.",
         microDeliverables: ["Primary Packaging Layout", "Print-Ready Dielines", "Unboxing Inserts", "Material & Finish Specs"],
+        photo: PHOTOS.cosmeticBottle,
+        href: "/who-we-help/d2c-brands/",
+        ctaLabel: "Explore D2C Playbook",
       },
       {
         index: "04",
-        title: "Brand Guidelines & Digital Decks",
+        title: "Brand Guidelines & Decks",
         summary:
           "A practical, living brand book and modular pitch/social templates so anyone on your team can stay strictly on-brand.",
         microDeliverables: ["Comprehensive Brand Book", "Pitch Deck Templates", "Social & Banner Frames", "Do’s & Don’ts Playbook"],
+        photo: PHOTOS.stackedBooks,
+        href: "/contact/",
+        ctaLabel: "Scope Your Brand Book",
       },
     ],
     galleryIntro:
@@ -559,27 +592,39 @@ export const SERVICE_PAGE_CONFIGS: Record<ServiceSlug, ServicePageConfig> = {
         summary:
           "Photorealistic, art-directed product environments and hero stills indistinguishable from physical studio photography.",
         microDeliverables: ["Hero Product Stills", "Lifestyle Environment Scenes", "Consistent Lighting & Grade", "Web & Ad Aspect Ratios"],
+        photo: PHOTOS.cosmeticBottle,
+        href: "/work/?service=content-social",
+        ctaLabel: "See Product Visuals",
       },
       {
         index: "02",
-        title: "Social Media Visual Systems",
+        title: "Social Visual Systems",
         summary:
           "Cohesive Instagram and LinkedIn grid architectures, carousel frameworks, and editorial templates that connect attention back to your offer.",
         microDeliverables: ["Carousel Design System", "Feed Grid Architecture", "Story & Reel Covers", "Editable Figma Templates"],
+        photo: PHOTOS.sunlitLamp,
+        href: "/work/?service=content-social",
+        ctaLabel: "See Social Systems",
       },
       {
         index: "03",
-        title: "Product Launch Campaign Kits",
+        title: "Launch Campaign Kits",
         summary:
           "End-to-end visual suites for new SKU drops, funding announcements, or rebrands — synced across web, email, and paid ads.",
         microDeliverables: ["Launch Key Visuals", "Paid Ad Creative Variations", "Email Header Graphics", "Press & Deck Visuals"],
+        photo: PHOTOS.fitnessGym,
+        href: "/contact/",
+        ctaLabel: "Plan a Launch Kit",
       },
       {
         index: "04",
-        title: "Art Direction & Color Grading",
+        title: "Art Direction & Grading",
         summary:
           "Unifying mismatched product photos, UGC, and brand imagery into one unmistakable, studio-grade aesthetic.",
         microDeliverables: ["Visual Style Guide", "Custom Color LUT / Grade", "Retouching & Compositing", "Quality Control Checklist"],
+        photo: PHOTOS.coffeePourWarm,
+        href: "/contact/",
+        ctaLabel: "Book Art Direction",
       },
     ],
     galleryIntro:

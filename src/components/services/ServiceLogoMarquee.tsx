@@ -113,7 +113,7 @@ function ToolIconSvg({
             fill="#FFFFFF"
             fontSize="9.5"
             fontWeight="700"
-            fontFamily="Inter, system-ui, sans-serif"
+            fontFamily="var(--font-sans)"
           >
             TS
           </text>
@@ -170,7 +170,7 @@ function ToolIconSvg({
             fill={color}
             fontSize="9.5"
             fontWeight="700"
-            fontFamily="Inter, system-ui, sans-serif"
+            fontFamily="var(--font-sans)"
           >
             {icon === "illustrator"
               ? "Ai"

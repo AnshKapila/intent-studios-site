@@ -8,14 +8,14 @@ import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
 interface ServiceContactFormProps {
-  defaultServiceSlug: ServiceSlug;
+  defaultServiceSlug?: ServiceSlug;
 }
 
 /**
  * Cobalt-inspired 2-column end-of-page Contact Band adapted to Intent Studios DESIGN.md:
  * - No Budget field
  * - Interactive multi-service dropdown allowing users to choose & add multiple services
- * - Pre-selects the current service page automatically
+ * - Pre-selects the current service page automatically when provided
  */
 export function ServiceContactForm({
   defaultServiceSlug,
@@ -23,9 +23,9 @@ export function ServiceContactForm({
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
-  const [selectedServices, setSelectedServices] = useState<ServiceSlug[]>([
-    defaultServiceSlug,
-  ]);
+  const [selectedServices, setSelectedServices] = useState<ServiceSlug[]>(
+    defaultServiceSlug ? [defaultServiceSlug] : ["website-design"]
+  );
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);

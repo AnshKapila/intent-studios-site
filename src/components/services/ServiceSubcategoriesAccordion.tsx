@@ -13,19 +13,21 @@ interface ServiceSubcategoriesAccordionProps {
 }
 
 /**
- * Single-line 4-panel horizontal hover accordion:
- * - On desktop (lg+), all 4 cards sit in one row (`h-[500px]`).
- * - Hovering (or clicking/focusing) any panel smoothly expands it to reveal full details,
- *   micro-deliverables, background photograph, and a Secondary Button CTA.
- * - The other 3 panels collapse into narrow vertical strips showing only their index and
- *   heading rotated 90 degrees reading bottom-to-top (`writing-mode: vertical-rl; rotate(180deg)`).
+ * Single-line 4-panel horizontal hover accordion following DESIGN.md strictly:
+ * - At rest (no hover): all 4 cards have equal width (flex-1) with clear background photography,
+ *   .type-h2 number at top, and clean title at bottom.
+ * - On hover: hovered card expands (flex-[4.5]) with .type-h2 number, title, summary, compact
+ *   8px-radius micro-deliverable chips, and our locked Primary Forma Kinetic Pill <Button>.
+ *   The other 3 collapse into vertical strips showing only their .type-h2 number and 90° bottom-to-top heading.
+ * - On mouse leave: all 4 cards smoothly return to equal width.
  */
 export function ServiceSubcategoriesAccordion({
   serviceShortName,
   intro,
   subcategories,
 }: ServiceSubcategoriesAccordionProps) {
-  const [activeIndex, setActiveIndex] = useState<number>(0);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [mobileOpenIndex, setMobileOpenIndex] = useState<number>(0);
 
   return (
     <section
@@ -48,31 +50,36 @@ export function ServiceSubcategoriesAccordion({
           <p className="type-p2 text-[#52504C] dark:text-[#A3A09A]">{intro}</p>
         </div>
 
-        {/* Desktop: Single-Row 4-Panel Horizontal Accordion */}
-        <div className="hidden lg:flex h-[500px] w-full gap-3">
+        {/* Desktop: Single-Row 4-Panel Horizontal Accordion (equal width at rest) */}
+        <div
+          onMouseLeave={() => setHoveredIndex(null)}
+          className="hidden lg:flex h-[500px] w-full gap-3"
+        >
           {subcategories.map((sub, idx) => {
-            const isActive = idx === activeIndex;
+            const hasHover = hoveredIndex !== null;
+            const isExpanded = hoveredIndex === idx;
+            const isCollapsed = hasHover && !isExpanded;
 
             return (
               <div
                 key={sub.title}
                 tabIndex={0}
-                onMouseEnter={() => setActiveIndex(idx)}
-                onFocus={() => setActiveIndex(idx)}
-                onClick={() => setActiveIndex(idx)}
+                onMouseEnter={() => setHoveredIndex(idx)}
+                onFocus={() => setHoveredIndex(idx)}
+                onBlur={() => setHoveredIndex(null)}
                 className={cn(
                   "group relative flex h-full min-w-0 cursor-pointer overflow-hidden rounded-[16px]",
                   "border border-[#111111]/12 dark:border-white/12 bg-[#111111]",
                   "transition-[flex-grow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
                   "focus-visible:outline-2 focus-visible:outline-[#F24E1E]",
-                  isActive ? "flex-[4.5]" : "flex-[0.85]"
+                  isExpanded ? "flex-[4.5]" : isCollapsed ? "flex-[0.8]" : "flex-1"
                 )}
               >
-                {/* Full-bleed background photograph */}
+                {/* Clear, visible full-bleed background photograph */}
                 <img
                   src={sub.photo.src}
                   srcSet={sub.photo.srcSet}
-                  sizes="(max-width: 1023px) 100vw, 50vw"
+                  sizes="(max-width: 1023px) 100vw, 45vw"
                   width={sub.photo.width}
                   height={sub.photo.height}
                   alt={sub.title}
@@ -80,41 +87,57 @@ export function ServiceSubcategoriesAccordion({
                   decoding="async"
                   style={{ objectPosition: sub.photo.objectPosition || "50% 50%" }}
                   className={cn(
-                    "absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                    isActive
-                      ? "scale-100 opacity-85"
-                      : "scale-105 opacity-45 grayscale-[35%]"
+                    "absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    isExpanded ? "scale-[1.03]" : "scale-100"
                   )}
                 />
 
-                {/* Contrast scrim */}
+                {/* Restrained bottom-up gradient scrim — keeps image clearly visible while ensuring crisp text contrast */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 transition-opacity duration-500"
                   style={{
-                    background: isActive
-                      ? "linear-gradient(180deg, rgba(17,17,17,0.35) 0%, rgba(17,17,17,0.68) 45%, rgba(17,17,17,0.92) 100%)"
-                      : "linear-gradient(180deg, rgba(17,17,17,0.58) 0%, rgba(17,17,17,0.82) 100%)",
+                    background: isExpanded
+                      ? "linear-gradient(180deg, rgba(17,17,17,0.18) 0%, rgba(17,17,17,0.28) 42%, rgba(17,17,17,0.84) 100%)"
+                      : isCollapsed
+                        ? "linear-gradient(180deg, rgba(17,17,17,0.28) 0%, rgba(17,17,17,0.42) 50%, rgba(17,17,17,0.78) 100%)"
+                        : "linear-gradient(180deg, rgba(17,17,17,0.18) 0%, rgba(17,17,17,0.12) 45%, rgba(17,17,17,0.78) 100%)",
                   }}
                 />
 
-                {/* COLLAPSED STATE: Index at top + Vertical 90° bottom-to-top heading */}
+                {/* RESTING STATE (equal width, no hover active) */}
                 <div
-                  aria-hidden={isActive}
+                  aria-hidden={hasHover}
                   className={cn(
-                    "absolute inset-0 z-10 flex flex-col items-center justify-between py-7 px-3",
+                    "absolute inset-0 z-10 flex flex-col justify-between p-6",
                     "transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                    isActive
-                      ? "pointer-events-none opacity-0"
-                      : "opacity-100 delay-100"
+                    hasHover ? "pointer-events-none opacity-0" : "opacity-100"
                   )}
                 >
-                  <span className="tabular-nums text-[13px] font-semibold text-[#FFD1C2]">
+                  <span className="type-h2 tabular-nums text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)]">
+                    {sub.index}
+                  </span>
+
+                  <h3 className="type-h3 text-white">{sub.title}</h3>
+                </div>
+
+                {/* COLLAPSED STATE (another card is hovered): .type-h2 number at top + 90° vertical bottom-to-top heading */}
+                <div
+                  aria-hidden={!isCollapsed}
+                  className={cn(
+                    "absolute inset-0 z-10 flex flex-col items-center justify-between py-6 px-2",
+                    "transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                    isCollapsed
+                      ? "opacity-100 delay-100"
+                      : "pointer-events-none opacity-0"
+                  )}
+                >
+                  <span className="type-h2 tabular-nums text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)]">
                     {sub.index}
                   </span>
 
                   <span
-                    className="whitespace-nowrap text-[20px] font-medium tracking-[-0.02em] text-white/95 select-none"
+                    className="whitespace-nowrap text-[19px] font-medium tracking-[-0.02em] text-white select-none"
                     style={{
                       writingMode: "vertical-rl",
                       transform: "rotate(180deg)",
@@ -124,56 +147,48 @@ export function ServiceSubcategoriesAccordion({
                   </span>
                 </div>
 
-                {/* EXPANDED STATE: Full category overview, micro-deliverables & Secondary CTA */}
+                {/* EXPANDED STATE (this card is hovered): .type-h2 number + details + compact chips + Primary Forma Kinetic Pill CTA */}
                 <div
-                  aria-hidden={!isActive}
+                  aria-hidden={!isExpanded}
                   className={cn(
                     "relative z-10 flex h-full w-full min-w-[440px] flex-col justify-between p-8",
                     "transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                    isActive
+                    isExpanded
                       ? "opacity-100 translate-y-0 delay-150"
                       : "pointer-events-none opacity-0 translate-y-3"
                   )}
                 >
-                  {/* Top row */}
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/40 px-3.5 py-1.5 text-[12px] font-medium text-[#FFD1C2] backdrop-blur-md">
-                      <span className="tabular-nums font-semibold text-[#F24E1E]">
-                        {sub.index}
-                      </span>
-                      <span>Focus area</span>
-                    </span>
-                  </div>
+                  {/* Bare H2 number only — no pill, no "Focus area" */}
+                  <span className="type-h2 tabular-nums text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)]">
+                    {sub.index}
+                  </span>
 
                   {/* Bottom content stack */}
-                  <div className="space-y-5 max-w-xl">
-                    <div className="space-y-2.5">
-                      <h3 className="text-[28px] font-medium leading-[1.15] tracking-[-0.025em] text-white">
-                        {sub.title}
-                      </h3>
-                      <p className="type-p2 text-white/85">{sub.summary}</p>
+                  <div className="space-y-4 max-w-xl">
+                    <div className="space-y-2">
+                      <h3 className="type-h3 text-white">{sub.title}</h3>
+                      <p className="type-p2 text-white/90">{sub.summary}</p>
                     </div>
 
-                    {/* Micro-deliverables */}
-                    <div className="flex flex-wrap gap-2">
+                    {/* Compact micro-deliverable chips (8px Balanced Modern radius, tight padding) */}
+                    <div className="flex flex-wrap gap-1.5">
                       {sub.microDeliverables.map((item) => (
                         <span
                           key={item}
-                          className="inline-flex items-center rounded-full border border-white/15 bg-white/12 px-3 py-1.5 text-[12px] font-medium leading-none text-white backdrop-blur-sm"
+                          className="inline-flex items-center rounded-[8px] border border-white/18 bg-black/35 px-2.5 py-1 text-[11.5px] font-medium leading-none text-white/95 backdrop-blur-sm"
                         >
                           {item}
                         </span>
                       ))}
                     </div>
 
-                    {/* Secondary Button CTA to visit that subpage */}
-                    <div className="pt-1">
+                    {/* Locked Design System Primary Forma Kinetic Pill Button */}
+                    <div className="pt-2">
                       <Button
                         href={sub.href}
-                        variant="secondary"
+                        variant="primary"
                         size="md"
                         showArrow
-                        className="border-white/25 bg-white text-[#111111] hover:bg-[#F7F4F1] hover:border-white dark:bg-white dark:text-[#111111] dark:border-white/25 dark:hover:bg-[#F7F4F1]"
                       >
                         {sub.ctaLabel}
                       </Button>
@@ -188,11 +203,11 @@ export function ServiceSubcategoriesAccordion({
         {/* Mobile / Tablet: Clean Stacked Accordion */}
         <div className="flex flex-col gap-3 lg:hidden">
           {subcategories.map((sub, idx) => {
-            const isActive = idx === activeIndex;
+            const isActive = idx === mobileOpenIndex;
             return (
               <div
                 key={sub.title}
-                onClick={() => setActiveIndex(idx)}
+                onClick={() => setMobileOpenIndex(idx)}
                 className="relative overflow-hidden rounded-[16px] border border-[#111111]/12 dark:border-white/12 bg-[#111111]"
               >
                 <img
@@ -204,14 +219,15 @@ export function ServiceSubcategoriesAccordion({
                   alt={sub.title}
                   loading="lazy"
                   decoding="async"
-                  className={cn(
-                    "absolute inset-0 h-full w-full object-cover transition-opacity duration-500",
-                    isActive ? "opacity-75" : "opacity-35"
-                  )}
+                  className="absolute inset-0 h-full w-full object-cover"
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/60 via-black/75 to-black/90"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(17,17,17,0.28) 0%, rgba(17,17,17,0.55) 45%, rgba(17,17,17,0.88) 100%)",
+                  }}
                 />
 
                 <div className="relative z-10 p-6">
@@ -220,39 +236,40 @@ export function ServiceSubcategoriesAccordion({
                     aria-expanded={isActive}
                     className="flex w-full items-center justify-between gap-4 text-left cursor-pointer"
                   >
-                    <span className="flex items-center gap-3">
-                      <span className="tabular-nums text-[13px] font-semibold text-[#F24E1E]">
+                    <span className="flex items-baseline gap-3">
+                      <span className="type-h2 tabular-nums text-white">
                         {sub.index}
                       </span>
                       <span className="type-h3 text-white">{sub.title}</span>
                     </span>
-                    <span className="text-xl text-white/80">
+                    <span className="text-xl text-white/85">
                       {isActive ? "−" : "+"}
                     </span>
                   </button>
 
                   {isActive && (
-                    <div className="mt-5 space-y-5">
-                      <p className="type-p2 text-white/85">{sub.summary}</p>
+                    <div className="mt-5 space-y-4">
+                      <p className="type-p2 text-white/90">{sub.summary}</p>
                       <div className="flex flex-wrap gap-1.5">
                         {sub.microDeliverables.map((item) => (
                           <span
                             key={item}
-                            className="inline-flex items-center rounded-full border border-white/15 bg-white/12 px-3 py-1.5 text-[12px] font-medium text-white"
+                            className="inline-flex items-center rounded-[8px] border border-white/18 bg-black/35 px-2.5 py-1 text-[11.5px] font-medium leading-none text-white/95 backdrop-blur-sm"
                           >
                             {item}
                           </span>
                         ))}
                       </div>
-                      <Button
-                        href={sub.href}
-                        variant="secondary"
-                        size="md"
-                        showArrow
-                        className="border-white/25 bg-white text-[#111111] dark:bg-white dark:text-[#111111]"
-                      >
-                        {sub.ctaLabel}
-                      </Button>
+                      <div className="pt-1">
+                        <Button
+                          href={sub.href}
+                          variant="primary"
+                          size="md"
+                          showArrow
+                        >
+                          {sub.ctaLabel}
+                        </Button>
+                      </div>
                     </div>
                   )}
                 </div>

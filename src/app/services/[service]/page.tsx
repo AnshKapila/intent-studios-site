@@ -4,11 +4,13 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { SERVICES, getServiceBySlug } from "@/data/services";
 import { SERVICE_PAGE_CONFIGS } from "@/data/service-pages";
+import { SERVICE_TOOL_LOGOS } from "@/data/service-tools";
 import { getProjectsByService } from "@/data/projects";
 import { getProjectPhoto } from "@/data/media";
 import { SITE } from "@/data/site";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Button } from "@/components/ui/Button";
+import { ServiceLogoMarquee } from "@/components/services/ServiceLogoMarquee";
 import { ServiceVisualGallery } from "@/components/services/ServiceVisualGallery";
 import { ServiceSubcategoriesAccordion } from "@/components/services/ServiceSubcategoriesAccordion";
 import { ServiceContactForm } from "@/components/services/ServiceContactForm";
@@ -54,7 +56,7 @@ export default async function ServiceDetailPage({
   return (
     <>
       {/* 01 · Cobalt-Structured Hero + Full-Width Cover Image */}
-      <section className="relative overflow-hidden bg-white dark:bg-[#111111] pt-28 pb-16 lg:pt-36 lg:pb-20 transition-colors duration-200">
+      <section className="relative overflow-hidden bg-white dark:bg-[#111111] pt-28 pb-8 lg:pt-36 lg:pb-10 transition-colors duration-200">
         <div className="intent-container space-y-12">
           {/* Left-Aligned Cobalt Hero Header */}
           <div className="flex flex-col items-start gap-5 max-w-4xl">
@@ -98,6 +100,12 @@ export default async function ServiceDetailPage({
           </div>
         </div>
       </section>
+
+      {/* 01b · Single-Line Tool & Platform Logo Marquee (Homepage Taffy Motion & Hover) */}
+      <ServiceLogoMarquee
+        items={SERVICE_TOOL_LOGOS[service.slug]}
+        ariaLabel={`${service.name} tools and platforms`}
+      />
 
       {/* 02 · Cobalt 2-Column Body + Sticky 3-Feature Details Card (Timeline · Stack · What's Included) */}
       <section className="bg-white dark:bg-[#111111] pb-16 lg:pb-24 transition-colors duration-200">

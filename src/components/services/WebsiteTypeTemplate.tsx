@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { ArrowLeft, Check } from "lucide-react";
 import type { WebsiteTypePageData } from "@/data/services";
+import { SERVICE_TOOL_LOGOS } from "@/data/service-tools";
 import { PROJECTS } from "@/data/projects";
 import { SITE } from "@/data/site";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Button } from "@/components/ui/Button";
+import { ServiceLogoMarquee } from "@/components/services/ServiceLogoMarquee";
 import { RelatedWorkSection } from "@/components/sections/RelatedWorkSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { ClosingBand } from "@/components/sections/ClosingBand";
@@ -50,6 +52,12 @@ export function WebsiteTypeTemplate({ data }: { data: WebsiteTypePageData }) {
           </div>
         </div>
       </section>
+
+      {/* Single-Line Tool & Platform Logo Marquee */}
+      <ServiceLogoMarquee
+        items={SERVICE_TOOL_LOGOS["website-design"]}
+        ariaLabel={`${data.name} tools and platforms`}
+      />
 
       {/* What is different about this type */}
       <section className="border-t border-[#111111]/10 dark:border-white/10 bg-[#F7F4F1] dark:bg-[#111111] py-20">

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import type { ServiceGalleryItem } from "@/data/service-pages";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
@@ -16,10 +16,10 @@ interface ServiceVisualGalleryProps {
 }
 
 /**
- * Continuous left-to-right moving visual slideshow gallery (pauses cleanly on hover):
- * - Zero top-left category pills on images (clean, uninterrupted visual craft)
- * - Scarlet-style 1.07x smooth hover zoom + vertical caption swap
- * - Click any slide to inspect full-screen in the Lightbox (Esc / Left / Right keyboard support)
+ * Compact 2-row moving visual gallery (pauses cleanly on hover):
+ * - Two tight horizontal rows showing dense visual content in limited vertical space
+ * - Smaller card dimensions with ZERO text overlay and ZERO dark scrim on images
+ * - Click any image to open the fullscreen Lightbox viewer (Esc / Left / Right keyboard support)
  */
 export function ServiceVisualGallery({
   serviceName,
@@ -53,19 +53,29 @@ export function ServiceVisualGallery({
   }, [lightboxIndex, items.length]);
 
   const activeItem = lightboxIndex !== null ? items[lightboxIndex] ?? null : null;
-  const loopItems = [...items, ...items];
+
+  // Split items cleanly across 2 compact rows (preserving exact original index for Lightbox)
+  const indexedItems = items.map((item, idx) => ({ item, index: idx }));
+  const midpoint = Math.ceil(indexedItems.length / 2);
+  const rowOneBase = indexedItems.slice(0, midpoint);
+  const rowTwoBase =
+    indexedItems.length > 1 ? indexedItems.slice(midpoint) : indexedItems;
+
+  // Repeat enough times for seamless infinite marquee without wide gaps
+  const rowOneLoop = [...rowOneBase, ...rowOneBase, ...rowOneBase, ...rowOneBase];
+  const rowTwoLoop = [...rowTwoBase, ...rowTwoBase, ...rowTwoBase, ...rowTwoBase];
 
   const cardSizeClass =
     layout === "brand" || layout === "content"
-      ? "w-[300px] sm:w-[360px] lg:w-[400px] aspect-[4/3]"
-      : "w-[320px] sm:w-[420px] lg:w-[480px] aspect-[16/10]";
+      ? "w-[190px] sm:w-[220px] lg:w-[248px] aspect-[4/3]"
+      : "w-[210px] sm:w-[248px] lg:w-[280px] aspect-[16/10]";
 
   return (
     <section
       aria-labelledby="service-gallery-heading"
-      className="relative overflow-hidden border-t border-[#111111]/10 dark:border-white/10 bg-[#F7F4F1] dark:bg-[#181817] py-16 lg:py-24 transition-colors duration-200"
+      className="relative overflow-hidden border-t border-[#111111]/10 dark:border-white/10 bg-white dark:bg-[#111111] py-16 lg:py-24 transition-colors duration-200"
     >
-      <div className="intent-container mb-10">
+      <div className="intent-container mb-8">
         <div className="space-y-4 max-w-2xl">
           <SectionEyebrow>Visual gallery</SectionEyebrow>
           <h2
@@ -82,80 +92,94 @@ export function ServiceVisualGallery({
         </div>
       </div>
 
-      {/* Continuous Left-to-Right Moving Slideshow (pauses on hover) */}
-      <div
-        className="group/slideshow relative w-full overflow-x-clip"
-        style={{
-          maskImage:
-            "linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%)",
-          WebkitMaskImage:
-            "linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%)",
-        }}
-      >
+      {/* Compact 2-Row Moving Visual Strip (constrained nicely within viewport, zero text over images) */}
+      <div className="mx-auto w-full max-w-[1440px] space-y-3">
+        {/* Row 1: Left-to-Right */}
         <div
-          className="flex w-max gap-4 py-2 will-change-transform animate-marquee-right group-hover/slideshow:[animation-play-state:paused]"
-          style={{ animationDuration: "46s" }}
+          className="group/row1 relative w-full overflow-x-clip"
+          style={{
+            maskImage:
+              "linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%)",
+            WebkitMaskImage:
+              "linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%)",
+          }}
         >
-          {loopItems.map((item, loopIdx) => {
-            const realIndex = loopIdx % items.length;
-            return (
+          <div
+            className="flex w-max gap-3 py-1 will-change-transform animate-marquee-right group-hover/row1:[animation-play-state:paused]"
+            style={{ animationDuration: "52s" }}
+          >
+            {rowOneLoop.map(({ item, index }, loopIdx) => (
               <button
-                key={`${item.id}-${loopIdx}`}
+                key={`r1-${item.id}-${loopIdx}`}
                 type="button"
-                onClick={() => setLightboxIndex(realIndex)}
+                onClick={() => setLightboxIndex(index)}
+                aria-label={`View ${item.title} full screen`}
                 className={cn(
-                  "group relative block shrink-0 cursor-pointer overflow-hidden rounded-[16px] border border-[#111111]/10 dark:border-white/10 bg-[#181817] text-left focus-visible:outline-2 focus-visible:outline-[#F24E1E]",
+                  "group relative block shrink-0 cursor-pointer overflow-hidden rounded-[12px] border border-[#111111]/10 dark:border-white/10 bg-[#181817] focus-visible:outline-2 focus-visible:outline-[#F24E1E]",
                   cardSizeClass
                 )}
               >
                 <img
                   src={item.photo.src}
                   srcSet={item.photo.srcSet}
-                  sizes="(max-width: 767px) 320px, 480px"
+                  sizes="(max-width: 767px) 210px, 280px"
                   width={item.photo.width}
                   height={item.photo.height}
                   alt={item.title}
                   loading="lazy"
                   decoding="async"
                   style={{ objectPosition: item.photo.objectPosition || "50% 50%" }}
-                  className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]"
+                  className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
                 />
-
-                {/* Restrained bottom-up scrim so image stays clean and visible */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0"
-                  style={{
-                    background:
-                      "linear-gradient(0deg, rgba(17,17,17,0.8) 0%, rgba(17,17,17,0.22) 34%, rgba(17,17,17,0) 60%)",
-                  }}
-                />
-
-                {/* Bottom-left title + vertical caption -> Inspect swap (no top-left category pill) */}
-                <div className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-6">
-                  <h3 className="text-[18px] sm:text-[20px] font-medium leading-[1.25] tracking-[-0.02em] text-white">
-                    {item.title}
-                  </h3>
-                  <div className="mt-1 h-[20px] overflow-hidden text-[13px] leading-[20px]">
-                    <span className="block truncate text-white/75 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full">
-                      {item.caption}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="inline-flex items-center gap-1 font-medium text-white transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
-                    >
-                      Inspect full-screen
-                      <ArrowUpRight className="h-3.5 w-3.5 text-[#F24E1E]" />
-                    </span>
-                  </div>
-                </div>
               </button>
-            );
-          })}
+            ))}
+          </div>
+        </div>
+
+        {/* Row 2: Right-to-Left (Counter-scrolling for dense visual variety) */}
+        <div
+          className="group/row2 relative w-full overflow-x-clip"
+          style={{
+            maskImage:
+              "linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%)",
+            WebkitMaskImage:
+              "linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%)",
+          }}
+        >
+          <div
+            className="flex w-max gap-3 py-1 will-change-transform animate-marquee-left group-hover/row2:[animation-play-state:paused]"
+            style={{ animationDuration: "56s" }}
+          >
+            {rowTwoLoop.map(({ item, index }, loopIdx) => (
+              <button
+                key={`r2-${item.id}-${loopIdx}`}
+                type="button"
+                onClick={() => setLightboxIndex(index)}
+                aria-label={`View ${item.title} full screen`}
+                className={cn(
+                  "group relative block shrink-0 cursor-pointer overflow-hidden rounded-[12px] border border-[#111111]/10 dark:border-white/10 bg-[#181817] focus-visible:outline-2 focus-visible:outline-[#F24E1E]",
+                  cardSizeClass
+                )}
+              >
+                <img
+                  src={item.photo.src}
+                  srcSet={item.photo.srcSet}
+                  sizes="(max-width: 767px) 210px, 280px"
+                  width={item.photo.width}
+                  height={item.photo.height}
+                  alt={item.title}
+                  loading="lazy"
+                  decoding="async"
+                  style={{ objectPosition: item.photo.objectPosition || "50% 50%" }}
+                  className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.06]"
+                />
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* Fullscreen Lightbox Modal */}
+      {/* Fullscreen Lightbox Viewer Modal */}
       <AnimatePresence>
         {activeItem && lightboxIndex !== null && (
           <motion.div
@@ -178,26 +202,50 @@ export function ServiceVisualGallery({
               className="relative flex w-full max-w-5xl flex-col overflow-hidden rounded-[16px] border border-white/15 bg-[#111111]"
             >
               <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3.5">
-                <div className="flex items-center gap-3 min-w-0">
-                  <span className="tabular-nums text-[12px] font-medium text-[#FFD1C2]">
-                    {String(lightboxIndex + 1).padStart(2, "0")} /{" "}
-                    {String(items.length).padStart(2, "0")}
-                  </span>
-                  <span className="truncate text-[14px] font-medium text-white">
-                    {activeItem.title}
-                  </span>
+                <span className="tabular-nums text-[12px] font-medium text-[#FFD1C2]">
+                  {String(lightboxIndex + 1).padStart(2, "0")} /{" "}
+                  {String(items.length).padStart(2, "0")}
+                </span>
+
+                <div className="flex items-center gap-2">
+                  {items.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setLightboxIndex(
+                            (lightboxIndex - 1 + items.length) % items.length
+                          )
+                        }
+                        aria-label="Previous image"
+                        className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 text-white transition-colors hover:border-[#F24E1E] hover:bg-[#F24E1E]"
+                      >
+                        <ArrowLeft className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setLightboxIndex((lightboxIndex + 1) % items.length)
+                        }
+                        aria-label="Next image"
+                        className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 text-white transition-colors hover:border-[#F24E1E] hover:bg-[#F24E1E]"
+                      >
+                        <ArrowRight className="h-4 w-4" />
+                      </button>
+                    </>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIndex(null)}
+                    aria-label="Close image preview"
+                    className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setLightboxIndex(null)}
-                  aria-label="Close image preview"
-                  className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 text-white/80 transition-colors hover:bg-white/10 hover:text-white"
-                >
-                  <X className="h-4 w-4" />
-                </button>
               </div>
 
-              <div className="relative flex max-h-[70vh] items-center justify-center bg-[#0A0A0A] p-3 sm:p-5">
+              <div className="relative flex max-h-[78vh] items-center justify-center bg-[#0A0A0A] p-3 sm:p-5">
                 <img
                   src={activeItem.photo.src}
                   srcSet={activeItem.photo.srcSet}
@@ -205,39 +253,8 @@ export function ServiceVisualGallery({
                   width={activeItem.photo.width}
                   height={activeItem.photo.height}
                   alt={activeItem.title}
-                  className="max-h-[64vh] w-auto rounded-[12px] object-contain"
+                  className="max-h-[72vh] w-auto rounded-[12px] object-contain"
                 />
-              </div>
-
-              <div className="flex flex-col gap-3 border-t border-white/10 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-[14px] text-[#A3A09A]">{activeItem.caption}</p>
-
-                {items.length > 1 && (
-                  <div className="flex items-center gap-2 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setLightboxIndex(
-                          (lightboxIndex - 1 + items.length) % items.length
-                        )
-                      }
-                      aria-label="Previous image"
-                      className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 text-white transition-colors hover:border-[#F24E1E] hover:bg-[#F24E1E]"
-                    >
-                      <ArrowLeft className="h-4 w-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setLightboxIndex((lightboxIndex + 1) % items.length)
-                      }
-                      aria-label="Next image"
-                      className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 text-white transition-colors hover:border-[#F24E1E] hover:bg-[#F24E1E]"
-                    >
-                      <ArrowRight className="h-4 w-4" />
-                    </button>
-                  </div>
-                )}
               </div>
             </motion.div>
           </motion.div>

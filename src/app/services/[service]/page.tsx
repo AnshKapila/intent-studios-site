@@ -11,6 +11,7 @@ import { SITE } from "@/data/site";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Button } from "@/components/ui/Button";
 import { ServiceLogoMarquee } from "@/components/services/ServiceLogoMarquee";
+import { ServiceProcessTimeline } from "@/components/services/ServiceProcessTimeline";
 import { ServiceVisualGallery } from "@/components/services/ServiceVisualGallery";
 import { ServiceSubcategoriesAccordion } from "@/components/services/ServiceSubcategoriesAccordion";
 import { ServiceContactForm } from "@/components/services/ServiceContactForm";
@@ -243,7 +244,15 @@ export default async function ServiceDetailPage({
         subcategories={config.subcategories}
       />
 
-      {/* 04 · Moving Left-to-Right Visual Slideshow Gallery + Fullscreen Lightbox */}
+      {/* 04 · Process & Sign-Offs Timeline (Cobalt "Eight weeks, six sign-offs" Track) */}
+      <ServiceProcessTimeline
+        serviceName={service.shortName}
+        timeline={service.timeline}
+        intro={config.processIntro}
+        steps={config.processSteps}
+      />
+
+      {/* 05 · Compact 2-Row Visual Gallery + Fullscreen Lightbox */}
       <ServiceVisualGallery
         serviceName={service.shortName}
         intro={config.galleryIntro}

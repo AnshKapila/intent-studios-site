@@ -1,25 +1,100 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { CheckCircle2, ArrowUpRight } from "lucide-react";
-import { SERVICES } from "@/data/services";
-import { Button } from "@/components/ui/Button";
-import { SchedulerEmbed } from "./SchedulerEmbed";
+import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 
 interface FormErrors {
   name?: string;
   email?: string;
-  service?: string;
   brief?: string;
+}
+
+interface ChoiceOption {
+  value: string;
+  label: string;
+}
+
+const SERVICE_OPTIONS: ChoiceOption[] = [
+  { value: "website-design", label: "Website" },
+  { value: "brand-identity", label: "Brand identity" },
+  { value: "product-design", label: "Product & app" },
+  { value: "content-social", label: "Content & social" },
+  { value: "other", label: "Other" },
+];
+
+const TIMELINE_OPTIONS: ChoiceOption[] = [
+  { value: "1-month", label: "1 month" },
+  { value: "2-3-months", label: "2–3 months" },
+  { value: "3-6-months", label: "3–6 months" },
+  { value: "not-sure", label: "Not sure yet" },
+];
+
+const BUDGET_OPTIONS: ChoiceOption[] = [
+  { value: "under-5k", label: "Under $5k" },
+  { value: "5-10k", label: "$5–10k" },
+  { value: "10-25k", label: "$10–25k" },
+  { value: "25k-plus", label: "$25k+" },
+  { value: "discuss", label: "Let's discuss" },
+];
+
+function ChoiceGroup({
+  label,
+  options,
+  selected,
+  onToggle,
+}: {
+  label: string;
+  options: ChoiceOption[];
+  selected: string[];
+  onToggle: (value: string) => void;
+}) {
+  return (
+    <fieldset className="space-y-2.5">
+      <legend className="text-sm font-medium text-white/85">{label}</legend>
+      <div className="flex flex-wrap gap-2">
+        {options.map((option) => {
+          const isSelected = selected.includes(option.value);
+          return (
+            <button
+              key={option.value}
+              type="button"
+              aria-pressed={isSelected}
+              onClick={() => onToggle(option.value)}
+              className={`min-h-9 border px-3 text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F24E1E] ${
+                isSelected
+                  ? "border-white bg-white text-[#111111]"
+                  : "border-white/20 text-white/75 hover:border-white/60 hover:text-white"
+              }`}
+            >
+              {option.label}
+            </button>
+          );
+        })}
+      </div>
+    </fieldset>
+  );
+}
+
+function toggleChoice(
+  setSelected: React.Dispatch<React.SetStateAction<string[]>>,
+  value: string
+) {
+  setSelected((current) =>
+    current.includes(value)
+      ? current.filter((item) => item !== value)
+      : [...current, value]
+  );
 }
 
 export function ContactForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
-  const [service, setService] = useState("website-design");
   const [brief, setBrief] = useState("");
+  const [services, setServices] = useState<string[]>([]);
+  const [timeline, setTimeline] = useState<string[]>([]);
+  const [budget, setBudget] = useState<string[]>([]);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
 
@@ -27,8 +102,8 @@ export function ContactForm() {
   const emailRef = useRef<HTMLInputElement>(null);
   const briefRef = useRef<HTMLTextAreaElement>(null);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     const nextErrors: FormErrors = {};
 
     if (!name.trim()) {
@@ -50,184 +125,212 @@ export function ContactForm() {
       return;
     }
 
-    // Frontend state transition only — does not fake a backend send.
     setSubmitted(true);
   };
 
   if (submitted) {
     return (
       <div className="space-y-8" aria-live="polite">
-        <div className="rounded-[24px] border border-[#F24E1E]/40 bg-[#FAF9F7] dark:bg-[#181817] p-7 sm:p-9 space-y-4">
-          <div className="flex items-center gap-3">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F24E1E]/15 text-[#F24E1E]">
+        <div className="space-y-5 bg-white p-6 text-[#111111] sm:p-8">
+          <div className="flex items-start gap-3">
+            <span className="mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F24E1E]/10 text-[#F24E1E]">
               <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
             </span>
-            <div>
-              <h2 className="text-xl font-semibold text-[#111111] dark:text-[#F5F5F5]">
-                Brief captured — next, pick your 15-minute slot
+            <div className="space-y-2">
+              <h2 className="text-xl font-medium">
+                Thanks, {name}. Your request is ready.
               </h2>
-              <p className="text-xs text-[#52504C] dark:text-[#A0A0A0]">
-                Frontend preview state · Connect your form endpoint in src/components/contact/ContactForm.tsx for live email delivery
+              <p className="text-sm leading-relaxed text-[#52504C]">
+                This preview does not send your details yet. Connect a form endpoint in
+                ContactForm.tsx to enable delivery.
               </p>
             </div>
           </div>
-
-          <p className="text-sm leading-relaxed text-[#52504C] dark:text-[#A0A0A0]">
-            Thank you, <strong className="text-[#111111] dark:text-[#F5F5F5]">{name}</strong>. Your project details are ready. Choose a discovery call time below, or continue to the confirmation summary.
-          </p>
-
-          <div className="flex flex-wrap gap-3 pt-2">
+          <div className="flex flex-wrap gap-4 pt-2">
             <Link
               href="/thank-you/"
-              className="inline-flex h-[44px] items-center gap-2 rounded-[8px] bg-[#F24E1E] px-5 text-[15px] font-medium text-white hover:bg-[#D94114] transition-colors"
+              className="inline-flex min-h-11 items-center gap-2 bg-[#111111] px-4 text-sm font-medium text-white transition-colors hover:bg-[#F24E1E]"
             >
-              Continue to Thank You page
+              Continue
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <button
               type="button"
               onClick={() => setSubmitted(false)}
-              className="inline-flex h-[44px] items-center rounded-[8px] border border-[#111111]/20 dark:border-white/20 px-5 text-[15px] font-medium text-[#52504C] dark:text-[#A0A0A0] hover:text-[#F5F5F5] hover:border-white/35 cursor-pointer"
+              className="min-h-11 text-sm text-[#52504C] underline underline-offset-4 hover:text-[#111111]"
             >
-              Edit brief
+              Edit request
             </button>
           </div>
         </div>
 
-        <SchedulerEmbed id="post-submit-scheduler" />
       </div>
     );
   }
 
+  const inputClassName =
+    "min-h-10 w-full border-0 border-b border-white/15 bg-transparent px-0 py-2 text-sm text-white placeholder:text-white/80 focus:border-white focus:outline-none focus:ring-0";
+
   return (
-    <form
-      onSubmit={handleSubmit}
-      noValidate
-      className="rounded-[24px] border border-[#111111]/10 dark:border-white/10 bg-[#FAF9F7] dark:bg-[#181817] p-6 sm:p-8 space-y-6"
-    >
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div className="space-y-2">
-          <label htmlFor="contact-name" className="block text-sm font-medium text-[#111111] dark:text-[#F5F5F5]">
-            Your name <span className="text-[#F24E1E]">*</span>
-          </label>
-          <input
-            ref={nameRef}
-            id="contact-name"
-            name="name"
-            type="text"
-            autoComplete="name"
-            required
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            aria-invalid={Boolean(errors.name)}
-            aria-describedby={errors.name ? "contact-name-error" : undefined}
-            placeholder="Alex Rivera…"
-            className="w-full min-h-[48px] rounded-xl border border-[#111111]/15 dark:border-white/15 bg-[#F7F4F1] dark:bg-[#111111] px-4 py-3 text-sm text-[#111111] dark:text-[#F5F5F5] placeholder:text-[#737373] transition-colors focus:border-[#F24E1E]"
-          />
-          {errors.name && (
-            <p id="contact-name-error" role="alert" className="text-xs text-[#F24E1E] dark:text-[#FFD1C2]">
-              {errors.name}
-            </p>
-          )}
-        </div>
-
-        <div className="space-y-2">
-          <label htmlFor="contact-email" className="block text-sm font-medium text-[#111111] dark:text-[#F5F5F5]">
-            Work email <span className="text-[#F24E1E]">*</span>
-          </label>
-          <input
-            ref={emailRef}
-            id="contact-email"
-            name="email"
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-            spellCheck={false}
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? "contact-email-error" : undefined}
-            placeholder="alex@company.com…"
-            className="w-full min-h-[48px] rounded-xl border border-[#111111]/15 dark:border-white/15 bg-[#F7F4F1] dark:bg-[#111111] px-4 py-3 text-sm text-[#111111] dark:text-[#F5F5F5] placeholder:text-[#737373] transition-colors focus:border-[#F24E1E]"
-          />
-          {errors.email && (
-            <p id="contact-email-error" role="alert" className="text-xs text-[#F24E1E] dark:text-[#FFD1C2]">
-              {errors.email}
-            </p>
-          )}
-        </div>
-      </div>
-
-      <div className="grid gap-5 sm:grid-cols-2">
-        <div className="space-y-2">
-          <label htmlFor="contact-company" className="block text-sm font-medium text-[#111111] dark:text-[#F5F5F5]">
-            Company or brand URL
-          </label>
-          <input
-            id="contact-company"
-            name="company"
-            type="text"
-            autoComplete="organization"
-            value={company}
-            onChange={(e) => setCompany(e.target.value)}
-            placeholder="yourbrand.com…"
-            className="w-full min-h-[48px] rounded-xl border border-[#111111]/15 dark:border-white/15 bg-[#F7F4F1] dark:bg-[#111111] px-4 py-3 text-sm text-[#111111] dark:text-[#F5F5F5] placeholder:text-[#737373] transition-colors focus:border-[#F24E1E]"
-          />
-        </div>
-
-        <div className="space-y-2">
-          <label htmlFor="contact-service" className="block text-sm font-medium text-[#111111] dark:text-[#F5F5F5]">
-            Primary focus
-          </label>
-          <select
-            id="contact-service"
-            name="service"
-            value={service}
-            onChange={(e) => setService(e.target.value)}
-            className="w-full min-h-[48px] rounded-xl border border-[#111111]/15 dark:border-white/15 bg-[#F7F4F1] dark:bg-[#111111] px-4 py-3 text-sm text-[#111111] dark:text-[#F5F5F5] transition-colors focus:border-[#F24E1E]"
-          >
-            {SERVICES.map((s) => (
-              <option key={s.slug} value={s.slug}>
-                {s.name}
-              </option>
-            ))}
-            <option value="multiple">Multiple services / Full launch</option>
-          </select>
-        </div>
-      </div>
-
-      <div className="space-y-2">
-        <label htmlFor="contact-brief" className="block text-sm font-medium text-[#111111] dark:text-[#F5F5F5]">
-          What are you looking to build or improve? <span className="text-[#F24E1E]">*</span>
-        </label>
-        <textarea
-          ref={briefRef}
-          id="contact-brief"
-          name="brief"
-          rows={4}
-          required
-          value={brief}
-          onChange={(e) => setBrief(e.target.value)}
-          aria-invalid={Boolean(errors.brief)}
-          aria-describedby={errors.brief ? "contact-brief-error" : undefined}
-          placeholder="Tell us about your business, timeline, and the main problem you want to solve…"
-          className="w-full rounded-xl border border-[#111111]/15 dark:border-white/15 bg-[#F7F4F1] dark:bg-[#111111] px-4 py-3 text-sm text-[#111111] dark:text-[#F5F5F5] placeholder:text-[#737373] transition-colors focus:border-[#F24E1E]"
-        />
-        {errors.brief && (
-          <p id="contact-brief-error" role="alert" className="text-xs text-[#F24E1E] dark:text-[#FFD1C2]">
-            {errors.brief}
-          </p>
-        )}
-      </div>
-
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pt-2">
-        <Button type="submit" variant="primary" size="lg" showArrow>
-          Send brief &amp; pick a call slot
-        </Button>
-        <p className="text-xs text-[#52504C] dark:text-[#A0A0A0]">
-          We reply within one business day. No spam, ever.
+    <form onSubmit={handleSubmit} noValidate className="space-y-7">
+      <div className="space-y-4">
+        <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/55">
+          01 / About you
         </p>
+        <div className="space-y-3">
+          <div className="space-y-1">
+            <label
+              htmlFor="contact-name"
+              className="block font-mono text-[9px] uppercase tracking-[0.06em] text-white/70"
+            >
+              Your name <span className="text-[#F24E1E]">*</span>
+            </label>
+            <input
+              ref={nameRef}
+              id="contact-name"
+              name="name"
+              type="text"
+              autoComplete="name"
+              required
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              aria-invalid={Boolean(errors.name)}
+              aria-describedby={errors.name ? "contact-name-error" : undefined}
+              placeholder="Your full name"
+              className={inputClassName}
+            />
+            {errors.name && (
+              <p id="contact-name-error" role="alert" className="pt-1 text-xs text-[#FFD1C2]">
+                {errors.name}
+              </p>
+            )}
+          </div>
+
+          <div className="space-y-1">
+            <label
+              htmlFor="contact-email"
+              className="block font-mono text-[9px] uppercase tracking-[0.06em] text-white/70"
+            >
+              Your email <span className="text-[#F24E1E]">*</span>
+            </label>
+            <input
+              ref={emailRef}
+              id="contact-email"
+              name="email"
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              spellCheck={false}
+              required
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? "contact-email-error" : undefined}
+              placeholder="you@company.com"
+              className={inputClassName}
+            />
+            {errors.email && (
+              <p id="contact-email-error" role="alert" className="pt-1 text-xs text-[#FFD1C2]">
+                {errors.email}
+              </p>
+            )}
+          </div>
+
+          <div className="space-y-1">
+            <label
+              htmlFor="contact-company"
+              className="block font-mono text-[9px] uppercase tracking-[0.06em] text-white/70"
+            >
+              Company or website
+            </label>
+            <input
+              id="contact-company"
+              name="company"
+              type="text"
+              autoComplete="organization"
+              value={company}
+              onChange={(event) => setCompany(event.target.value)}
+              placeholder="Optional"
+              className={inputClassName}
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className="space-y-4 border-t border-white/10 pt-5">
+        <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/55">
+          02 / Your project
+        </p>
+
+        <div className="space-y-1">
+          <label
+            htmlFor="contact-brief"
+            className="block font-mono text-[9px] uppercase tracking-[0.06em] text-white/70"
+          >
+            Project details <span className="text-[#F24E1E]">*</span>
+          </label>
+          <textarea
+            ref={briefRef}
+            id="contact-brief"
+            name="brief"
+            rows={2}
+            required
+            value={brief}
+            onChange={(event) => setBrief(event.target.value)}
+            aria-invalid={Boolean(errors.brief)}
+            aria-describedby={errors.brief ? "contact-brief-error" : undefined}
+            placeholder="What are you building, and what would you like to change?"
+            className={`${inputClassName} min-h-14 resize-y`}
+          />
+          {errors.brief && (
+            <p id="contact-brief-error" role="alert" className="pt-1 text-xs text-[#FFD1C2]">
+              {errors.brief}
+            </p>
+          )}
+        </div>
+
+        <div className="space-y-4 pt-1">
+          <ChoiceGroup
+            label="Service (optional)"
+            options={SERVICE_OPTIONS}
+            selected={services}
+            onToggle={(value) => toggleChoice(setServices, value)}
+          />
+          <ChoiceGroup
+            label="Expected timeline (optional)"
+            options={TIMELINE_OPTIONS}
+            selected={timeline}
+            onToggle={(value) => toggleChoice(setTimeline, value)}
+          />
+          <ChoiceGroup
+            label="Budget (optional)"
+            options={BUDGET_OPTIONS}
+            selected={budget}
+            onToggle={(value) => toggleChoice(setBudget, value)}
+          />
+        </div>
+      </div>
+
+      <div className="space-y-4 border-t border-white/10 pt-4">
+        <p className="text-[11px] leading-relaxed text-white/60">
+          Only your name, email and project details are required. Your details are used
+          only to respond to this inquiry.
+        </p>
+        <button
+          type="submit"
+          className="group flex min-h-24 w-full flex-col items-stretch justify-between bg-white p-4 text-left text-[#111111] transition-colors hover:bg-[#F5F5F5] sm:p-5"
+        >
+          <span className="text-xl font-medium tracking-[-0.04em] sm:text-2xl">
+            Let’s make something memorable.
+          </span>
+          <span className="mt-5 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.08em]">
+            Send request
+            <ArrowUpRight
+              className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
+          </span>
+        </button>
       </div>
     </form>
   );

@@ -42,7 +42,7 @@ export default function ContactPage() {
               01 / Start a conversation
               <span className="h-1 w-1 rounded-full bg-[#F24E1E]" aria-hidden="true" />
             </p>
-            <h1 className="text-[clamp(3rem,5vw,5rem)] font-medium leading-[0.86] tracking-[-0.075em] text-[#111111]">
+            <h1 className="text-[clamp(2.7rem,4.2vw,4.5rem)] font-medium leading-[0.9] tracking-[-0.075em] text-[#111111]">
               <span className="whitespace-nowrap">Let’s make</span>
               <br />
               <span className="whitespace-nowrap">it happen</span>
@@ -61,25 +61,10 @@ export default function ContactPage() {
             </a>
           </div>
 
-          <div className="relative isolate overflow-hidden bg-[#080808] px-5 py-8 text-white sm:px-8 sm:py-10 lg:px-10 lg:py-12">
-            <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-              <div
-                className="absolute right-[-12%] top-[18%] hidden h-[34rem] w-[38rem] rotate-[-18deg] rounded-[42%] border border-white/[0.08] opacity-35 lg:block"
-                style={{
-                  background:
-                    "radial-gradient(ellipse at 32% 28%, rgba(255,255,255,.12), transparent 30%), radial-gradient(ellipse at 75% 73%, rgba(242,78,30,.25), transparent 35%), linear-gradient(140deg, #171717 5%, #090909 58%, #1b0c08 100%)",
-                  boxShadow:
-                    "inset 18px 18px 36px rgba(255,255,255,.05), inset -24px -28px 48px rgba(0,0,0,.9), 0 32px 90px rgba(0,0,0,.7)",
-                }}
-              >
-                <div className="absolute inset-[15%] rotate-[18deg] rounded-[40%] border border-white/[0.07] bg-black/30 shadow-[inset_12px_12px_28px_rgba(255,255,255,0.035)]" />
-                <div className="absolute -bottom-[14%] left-[12%] h-[54%] w-[72%] rotate-[11deg] rounded-[48%] border border-white/[0.06] bg-gradient-to-br from-[#171717] via-[#0a0a0a] to-[#23110c]" />
-              </div>
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_58%,rgba(242,78,30,0.08),transparent_35%)]" />
-            </div>
-
+          <div className="relative isolate overflow-hidden bg-[#F0EDE9] px-5 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12">
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_15%,rgba(242,78,30,0.1),transparent_45%)]" aria-hidden="true" />
             <div className="relative z-10 space-y-6">
-              <p className="max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
+              <p className="max-w-2xl text-sm leading-relaxed text-[#52504C] sm:text-base">
                 Start with your name, email and idea. Budget and timing can be worked
                 out together.
               </p>

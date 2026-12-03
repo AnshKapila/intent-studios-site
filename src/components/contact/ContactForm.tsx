@@ -51,7 +51,7 @@ function ChoiceGroup({
 }) {
   return (
     <fieldset className="space-y-2.5">
-      <legend className="text-sm font-medium text-white/85">{label}</legend>
+      <legend className="text-sm font-medium text-[#111111]">{label}</legend>
       <div className="flex flex-wrap gap-2">
         {options.map((option) => {
           const isSelected = selected.includes(option.value);
@@ -63,8 +63,8 @@ function ChoiceGroup({
               onClick={() => onToggle(option.value)}
               className={`min-h-9 border px-3 text-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F24E1E] ${
                 isSelected
-                  ? "border-white bg-white text-[#111111]"
-                  : "border-white/20 text-white/75 hover:border-white/60 hover:text-white"
+                  ? "border-[#111111] bg-[#111111] text-white"
+                  : "border-[#111111]/20 text-[#52504C] hover:border-[#111111]/50 hover:text-[#111111]"
               }`}
             >
               {option.label}
@@ -169,19 +169,23 @@ export function ContactForm() {
   }
 
   const inputClassName =
-    "min-h-10 w-full border-0 border-b border-white/15 bg-transparent px-0 py-2 text-sm text-white placeholder:text-white/80 focus:border-white focus:outline-none focus:ring-0";
+    "min-h-10 w-full border-0 border-b border-[#111111]/20 bg-transparent px-0 py-2 text-sm text-[#111111] placeholder:text-[#77716B] focus:border-[#F24E1E] focus:outline-none focus:ring-0";
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-7">
+    <form
+      onSubmit={handleSubmit}
+      noValidate
+      className="space-y-7 border border-white/80 bg-white/75 p-5 text-[#111111] shadow-[0_24px_70px_rgba(74,54,39,0.08)] backdrop-blur-xl sm:p-8"
+    >
       <div className="space-y-4">
-        <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/55">
+        <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#77716B]">
           01 / About you
         </p>
         <div className="space-y-3">
           <div className="space-y-1">
             <label
               htmlFor="contact-name"
-              className="block font-mono text-[9px] uppercase tracking-[0.06em] text-white/70"
+              className="block font-mono text-[9px] uppercase tracking-[0.06em] text-[#52504C]"
             >
               Your name <span className="text-[#F24E1E]">*</span>
             </label>
@@ -200,7 +204,7 @@ export function ContactForm() {
               className={inputClassName}
             />
             {errors.name && (
-              <p id="contact-name-error" role="alert" className="pt-1 text-xs text-[#FFD1C2]">
+              <p id="contact-name-error" role="alert" className="pt-1 text-xs text-[#D94114]">
                 {errors.name}
               </p>
             )}
@@ -209,7 +213,7 @@ export function ContactForm() {
           <div className="space-y-1">
             <label
               htmlFor="contact-email"
-              className="block font-mono text-[9px] uppercase tracking-[0.06em] text-white/70"
+              className="block font-mono text-[9px] uppercase tracking-[0.06em] text-[#52504C]"
             >
               Your email <span className="text-[#F24E1E]">*</span>
             </label>
@@ -230,7 +234,7 @@ export function ContactForm() {
               className={inputClassName}
             />
             {errors.email && (
-              <p id="contact-email-error" role="alert" className="pt-1 text-xs text-[#FFD1C2]">
+              <p id="contact-email-error" role="alert" className="pt-1 text-xs text-[#D94114]">
                 {errors.email}
               </p>
             )}
@@ -239,7 +243,7 @@ export function ContactForm() {
           <div className="space-y-1">
             <label
               htmlFor="contact-company"
-              className="block font-mono text-[9px] uppercase tracking-[0.06em] text-white/70"
+              className="block font-mono text-[9px] uppercase tracking-[0.06em] text-[#52504C]"
             >
               Company or website
             </label>
@@ -257,15 +261,15 @@ export function ContactForm() {
         </div>
       </div>
 
-      <div className="space-y-4 border-t border-white/10 pt-5">
-        <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/55">
+      <div className="space-y-4 border-t border-[#111111]/10 pt-5">
+        <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#77716B]">
           02 / Your project
         </p>
 
         <div className="space-y-1">
           <label
             htmlFor="contact-brief"
-            className="block font-mono text-[9px] uppercase tracking-[0.06em] text-white/70"
+            className="block font-mono text-[9px] uppercase tracking-[0.06em] text-[#52504C]"
           >
             Project details <span className="text-[#F24E1E]">*</span>
           </label>
@@ -283,7 +287,7 @@ export function ContactForm() {
             className={`${inputClassName} min-h-14 resize-y`}
           />
           {errors.brief && (
-            <p id="contact-brief-error" role="alert" className="pt-1 text-xs text-[#FFD1C2]">
+            <p id="contact-brief-error" role="alert" className="pt-1 text-xs text-[#D94114]">
               {errors.brief}
             </p>
           )}
@@ -311,14 +315,14 @@ export function ContactForm() {
         </div>
       </div>
 
-      <div className="space-y-4 border-t border-white/10 pt-4">
-        <p className="text-[11px] leading-relaxed text-white/60">
+      <div className="space-y-4 border-t border-[#111111]/10 pt-4">
+        <p className="text-[11px] leading-relaxed text-[#625C56]">
           Only your name, email and project details are required. Your details are used
           only to respond to this inquiry.
         </p>
         <button
           type="submit"
-          className="group flex min-h-24 w-full flex-col items-stretch justify-between bg-white p-4 text-left text-[#111111] transition-colors hover:bg-[#F5F5F5] sm:p-5"
+          className="group flex min-h-24 w-full flex-col items-stretch justify-between bg-[#111111] p-4 text-left text-white transition-colors hover:bg-[#F24E1E] sm:p-5"
         >
           <span className="text-xl font-medium tracking-[-0.04em] sm:text-2xl">
             Let’s make something memorable.

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { SITE } from "@/data/site";
 import { SERVICES, WEBSITE_TYPE_PAGES } from "@/data/services";
 import { SERVICE_PAGE_CONFIGS } from "@/data/service-pages";
 import { PHOTOS, type LocalPhotoAsset } from "@/data/media";
-import { LOGO_ROW_ONE, type ClientLogoItem } from "@/data/logos";
 import { Button } from "@/components/ui/Button";
 import { ServiceContactForm } from "@/components/services/ServiceContactForm";
+import {
+  ServicesOverviewShowcase,
+  type ServiceOverviewItem,
+} from "@/components/services/ServicesOverviewShowcase";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -17,28 +19,55 @@ export const metadata: Metadata = {
   },
 };
 
-interface OverviewServiceCard {
-  index: string;
-  title: string;
-  description: string;
-  href: string;
-  photo: LocalPhotoAsset;
-  timeline: string;
-  tag: string;
-}
-
-const SERVICE_META: Record<string, { timeline: string; tag: string }> = {
-  "website-design": { timeline: "3–6 weeks", tag: "Next.js & Shopify" },
-  "product-design": { timeline: "4–8 weeks", tag: "UI/UX & Systems" },
-  "brand-identity": { timeline: "2–4 weeks", tag: "Marks & Guidelines" },
-  "content-social": { timeline: "1–3 weeks", tag: "AI-Led Production" },
+const SERVICE_META: Record<
+  string,
+  { timeline: string; tag: string; description: string }
+> = {
+  "website-design": {
+    timeline: "3–6 weeks",
+    tag: "Next.js & Shopify",
+    description: "Marketing sites and storefronts built for conversion.",
+  },
+  "product-design": {
+    timeline: "4–8 weeks",
+    tag: "UI/UX & Systems",
+    description: "UX and interfaces for digital products.",
+  },
+  "brand-identity": {
+    timeline: "2–4 weeks",
+    tag: "Marks & Guidelines",
+    description: "Visual identity systems for digital-first brands.",
+  },
+  "content-social": {
+    timeline: "1–3 weeks",
+    tag: "AI-Led Production",
+    description: "Art-directed product visuals and social content.",
+  },
 };
 
-const ALL_SERVICES_LIST: OverviewServiceCard[] = [
+const SERVICE_OVERVIEW_FAQS = [
+  {
+    question: "Can I combine services?",
+    answer:
+      "Yes. Select multiple services in the enquiry form, or share the full brief and we can discuss the right scope.",
+  },
+  {
+    question: "How is project pricing scoped?",
+    answer:
+      "Pricing depends on the services, deliverables, integrations, and timeline in your brief. Share what you need for a project estimate.",
+  },
+  {
+    question: "How long does a project take?",
+    answer:
+      "Typical timelines are listed beside each service. The final schedule depends on the agreed scope and deliverables.",
+  },
+];
+
+const ALL_SERVICES_LIST: ServiceOverviewItem[] = [
   ...SERVICES.map((service) => ({
     index: service.index,
     title: service.name,
-    description: service.outcomeLine,
+    description: SERVICE_META[service.slug]?.description ?? service.outcomeLine,
     href: service.href,
     photo: SERVICE_PAGE_CONFIGS[service.slug].heroPhoto,
     timeline: SERVICE_META[service.slug]?.timeline ?? service.timeline,
@@ -47,8 +76,7 @@ const ALL_SERVICES_LIST: OverviewServiceCard[] = [
   {
     index: "05",
     title: WEBSITE_TYPE_PAGES.ecommerce.name,
-    description:
-      "Fast, editorial D2C storefronts built around product clarity, mobile speed, and checkout conversion.",
+    description: "D2C storefronts for clear product browsing.",
     href: WEBSITE_TYPE_PAGES.ecommerce.href,
     photo: PHOTOS.cosmeticBottle,
     timeline: WEBSITE_TYPE_PAGES.ecommerce.timeline,
@@ -57,8 +85,7 @@ const ALL_SERVICES_LIST: OverviewServiceCard[] = [
   {
     index: "06",
     title: WEBSITE_TYPE_PAGES.business.name,
-    description:
-      "High-trust digital flagships for startups, studios, and service firms that turn traffic into booked calls.",
+    description: "Websites for startups and service firms.",
     href: WEBSITE_TYPE_PAGES.business.href,
     photo: PHOTOS.stackedBooks,
     timeline: WEBSITE_TYPE_PAGES.business.timeline,
@@ -66,181 +93,86 @@ const ALL_SERVICES_LIST: OverviewServiceCard[] = [
   },
 ];
 
-function TrustLogoMark({ mark }: { mark: ClientLogoItem["mark"] }) {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-      className="shrink-0"
-    >
-      {mark === "bar" && (
-        <>
-          <rect x="3" y="4" width="5" height="16" rx="1.5" fill="currentColor" />
-          <rect
-            x="11"
-            y="9"
-            width="10"
-            height="11"
-            rx="1.5"
-            fill="currentColor"
-            fillOpacity="0.45"
-          />
-        </>
-      )}
-      {mark === "leaf" && (
-        <path
-          d="M5 19C5 10.5 10.5 5 19 5C19 13.5 13.5 19 5 19Z"
-          fill="currentColor"
-        />
-      )}
-      {mark === "pulse" && (
-        <path
-          d="M3 12H7L10 5L14 19L17 12H21"
-          stroke="currentColor"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      )}
-      {mark === "ring" && (
-        <>
-          <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="2.4" />
-          <circle cx="12" cy="12" r="3" fill="currentColor" />
-        </>
-      )}
-      {mark === "peak" && (
-        <path d="M3 19L12 5L21 19H3Z" fill="currentColor" />
-      )}
-      {mark === "arch" && (
-        <path
-          d="M5 19V11C5 7.13 8.13 4 12 4C15.87 4 19 7.13 19 11V19H15V11C15 9.34 13.66 8 12 8C10.34 8 9 9.34 9 11V19H5Z"
-          fill="currentColor"
-        />
-      )}
-    </svg>
-  );
-}
-
 export default function ServicesOverviewPage() {
   return (
     <>
-      {/* 1. Cobalt-Structured Hero: Oversized Left H1 + Split Subhead/CTA + Trust Logo Strip */}
-      <section className="bg-white dark:bg-[#111111] pt-36 pb-12 sm:pt-44 sm:pb-16">
+      <section className="flex min-h-[100svh] items-center bg-[#F7F4F1] pb-6 pt-24 dark:bg-[#181817] sm:py-28">
         <div className="intent-container">
-          <h1 className="type-h1 max-w-[960px] text-[#111111] dark:text-white">
-            Design, engineering &amp; AI production, under one{" "}
-            <span className="font-editorial font-normal text-[#F24E1E] dark:text-[#FFD1C2]">
-              roof.
-            </span>
-          </h1>
-
-          {/* Split subhead (left) + Primary Forma Kinetic Pill CTA (right) */}
-          <div className="mt-6 sm:mt-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <p className="type-p1 max-w-[540px] text-[#52504C] dark:text-[#A3A09A]">
-              One senior team across brand, web, product, and content. Most
-              clients start with a website or identity and stay for the rest.
-            </p>
-            <div className="shrink-0">
-              <Button href="#service-contact" variant="primary" size="lg">
-                Start a project
-              </Button>
+          <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-6">
+              <p className="mb-5 text-[13px] font-medium leading-5 text-[#F24E1E]">
+                Services / Intent Studios
+              </p>
+              <h1 className="type-h1 max-w-[650px] text-[#111111] dark:text-white">
+                Design services for{" "}
+                <span className="font-editorial font-normal text-[#F24E1E] dark:text-[#FFD1C2]">
+                  growing teams.
+                </span>
+              </h1>
+              <p className="type-p1 mt-4 max-w-[560px] text-[#52504C] dark:text-[#A3A09A]">
+                One senior team handles brand, web, product, and content from
+                strategy through launch.
+              </p>
+              <div className="mt-5">
+                <Button href="#service-contact" variant="primary" size="lg" showArrow>
+                  Start a project
+                </Button>
+              </div>
             </div>
-          </div>
 
-          {/* Client Logo / Trust Strip */}
-          <div className="mt-14 sm:mt-16 pt-8 border-t border-[#111111]/[0.08] dark:border-white/[0.08] flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            <span className="type-p3 shrink-0 text-[#52504C] dark:text-[#A3A09A]">
-              Trusted by teams at
-            </span>
-
-            <ul className="grid grid-cols-2 gap-x-8 gap-y-4 sm:grid-cols-3 lg:flex lg:flex-1 lg:items-center lg:justify-between lg:pl-12">
-              {LOGO_ROW_ONE.map((logo) => (
-                <li
-                  key={logo.id}
-                  className="inline-flex items-center gap-2 text-[#111111]/55 dark:text-white/55 transition-colors duration-200 hover:text-[#111111] dark:hover:text-white"
-                >
-                  <TrustLogoMark mark={logo.mark} />
-                  <span className="text-[14px] font-semibold tracking-[-0.02em] whitespace-nowrap">
-                    {logo.name}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-[#E4DED8] dark:bg-[#262523] lg:col-span-6">
+              <img
+                src={PHOTOS.scatteredCard.src}
+                srcSet={PHOTOS.scatteredCard.srcSet}
+                sizes="(max-width: 1023px) 100vw, 50vw"
+                width={PHOTOS.scatteredCard.width}
+                height={PHOTOS.scatteredCard.height}
+                alt={PHOTOS.scatteredCard.alt}
+                style={{
+                  objectPosition: PHOTOS.scatteredCard.objectPosition ?? "50% 50%",
+                }}
+                className="h-full w-full object-cover"
+                fetchPriority="high"
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Cobalt-Structured Services Grid ("Pick where to start") */}
+      <ServicesOverviewShowcase services={ALL_SERVICES_LIST} />
+
       <section
-        aria-labelledby="services-grid-heading"
-        className="bg-white dark:bg-[#111111] pt-8 pb-20 sm:pt-12 sm:pb-28"
+        aria-labelledby="service-faq-heading"
+        className="bg-[#F7F4F1] py-20 dark:bg-[#181817] sm:py-24"
       >
-        <div className="intent-container">
-          <h2
-            id="services-grid-heading"
-            className="type-h2 text-[#111111] dark:text-white"
-          >
-            Pick where to{" "}
-            <span className="font-editorial font-normal text-[#F24E1E] dark:text-[#FFD1C2]">
-              start.
-            </span>
-          </h2>
+        <div className="intent-container grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
+          <div className="max-w-xl">
+            <p className="mb-3 text-[13px] font-medium leading-5 text-[#F24E1E]">
+              FAQ
+            </p>
+            <h2
+              id="service-faq-heading"
+              className="type-h2 text-[#111111] dark:text-white"
+            >
+              Project questions
+            </h2>
+          </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {ALL_SERVICES_LIST.map((service) => (
-              <Link
-                key={service.href}
-                href={service.href}
-                className="group flex flex-col rounded-[16px] border border-[#111111]/[0.08] dark:border-white/[0.08] bg-[#F7F4F1] dark:bg-[#181817] p-3 transition-[border-color,background-color] duration-200 hover:border-[#F24E1E]/40"
-              >
-                {/* Top Landscape Image */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[12px] bg-[#111111]">
-                  <img
-                    src={service.photo.src}
-                    srcSet={service.photo.srcSet}
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    alt={service.photo.alt}
-                    style={{
-                      objectPosition: service.photo.objectPosition ?? "50% 50%",
-                    }}
-                    className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
-                  />
-                </div>
-
-                {/* Card Body */}
-                <div className="flex flex-1 flex-col justify-between p-4 pt-5 sm:p-5 sm:pt-6">
-                  <div>
-                    <span className="type-p3 font-mono font-semibold text-[#F24E1E]">
-                      {service.index}
-                    </span>
-                    <h3 className="type-h3 mt-2 text-[#111111] dark:text-white transition-colors duration-200 group-hover:text-[#F24E1E]">
-                      {service.title}
-                    </h3>
-                    <p className="type-p2 mt-2 text-[#52504C] dark:text-[#A3A09A] line-clamp-2">
-                      {service.description}
-                    </p>
-                  </div>
-
-                  {/* Compact Metadata Pills (Timeline + Scope Focus) */}
-                  <div className="mt-6 flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center rounded-[8px] border border-[#111111]/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#1F1E1C] px-3 py-1.5 text-[12px] font-medium leading-none text-[#111111] dark:text-[#F5F5F5]">
-                      {service.timeline}
-                    </span>
-                    <span className="inline-flex items-center rounded-[8px] border border-[#111111]/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#1F1E1C] px-3 py-1.5 text-[12px] font-medium leading-none text-[#52504C] dark:text-[#A3A09A]">
-                      {service.tag}
-                    </span>
-                  </div>
-                </div>
-              </Link>
+          <div className="divide-y divide-[#111111]/12 border-t border-[#111111]/12 dark:divide-white/12 dark:border-white/12">
+            {SERVICE_OVERVIEW_FAQS.map((item) => (
+              <article key={item.question} className="py-5 sm:py-6">
+                <h3 className="type-h3 text-[#111111] dark:text-white">
+                  {item.question}
+                </h3>
+                <p className="type-p2 mt-3 max-w-2xl text-[#52504C] dark:text-[#A3A09A]">
+                  {item.answer}
+                </p>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 3. End-of-Page Intent Orange Contact & Multi-Service Inquiry Band */}
       <ServiceContactForm />
     </>
   );

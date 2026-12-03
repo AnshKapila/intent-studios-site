@@ -5,7 +5,6 @@ import { ArrowLeft, ArrowUpRight, ChevronDown } from "lucide-react";
 import { PROJECTS, getProjectBySlug } from "@/data/projects";
 import { getServiceBySlug } from "@/data/services";
 import { SITE } from "@/data/site";
-import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { ProjectVisualFrame } from "@/components/ui/ProjectVisualFrame";
 import { ClientQuoteCard } from "@/components/sections/ClientQuoteCard";
 import { RelatedWorkSection } from "@/components/sections/RelatedWorkSection";
@@ -48,90 +47,97 @@ export default async function ProjectDetailPage({
       a.serviceSlug === project.serviceSlug && b.serviceSlug !== project.serviceSlug ? -1 : 1
     )
     .slice(0, 2);
+  const projectNumber = String(PROJECTS.findIndex((item) => item.slug === project.slug) + 1).padStart(2, "0");
+  const timeline = project.timeline.replace(/\s*\[[^\]]*placeholder[^\]]*\]/i, "");
+  const projectMonogram = project.title
+    .split(/\s+/)
+    .map((word) => word[0])
+    .join("")
+    .slice(0, 3);
 
   return (
     <>
-      {/* 1. Project Header */}
-      <section className="relative overflow-hidden bg-white dark:bg-[#111111] pt-32 pb-14 sm:pt-40 sm:pb-16">
-        <div className="absolute inset-0 bg-grid-dark opacity-50" aria-hidden="true" />
-        <div className="absolute inset-0 glow-edge-top-right opacity-65" aria-hidden="true" />
-
-        <div className="intent-container relative z-10 space-y-7">
-          <Link
-            href="/work/"
-            className="inline-flex min-h-[44px] items-center gap-2 text-sm text-[#52504C] dark:text-[#A0A0A0] hover:text-[#F5F5F5] transition-colors"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Back to Work
-          </Link>
-
-          <div className="space-y-4 max-w-4xl">
-            <div className="flex flex-wrap items-center gap-2.5">
-              <SectionEyebrow>{project.serviceName}</SectionEyebrow>
-              <span className="text-[13px] text-[#52504C] dark:text-[#A0A0A0]">
-                · {project.industryLabel}
-              </span>
-            </div>
-
-            <h1 className="text-[clamp(2rem,3.6vw,3rem)] font-medium leading-[1.1] tracking-[-0.03em] text-[#111111] dark:text-[#F5F5F5]">
-              {project.outcomeTitle}
-            </h1>
-
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-sm text-[#52504C] dark:text-[#A0A0A0]">
-              <span>
-                <strong className="font-semibold text-[#111111] dark:text-[#F5F5F5]">Project:</strong> {project.title}
-              </span>
-              <span>
-                <strong className="font-semibold text-[#111111] dark:text-[#F5F5F5]">Role:</strong> {project.role}
-              </span>
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-[#F24E1E] dark:text-[#FFD1C2] hover:text-white"
-                >
-                  Visit live site
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              )}
-            </div>
+      <section className="mt-[72px] grid min-h-[calc(100svh-72px)] bg-[#111111] text-white lg:grid-cols-[minmax(0,1fr)_minmax(340px,31vw)]">
+        <div className="group relative min-h-[64svh] overflow-hidden bg-[#0c0c0b] lg:min-h-[calc(100svh-72px)]">
+          <ProjectVisualFrame
+            project={project}
+            aspect="wide"
+            priority
+            className="absolute inset-0 !aspect-auto rounded-none"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/20"
+            aria-hidden="true"
+          />
+          <div className="absolute inset-x-0 top-0 flex items-center justify-between gap-4 p-5 text-[10px] font-medium uppercase tracking-[0.14em] text-white/80 sm:p-8">
+            <span>{project.serviceName}</span>
+            <span>{projectNumber} / {String(PROJECTS.length).padStart(2, "0")}</span>
           </div>
+          <h1 className="absolute bottom-7 left-5 right-5 text-[clamp(3.2rem,7vw,7.5rem)] font-semibold uppercase leading-[0.82] tracking-[-0.075em] text-white sm:bottom-10 sm:left-8 sm:right-8 lg:bottom-12 lg:left-12">
+            {project.title}
+          </h1>
         </div>
-      </section>
 
-      {/* 2. Hero Image + 3. At a Glance */}
-      <section className="border-t border-[#111111]/10 dark:border-white/10 bg-[#F7F4F1] dark:bg-[#111111] py-14 sm:py-20">
-        <div className="intent-container space-y-10">
-          <ProjectVisualFrame project={project} aspect="wide" />
+        <aside className="flex min-h-[480px] flex-col justify-between bg-[#181817] p-6 sm:p-8 lg:min-h-[calc(100svh-72px)] lg:p-10">
+          <div className="flex items-start justify-between gap-4">
+            <Link
+              href="/work/"
+              className="inline-flex min-h-11 items-center gap-2 text-xs font-medium uppercase tracking-[0.08em] text-white/65 transition-colors hover:text-white"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              All projects
+            </Link>
+            <span
+              aria-label={`${project.title} monogram`}
+              className="text-sm font-bold tracking-[-0.08em] text-white"
+            >
+              {projectMonogram}
+            </span>
+          </div>
 
-          <dl className="grid gap-5 rounded-[22px] border border-[#111111]/10 dark:border-white/10 bg-[#FAF9F7] dark:bg-[#181817] p-6 sm:grid-cols-2 lg:grid-cols-4 sm:p-8">
-            <div className="space-y-1">
-              <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[#52504C] dark:text-[#A0A0A0]">
-                Client
-              </dt>
-              <dd className="text-sm font-medium text-[#111111] dark:text-[#F5F5F5]">{project.atAGlance.client}</dd>
-            </div>
-            <div className="space-y-1">
-              <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[#52504C] dark:text-[#A0A0A0]">
-                What We Did
-              </dt>
-              <dd className="text-sm font-medium text-[#111111] dark:text-[#F5F5F5]">{project.atAGlance.whatWeDid}</dd>
-            </div>
-            <div className="space-y-1">
-              <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[#52504C] dark:text-[#A0A0A0]">
-                Timeline
-              </dt>
-              <dd className="text-sm font-medium text-[#111111] dark:text-[#F5F5F5]">{project.atAGlance.time}</dd>
-            </div>
-            <div className="space-y-1">
-              <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-[#52504C] dark:text-[#A0A0A0]">
-                Result
-              </dt>
-              <dd className="text-sm font-medium text-[#F24E1E] dark:text-[#FFD1C2]">{project.atAGlance.result}</dd>
-            </div>
-          </dl>
-        </div>
+          <div className="my-12 space-y-8 lg:my-0">
+            <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-white/45">
+              {project.industryLabel} / {project.serviceName}
+            </p>
+            <p className="text-base font-medium leading-[1.45] tracking-[-0.02em] text-white/90 sm:text-lg">
+              {project.outcomeTitle}
+            </p>
+            <dl className="divide-y divide-white/10 border-y border-white/10 text-xs">
+              <div className="flex items-start justify-between gap-5 py-3.5">
+                <dt className="text-white/45">Client</dt>
+                <dd className="text-right font-medium text-white/85">{project.title}</dd>
+              </div>
+              <div className="flex items-start justify-between gap-5 py-3.5">
+                <dt className="text-white/45">Timeline</dt>
+                <dd className="text-right font-medium text-white/85">{timeline}</dd>
+              </div>
+              <div className="flex items-start justify-between gap-5 py-3.5">
+                <dt className="text-white/45">Service</dt>
+                <dd className="text-right font-medium text-white/85">{project.serviceName}</dd>
+              </div>
+            </dl>
+          </div>
+
+          {project.liveUrl ? (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-5 text-xs font-semibold uppercase tracking-[0.08em] text-[#111111] transition-colors hover:bg-[#FFD1C2]"
+            >
+              Visit live site
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          ) : (
+            <Link
+              href="/work/"
+              className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-5 text-xs font-semibold uppercase tracking-[0.08em] text-[#111111] transition-colors hover:bg-[#FFD1C2]"
+            >
+              Explore all projects
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          )}
+        </aside>
       </section>
 
       {/* 4. The Situation + 5. The Decisions + 6. What We Made + 7. The Result */}

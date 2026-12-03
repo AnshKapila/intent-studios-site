@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowUpRight, Search } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
 import { ProjectVisualFrame } from "@/components/ui/ProjectVisualFrame";
+import { ProjectScrollReveal } from "@/components/work/ProjectScrollReveal";
 import { cn } from "@/lib/utils";
 
 const CATEGORY_FILTERS = [
@@ -153,18 +154,20 @@ export function WorkFilterGrid() {
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between gap-3 border-b border-[#111111]/20 dark:border-white/20 py-3 text-[10px] font-medium uppercase tracking-[0.08em] text-[#52504C] dark:text-[#A0A0A0] sm:text-[11px]">
-                    <span className="truncate">{project.serviceName}</span>
-                    <span className="shrink-0">{project.industryLabel}</span>
-                  </div>
-                  <div className="flex items-start justify-between gap-3 pt-3">
-                    <p className="line-clamp-2 text-sm leading-relaxed text-[#52504C] dark:text-[#A0A0A0]">
-                      {project.outcomeTitle}
-                    </p>
-                    <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#111111]/20 dark:border-white/20 text-[#111111] dark:text-[#F5F5F5] transition-colors group-hover:border-[#F24E1E] group-hover:bg-[#F24E1E] group-hover:text-white">
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                  </div>
+                  <ProjectScrollReveal>
+                    <div className="flex items-center justify-between gap-3 border-b border-[#111111]/20 dark:border-white/20 py-3 text-[10px] font-medium uppercase tracking-[0.08em] text-[#52504C] dark:text-[#A0A0A0] sm:text-[11px]">
+                      <span className="truncate">{project.serviceName}</span>
+                      <span className="shrink-0">{project.industryLabel}</span>
+                    </div>
+                    <div className="flex items-start justify-between gap-3 pt-3">
+                      <p className="line-clamp-2 text-sm leading-relaxed text-[#52504C] dark:text-[#A0A0A0]">
+                        {project.outcomeTitle}
+                      </p>
+                      <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#111111]/20 dark:border-white/20 text-[#111111] dark:text-[#F5F5F5] transition-colors group-hover:border-[#F24E1E] group-hover:bg-[#F24E1E] group-hover:text-white">
+                        <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                    </div>
+                  </ProjectScrollReveal>
                 </Link>
               );
             })}

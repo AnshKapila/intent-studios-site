@@ -6,6 +6,7 @@ import { PROJECTS, getProjectBySlug } from "@/data/projects";
 import { getProjectGalleryPhotos, type LocalPhotoAsset } from "@/data/media";
 import { SITE } from "@/data/site";
 import { ProjectVisualFrame } from "@/components/ui/ProjectVisualFrame";
+import { ProjectScrollReveal } from "@/components/work/ProjectScrollReveal";
 
 function ProjectStoryImage({
   photo,
@@ -180,9 +181,11 @@ export default async function ProjectDetailPage({
             <span>The problem</span>
             <span>01</span>
           </div>
-          <h2 className="max-w-[30ch] text-[clamp(2rem,4.7vw,4.5rem)] font-medium uppercase leading-[0.98] tracking-[-0.055em] text-[#111111] dark:text-[#F5F5F5]">
-            {project.situation}
-          </h2>
+          <ProjectScrollReveal>
+            <h2 className="max-w-[30ch] text-[clamp(2rem,4.7vw,4.5rem)] font-medium uppercase leading-[0.98] tracking-[-0.055em] text-[#111111] dark:text-[#F5F5F5]">
+              {project.situation}
+            </h2>
+          </ProjectScrollReveal>
         </div>
       </section>
 
@@ -201,14 +204,14 @@ export default async function ProjectDetailPage({
             <span>The solution</span>
             <span>02</span>
           </div>
-          <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,0.42fr)] lg:items-end">
+          <ProjectScrollReveal className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,0.42fr)] lg:items-end">
             <h2 className="text-[clamp(2rem,4.7vw,4.5rem)] font-medium uppercase leading-[0.98] tracking-[-0.055em] text-[#111111] dark:text-[#F5F5F5]">
               {project.outcomeTitle}
             </h2>
             <p className="max-w-xl text-sm leading-relaxed text-[#52504C] dark:text-[#A0A0A0] sm:text-base">
               {project.decisions.join(" ")}
             </p>
-          </div>
+          </ProjectScrollReveal>
         </div>
       </section>
 
@@ -233,9 +236,11 @@ export default async function ProjectDetailPage({
             <span>Conclusion</span>
             <span>03</span>
           </div>
-          <p className="max-w-2xl text-base leading-relaxed text-[#111111] dark:text-[#F5F5F5] sm:text-lg">
-            {project.resultDetail}
-          </p>
+          <ProjectScrollReveal>
+            <p className="max-w-2xl text-base leading-relaxed text-[#111111] dark:text-[#F5F5F5] sm:text-lg">
+              {project.resultDetail}
+            </p>
+          </ProjectScrollReveal>
         </div>
       </section>
 

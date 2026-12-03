@@ -125,6 +125,35 @@ export const SERVICE_PHOTOS: Record<ServiceSlug, LocalPhotoAsset> = {
   "content-social": PHOTOS.coffeePourWarm,
 };
 
+const SERVICE_GALLERY_PHOTOS: Record<ServiceSlug, LocalPhotoAsset[]> = {
+  "website-design": [PHOTOS.studioNotebook, PHOTOS.stackedBooks, PHOTOS.scatteredCard],
+  "product-design": [PHOTOS.darkLightTunnel, PHOTOS.scatteredCard, PHOTOS.stackedBooks],
+  "brand-identity": [PHOTOS.paperEdgesDark, PHOTOS.sunlitLamp, PHOTOS.stackedBooks],
+  "content-social": [PHOTOS.coffeePourWarm, PHOTOS.cosmeticBottle, PHOTOS.paperEdgesDark],
+};
+
 export function getProjectPhoto(slug: string): LocalPhotoAsset {
   return PROJECT_PHOTOS[slug] ?? PHOTOS.studioNotebook;
+}
+
+export function getProjectGalleryPhotos(
+  slug: string,
+  serviceSlug: ServiceSlug
+): [LocalPhotoAsset, LocalPhotoAsset, LocalPhotoAsset] {
+  const heroSrc = getProjectPhoto(slug).src;
+  const preferredPhotos = SERVICE_GALLERY_PHOTOS[serviceSlug].filter(
+    (photo) => photo.src !== heroSrc
+  );
+  const remainingPhotos = Object.values(PHOTOS).filter(
+    (photo) =>
+      photo.src !== heroSrc &&
+      !preferredPhotos.some((preferredPhoto) => preferredPhoto.src === photo.src)
+  );
+  const galleryPhotos = [...preferredPhotos, ...remainingPhotos];
+
+  return [
+    galleryPhotos[0],
+    galleryPhotos[1],
+    galleryPhotos[2],
+  ];
 }

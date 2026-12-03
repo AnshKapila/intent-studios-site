@@ -1,14 +1,47 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, ChevronDown } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { PROJECTS, getProjectBySlug } from "@/data/projects";
-import { getServiceBySlug } from "@/data/services";
+import { getProjectGalleryPhotos, type LocalPhotoAsset } from "@/data/media";
 import { SITE } from "@/data/site";
 import { ProjectVisualFrame } from "@/components/ui/ProjectVisualFrame";
-import { ClientQuoteCard } from "@/components/sections/ClientQuoteCard";
-import { RelatedWorkSection } from "@/components/sections/RelatedWorkSection";
-import { ClosingBand } from "@/components/sections/ClosingBand";
+
+function ProjectStoryImage({
+  photo,
+  caption,
+  sizes,
+}: {
+  photo: LocalPhotoAsset;
+  caption?: string;
+  sizes: string;
+}) {
+  return (
+    <figure className="min-w-0">
+      <div className="aspect-[16/10] overflow-hidden bg-[#181817]">
+        <img
+          src={photo.src}
+          srcSet={photo.srcSet}
+          sizes={sizes}
+          width={photo.width}
+          height={photo.height}
+          alt={photo.alt}
+          loading="lazy"
+          decoding="async"
+          data-source={photo.source}
+          data-subject={photo.subject}
+          style={{ objectPosition: photo.objectPosition || "50% 50%" }}
+          className="h-full w-full object-cover"
+        />
+      </div>
+      {caption && (
+        <figcaption className="border-b border-[#111111]/20 dark:border-white/20 py-3 text-[10px] font-medium uppercase tracking-[0.1em] text-[#52504C] dark:text-[#A0A0A0]">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
 
 export function generateStaticParams() {
   return PROJECTS.map((project) => ({ project: project.slug }));
@@ -41,13 +74,14 @@ export default async function ProjectDetailPage({
   const project = getProjectBySlug(slug);
   if (!project) notFound();
 
-  const linkedService = getServiceBySlug(project.serviceSlug);
+  const projectIndex = PROJECTS.findIndex((item) => item.slug === project.slug);
   const relatedProjects = PROJECTS.filter((p) => p.slug !== project.slug)
     .sort((a, b) =>
       a.serviceSlug === project.serviceSlug && b.serviceSlug !== project.serviceSlug ? -1 : 1
     )
     .slice(0, 2);
-  const projectNumber = String(PROJECTS.findIndex((item) => item.slug === project.slug) + 1).padStart(2, "0");
+  const projectNumber = String(projectIndex + 1).padStart(2, "0");
+  const galleryPhotos = getProjectGalleryPhotos(project.slug, project.serviceSlug);
   const timeline = project.timeline.replace(/\s*\[[^\]]*placeholder[^\]]*\]/i, "");
   const projectMonogram = project.title
     .split(/\s+/)
@@ -140,112 +174,147 @@ export default async function ProjectDetailPage({
         </aside>
       </section>
 
-      {/* 4. The Situation + 5. The Decisions + 6. What We Made + 7. The Result */}
-      <section className="border-t border-[#111111]/10 dark:border-white/10 bg-white dark:bg-[#111111] py-16 sm:py-24">
-        <div className="intent-container max-w-4xl space-y-14">
-          <div className="space-y-3">
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#111111] dark:text-[#F5F5F5]">
-              The situation
-            </h2>
-            <p className="text-base sm:text-lg leading-relaxed text-[#52504C] dark:text-[#A0A0A0]">
-              {project.situation}
-            </p>
+      <section className="bg-[#efeeeb] py-16 dark:bg-[#111111] sm:py-24">
+        <div className="intent-container">
+          <div className="mb-7 flex items-center justify-between border-t border-[#111111]/20 pt-3 text-[10px] font-medium uppercase tracking-[0.14em] text-[#52504C] dark:border-white/20 dark:text-[#A0A0A0]">
+            <span>The problem</span>
+            <span>01</span>
           </div>
-
-          <div className="space-y-4">
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#111111] dark:text-[#F5F5F5]">
-              The decisions
-            </h2>
-            <ul className="space-y-3">
-              {project.decisions.map((decision, i) => (
-                <li
-                  key={decision}
-                  className="flex items-start gap-4 rounded-2xl border border-[#111111]/10 dark:border-white/10 bg-[#FAF9F7] dark:bg-[#181817] p-5"
-                >
-                  <span className="tabular-nums text-xs font-semibold text-[#F24E1E] pt-1">
-                    0{i + 1}
-                  </span>
-                  <p className="text-sm sm:text-base leading-relaxed text-[#111111] dark:text-[#F5F5F5]/90">
-                    {decision}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="space-y-5">
-            <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-[#111111] dark:text-[#F5F5F5]">
-              What we made
-            </h2>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {project.whatWeMade.map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-2xl border border-[#111111]/10 dark:border-white/10 bg-[#FAF9F7] dark:bg-[#181817] p-6 space-y-2"
-                >
-                  <h3 className="text-base font-semibold text-[#111111] dark:text-[#F5F5F5]">{item.label}</h3>
-                  <p className="text-sm leading-relaxed text-[#52504C] dark:text-[#A0A0A0]">{item.description}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="space-y-3 rounded-2xl border border-[#F24E1E]/25 bg-[#FAF9F7] dark:bg-[#181817] p-7">
-            <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[#111111] dark:text-[#F5F5F5]">
-              The result
-            </h2>
-            <p className="text-base leading-relaxed text-[#52504C] dark:text-[#A0A0A0]">
-              {project.resultDetail}
-            </p>
-          </div>
-
-          {/* 8. Client Quote */}
-          <ClientQuoteCard {...project.clientQuote} />
-
-          {/* 9. Under the Hood (Collapsible) */}
-          <details className="group rounded-2xl border border-[#111111]/10 dark:border-white/10 bg-[#FAF9F7] dark:bg-[#181817]">
-            <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between px-6 py-4 text-base font-semibold text-[#111111] dark:text-[#F5F5F5]">
-              <span>Under the hood — technical details</span>
-              <ChevronDown
-                className="h-4 w-4 text-[#52504C] dark:text-[#A0A0A0] transition-transform duration-200 group-open:rotate-180"
-                aria-hidden="true"
-              />
-            </summary>
-            <div className="border-t border-[#111111]/10 dark:border-white/10 px-6 py-5 space-y-4">
-              <div className="flex flex-wrap gap-2">
-                {project.underTheHood.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-xs font-medium text-[#F24E1E] dark:text-[#FFD1C2]"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-              <ul className="space-y-2 text-sm text-[#52504C] dark:text-[#A0A0A0] list-disc pl-5">
-                {project.underTheHood.architectureNotes.map((note) => (
-                  <li key={note}>{note}</li>
-                ))}
-              </ul>
-            </div>
-          </details>
+          <h2 className="max-w-[30ch] text-[clamp(2rem,4.7vw,4.5rem)] font-medium uppercase leading-[0.98] tracking-[-0.055em] text-[#111111] dark:text-[#F5F5F5]">
+            {project.situation}
+          </h2>
         </div>
       </section>
 
-      {/* 10. Related Work (2 projects + link to this project's service page) */}
-      <RelatedWorkSection
-        projects={relatedProjects}
-        eyebrow="Keep Exploring"
-        heading="More work from the studio."
-        serviceLink={
-          linkedService
-            ? { label: `Explore ${linkedService.name}`, href: linkedService.href }
-            : undefined
-        }
-      />
+      <section className="bg-[#efeeeb] px-4 pb-8 dark:bg-[#111111] sm:px-8 sm:pb-12">
+        <div className="mx-auto max-w-[1440px]">
+          <ProjectStoryImage
+            photo={galleryPhotos[0]}
+            sizes="(max-width: 767px) 100vw, 90vw"
+          />
+        </div>
+      </section>
 
-      {/* 11. Closing Band */}
-      <ClosingBand />
+      <section className="bg-[#efeeeb] py-16 dark:bg-[#111111] sm:py-24">
+        <div className="intent-container">
+          <div className="mb-7 flex items-center justify-between border-t border-[#111111]/20 pt-3 text-[10px] font-medium uppercase tracking-[0.14em] text-[#52504C] dark:border-white/20 dark:text-[#A0A0A0]">
+            <span>The solution</span>
+            <span>02</span>
+          </div>
+          <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,0.42fr)] lg:items-end">
+            <h2 className="text-[clamp(2rem,4.7vw,4.5rem)] font-medium uppercase leading-[0.98] tracking-[-0.055em] text-[#111111] dark:text-[#F5F5F5]">
+              {project.outcomeTitle}
+            </h2>
+            <p className="max-w-xl text-sm leading-relaxed text-[#52504C] dark:text-[#A0A0A0] sm:text-base">
+              {project.decisions.join(" ")}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#efeeeb] px-4 pb-8 dark:bg-[#111111] sm:px-8 sm:pb-12">
+        <div className="mx-auto grid max-w-[1440px] gap-3 sm:grid-cols-2 sm:gap-4">
+          <ProjectStoryImage
+            photo={galleryPhotos[1]}
+            caption={project.whatWeMade[0]?.label}
+            sizes="(max-width: 639px) 100vw, 50vw"
+          />
+          <ProjectStoryImage
+            photo={galleryPhotos[2]}
+            caption={project.whatWeMade[1]?.label}
+            sizes="(max-width: 639px) 100vw, 50vw"
+          />
+        </div>
+      </section>
+
+      <section className="bg-[#efeeeb] py-16 dark:bg-[#111111] sm:py-24">
+        <div className="intent-container">
+          <div className="mb-7 flex items-center justify-between border-t border-[#111111]/20 pt-3 text-[10px] font-medium uppercase tracking-[0.14em] text-[#52504C] dark:border-white/20 dark:text-[#A0A0A0]">
+            <span>Conclusion</span>
+            <span>03</span>
+          </div>
+          <p className="max-w-2xl text-base leading-relaxed text-[#111111] dark:text-[#F5F5F5] sm:text-lg">
+            {project.resultDetail}
+          </p>
+        </div>
+      </section>
+
+      <section className="border-t border-[#111111]/10 bg-[#f7f6f4] py-16 dark:border-white/10 dark:bg-[#0c0c0b] sm:py-20">
+        <div className="intent-container space-y-8">
+          <div className="flex flex-col gap-5 border-t border-[#111111]/20 pt-3 dark:border-white/20 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#52504C] dark:text-[#A0A0A0]">
+                More projects
+              </p>
+              <h2 className="mt-2 text-[clamp(2.5rem,5vw,4.5rem)] font-medium uppercase leading-[0.9] tracking-[-0.06em] text-[#111111] dark:text-[#F5F5F5]">
+                View more
+              </h2>
+            </div>
+            <Link
+              href="/work/"
+              className="inline-flex min-h-11 items-center justify-between gap-8 rounded-full border border-[#111111]/20 px-5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#111111] transition-colors hover:bg-[#111111] hover:text-white dark:border-white/20 dark:text-[#F5F5F5] dark:hover:bg-white dark:hover:text-[#111111]"
+            >
+              All projects
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(15rem,0.8fr)]">
+            {relatedProjects.map((relatedProject, index) => (
+              <Link
+                key={relatedProject.slug}
+                href={`/work/${relatedProject.slug}/`}
+                className="group min-w-0"
+              >
+                <div className="relative overflow-hidden bg-[#181817]">
+                  <ProjectVisualFrame
+                    project={relatedProject}
+                    aspect="wide"
+                    className="rounded-none transition-transform duration-500 group-hover:scale-[1.035]"
+                  />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/20"
+                    aria-hidden="true"
+                  />
+                  <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-4 p-4 text-white">
+                    <span className="text-sm font-semibold uppercase tracking-[-0.02em]">
+                      {relatedProject.title}
+                    </span>
+                    <span className="text-[10px] font-medium uppercase tracking-[0.1em]">
+                      {relatedProject.industryLabel}
+                    </span>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between gap-3 border-b border-[#111111]/20 py-3 text-[10px] font-medium uppercase tracking-[0.08em] text-[#52504C] dark:border-white/20 dark:text-[#A0A0A0]">
+                  <span>{relatedProject.serviceName}</span>
+                  <span>0{index + 1}</span>
+                </div>
+              </Link>
+            ))}
+
+            <aside className="flex min-h-[300px] flex-col justify-between bg-white p-6 dark:bg-[#181817] sm:col-span-2 lg:col-span-1">
+              <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#52504C] dark:text-[#A0A0A0]">
+                Intent Studios / Get in touch
+              </p>
+              <div className="my-8 space-y-3">
+                <h3 className="text-2xl font-medium uppercase leading-[0.98] tracking-[-0.04em] text-[#111111] dark:text-[#F5F5F5]">
+                  Have a project in mind?
+                </h3>
+                <p className="text-sm leading-relaxed text-[#52504C] dark:text-[#A0A0A0]">
+                  Tell us what you are building. We will help you find a clear next step.
+                </p>
+              </div>
+              <Link
+                href={SITE.primaryCta.href}
+                className="flex min-h-11 items-center justify-between gap-3 rounded-full bg-[#111111] px-4 text-[10px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#F24E1E] dark:bg-white dark:text-[#111111] dark:hover:bg-[#FFD1C2]"
+              >
+                {SITE.primaryCta.label}
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </aside>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

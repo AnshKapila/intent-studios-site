@@ -111,6 +111,7 @@ export function ServiceVisualGallery({
             {rowOneLoop.map(({ item, index }, loopIdx) => (
               <button
                 key={`r1-${item.id}-${loopIdx}`}
+                data-button-shape="media"
                 type="button"
                 onClick={() => setLightboxIndex(index)}
                 aria-label={`View ${item.title} full screen`}
@@ -153,6 +154,7 @@ export function ServiceVisualGallery({
             {rowTwoLoop.map(({ item, index }, loopIdx) => (
               <button
                 key={`r2-${item.id}-${loopIdx}`}
+                data-button-shape="media"
                 type="button"
                 onClick={() => setLightboxIndex(index)}
                 aria-label={`View ${item.title} full screen`}

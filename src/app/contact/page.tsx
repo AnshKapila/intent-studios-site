@@ -93,7 +93,7 @@ export default function ContactPage() {
             <div className="grid gap-3 sm:grid-cols-2">
               <a
                 href={`mailto:${SITE.contact.email}`}
-                className="flex min-h-[52px] items-center gap-3 border border-[#111111]/10 bg-white px-4 py-3 text-sm text-[#111111] transition-colors hover:border-[#F24E1E] dark:border-white/10 dark:bg-[#181817] dark:text-[#F5F5F5]"
+                className="flex min-h-[52px] items-center gap-3 rounded-full border border-[#111111]/10 bg-white px-5 py-3 text-sm text-[#111111] transition-colors hover:border-[#F24E1E] dark:border-white/10 dark:bg-[#181817] dark:text-[#F5F5F5]"
               >
                 <Mail className="h-4 w-4 shrink-0 text-[#F24E1E]" aria-hidden="true" />
                 <span className="truncate">{SITE.contact.email}</span>
@@ -102,7 +102,7 @@ export default function ContactPage() {
                 href={SITE.contact.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-[52px] items-center gap-3 border border-[#111111]/10 bg-white px-4 py-3 text-sm text-[#111111] transition-colors hover:border-[#F24E1E] dark:border-white/10 dark:bg-[#181817] dark:text-[#F5F5F5]"
+                className="flex min-h-[52px] items-center gap-3 rounded-full border border-[#111111]/10 bg-white px-5 py-3 text-sm text-[#111111] transition-colors hover:border-[#F24E1E] dark:border-white/10 dark:bg-[#181817] dark:text-[#F5F5F5]"
               >
                 <MessageSquare className="h-4 w-4 shrink-0 text-[#F24E1E]" aria-hidden="true" />
                 <span>{SITE.contact.whatsappLabel}</span>

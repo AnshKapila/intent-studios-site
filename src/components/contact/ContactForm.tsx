@@ -149,7 +149,7 @@ export function ContactForm() {
           <div className="flex flex-wrap gap-4 pt-2">
             <Link
               href="/thank-you/"
-              className="inline-flex min-h-11 items-center gap-2 bg-[#111111] px-4 text-sm font-medium text-white transition-colors hover:bg-[#F24E1E]"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#111111] px-5 text-sm font-medium text-white transition-colors hover:bg-[#F24E1E]"
             >
               Continue
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -322,7 +322,7 @@ export function ContactForm() {
         </p>
         <button
           type="submit"
-          className="group flex min-h-24 w-full flex-col items-stretch justify-between bg-[#111111] p-4 text-left text-white transition-colors hover:bg-[#F24E1E] sm:p-5"
+          className="group flex min-h-24 w-full flex-col items-stretch justify-between rounded-full bg-[#111111] p-4 text-left text-white transition-colors hover:bg-[#F24E1E] sm:p-5"
         >
           <span className="text-xl font-medium tracking-[-0.04em] sm:text-2xl">
             Let’s make something memorable.

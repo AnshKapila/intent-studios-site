@@ -242,7 +242,7 @@ export function ServiceContactForm({
                           return (
                             <span
                               key={slug}
-                              className="inline-flex items-center gap-1 rounded-[8px] bg-[#111111] dark:bg-white px-2.5 py-1 text-[12px] font-medium text-white dark:text-[#111111]"
+                              className="inline-flex items-center gap-1 rounded-full bg-[#111111] dark:bg-white px-2.5 py-1 text-[12px] font-medium text-white dark:text-[#111111]"
                             >
                               <span>{svc.name}</span>
                               {selectedServices.length > 1 && (

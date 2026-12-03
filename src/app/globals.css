@@ -163,6 +163,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+button:not([data-button-shape="media"]),
+[role="button"]:not([data-button-shape="media"]) {
+  border-radius: var(--radius-pill);
+}
+
 /* ==========================================================================
    LOCKED TYPOGRAPHY SCALE (8px Grid x Golden Ratio 1.618)
    Desktop: H1 64/72 | H2 40/48 | H3 24/32 | P1 20/32 | P2 16/24 | P3 13/20

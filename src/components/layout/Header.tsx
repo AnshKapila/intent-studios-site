@@ -96,7 +96,7 @@ export function Header() {
               aria-expanded={menuOpen}
               aria-controls="mobile-nav-drawer"
               aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-[8px] border border-[#111111]/15 dark:border-white/20 bg-transparent text-[#111111] dark:text-[#F5F5F5] cursor-pointer transition-[background-color,border-color] duration-150 hover:bg-[#111111]/[0.04] dark:hover:bg-white/[0.06]"
+              className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[#111111]/15 dark:border-white/20 bg-transparent text-[#111111] dark:text-[#F5F5F5] cursor-pointer transition-[background-color,border-color] duration-150 hover:bg-[#111111]/[0.04] dark:hover:bg-white/[0.06]"
             >
               {menuOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />

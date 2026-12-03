@@ -96,11 +96,11 @@ const ALL_SERVICES_LIST: ServiceOverviewItem[] = [
 export default function ServicesOverviewPage() {
   return (
     <>
-      <section className="flex min-h-[100svh] items-center bg-[#F7F4F1] pb-6 pt-24 dark:bg-[#181817] sm:py-28">
+      <section className="bg-[#F7F4F1] pt-28 pb-10 dark:bg-[#181817] sm:pt-32 sm:pb-12 lg:pt-36 lg:pb-14">
         <div className="intent-container">
-          <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-16">
+          <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-6">
-              <p className="mb-5 text-[13px] font-medium leading-5 text-[#F24E1E]">
+              <p className="mb-4 text-[13px] font-medium leading-5 text-[#F24E1E]">
                 Services / Intent Studios
               </p>
               <h1 className="type-h1 max-w-[650px] text-[#111111] dark:text-white">
@@ -143,7 +143,7 @@ export default function ServicesOverviewPage() {
 
       <section
         aria-labelledby="service-faq-heading"
-        className="bg-[#F7F4F1] py-20 dark:bg-[#181817] sm:py-24"
+        className="bg-[#F7F4F1] py-14 dark:bg-[#181817] sm:py-16"
       >
         <div className="intent-container grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
           <div className="max-w-xl">

@@ -32,7 +32,7 @@ export function ServicesOverviewShowcase({
 
   return (
     <>
-      <section className="bg-[#F7F4F1] py-20 dark:bg-[#181817] sm:py-24">
+      <section className="border-t border-[#111111]/8 bg-[#F7F4F1] pt-10 pb-14 dark:border-white/8 dark:bg-[#181817] sm:pt-12 sm:pb-16">
         <div className="intent-container">
           <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(280px,0.8fr)] sm:items-end sm:gap-10">
             <div>
@@ -49,7 +49,7 @@ export function ServicesOverviewShowcase({
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {featuredServices.map((service, index) => {
               const photo = index === 0 ? PHOTOS.fitnessGym : PHOTOS.sunlitLamp;
 
@@ -122,10 +122,10 @@ export function ServicesOverviewShowcase({
       <section
         id="services"
         aria-labelledby="services-heading"
-        className="bg-white py-20 dark:bg-[#111111] sm:py-24"
+        className="bg-white py-14 dark:bg-[#111111] sm:py-16"
       >
         <div className="intent-container">
-          <div className="mb-10 grid gap-4 sm:mb-12 sm:grid-cols-[minmax(0,1fr)_minmax(280px,0.8fr)] sm:items-end sm:gap-10">
+          <div className="mb-8 grid gap-4 sm:mb-10 sm:grid-cols-[minmax(0,1fr)_minmax(280px,0.8fr)] sm:items-end sm:gap-10">
             <div>
               <p className="mb-3 text-[13px] font-medium leading-5 text-[#F24E1E]">
                 What we offer

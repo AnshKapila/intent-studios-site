@@ -108,8 +108,8 @@ export function Button({
             : "bg-[#111111] text-white"
         )}
       >
-        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-7" />
-        <ArrowRight className="absolute h-3.5 w-3.5 -translate-x-7 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0" />
+        <ArrowRight className="h-3.5 w-3.5 transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-7 group-hover:rotate-45 motion-reduce:transition-none" />
+        <ArrowRight className="absolute h-3.5 w-3.5 -translate-x-7 -rotate-90 transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-hover:rotate-0 motion-reduce:transition-none" />
       </span>
       <span className="flex-1 text-center">{children}</span>
     </>

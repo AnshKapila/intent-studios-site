@@ -19,13 +19,13 @@ interface AudienceTab {
 const AUDIENCE_TABS: AudienceTab[] = [
   {
     index: "1",
-    name: "Fitness & Wellness",
-    href: "/who-we-help/fitness-wellness/",
+    name: "Consultants & Solopreneurs",
+    href: "/who-we-help/",
     description:
-      "Performance gyms, boutique studios, and recovery clubs whose in-person experience outpaces their digital presence. We turn local and Instagram attention into frictionless trial bookings.",
-    focusValue: "Mobile trial booking & local authority",
-    timeline: "3 – 5 weeks",
-    photo: PHOTOS.fitnessGym,
+      "Independent advisors, coaches, and specialists who need visitors to instantly grasp what they consult in, trust their authority, and know exactly how to connect or book a call.",
+    focusValue: "Authority branding & client connection clarity",
+    timeline: "2 – 4 weeks",
+    photo: PHOTOS.stackedBooks,
   },
   {
     index: "2",
@@ -112,25 +112,50 @@ export function WhoWeHelpScarletSection() {
                     key={tab.name}
                     type="button"
                     role="tab"
+                    data-button-shape="media"
                     aria-selected={isActive}
                     onMouseEnter={() => setActiveIdx(idx)}
                     onFocus={() => setActiveIdx(idx)}
                     onClick={() => setActiveIdx(idx)}
                     className={cn(
-                      "group flex w-full cursor-pointer items-center justify-between rounded-[12px] px-5 py-4 text-left",
-                      "transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                      "group/icp relative flex w-full cursor-pointer items-center justify-between overflow-hidden rounded-[12px] px-5 py-4 text-left",
+                      "transition-[background-color,color,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
                       isActive
-                        ? "bg-[#F7F4F1] dark:bg-[#1F1E1C] text-[#111111] dark:text-white border border-[#111111]/12 dark:border-white/15"
-                        : "bg-transparent text-[#7C756D] dark:text-[#7A7772] border border-transparent hover:bg-[#F7F4F1]/70 dark:hover:bg-white/[0.04] hover:text-[#111111] dark:hover:text-white"
+                        ? "bg-[#111111] text-white dark:bg-white dark:text-[#111111] border border-transparent"
+                        : "bg-transparent text-[#52504C] dark:text-[#A3A09A] border border-transparent hover:text-[#111111] dark:hover:text-white"
                     )}
                   >
-                    <span className="flex items-center gap-3.5">
+                    {/* Left-to-right blurred neutral dark-gray gradient sweep on hover (matches Work filter) */}
+                    {!isActive && (
+                      <>
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-y-0 left-0 w-[135%] -translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/icp:translate-x-0 motion-reduce:transition-none dark:hidden"
+                          style={{
+                            background:
+                              "linear-gradient(90deg, rgba(17,17,17,0.10) 0%, rgba(17,17,17,0.07) 68%, rgba(17,17,17,0.14) 84%, rgba(17,17,17,0) 100%)",
+                            filter: "blur(5px)",
+                          }}
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none hidden dark:block absolute inset-y-0 left-0 w-[135%] -translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/icp:translate-x-0 motion-reduce:transition-none"
+                          style={{
+                            background:
+                              "linear-gradient(90deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.09) 68%, rgba(255,255,255,0.18) 84%, rgba(255,255,255,0) 100%)",
+                            filter: "blur(5px)",
+                          }}
+                        />
+                      </>
+                    )}
+
+                    <span className="relative z-10 flex items-center gap-3.5">
                       <span
                         className={cn(
                           "tabular-nums text-[14px] font-medium transition-colors",
                           isActive
-                            ? "text-[#F24E1E]"
-                            : "text-[#7C756D] dark:text-[#7A7772] group-hover:text-[#111111] dark:group-hover:text-white"
+                            ? "text-white/75 dark:text-[#111111]/70"
+                            : "text-[#7C756D] dark:text-[#7A7772] group-hover/icp:text-[#111111] dark:group-hover/icp:text-white"
                         )}
                       >
                         {tab.index}.
@@ -139,13 +164,6 @@ export function WhoWeHelpScarletSection() {
                         {tab.name}
                       </span>
                     </span>
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "h-1.5 w-1.5 rounded-full transition-all duration-200",
-                        isActive ? "bg-[#F24E1E] scale-100" : "bg-transparent scale-0"
-                      )}
-                    />
                   </button>
                 );
               })}

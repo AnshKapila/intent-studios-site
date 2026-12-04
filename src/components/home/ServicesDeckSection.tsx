@@ -11,7 +11,6 @@ import {
 } from "framer-motion";
 import { SERVICES, type ServiceItem, type ServiceSlug } from "@/data/services";
 import { SERVICE_PHOTOS } from "@/data/media";
-import { INDUSTRIES } from "@/data/industries";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
@@ -210,13 +209,13 @@ export function ServicesDeckSection() {
   return (
     <section
       id="services-deck"
-      className="relative overflow-visible border-t border-[#111111]/10 dark:border-white/10 bg-[#F7F4F1] dark:bg-[#111111] py-16 lg:py-24 transition-colors duration-200"
+      className="relative overflow-visible border-t border-white/10 bg-[#111111] py-16 lg:py-24 text-white transition-colors duration-200"
     >
       <div className="intent-container space-y-8 sm:space-y-12">
         {/* Header Row + Goal Chips */}
         <div className="space-y-6">
           <div className="flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-center">
-            <h2 className="type-h2 text-[#111111] dark:text-white">
+            <h2 className="type-h2 text-white">
               Services{" "}
               <span className="font-editorial font-normal">we offer.</span>
             </h2>
@@ -240,7 +239,7 @@ export function ServicesDeckSection() {
                 "h-[36px] rounded-full px-3.5 text-[13px] font-medium border cursor-pointer transition-[background-color,border-color,color] duration-150",
                 selectedGoal === "all"
                   ? "border-[#F24E1E] bg-[#F24E1E] text-white"
-                  : "border-[#111111]/12 dark:border-white/15 bg-white dark:bg-[#111111] text-[#52504C] dark:text-white/65 hover:border-[#111111]/30 dark:hover:border-white/30 hover:text-[#111111] dark:hover:text-white"
+                  : "border-white/15 bg-[#181817] text-white/70 hover:border-white/35 hover:text-white"
               )}
             >
               All goals
@@ -257,7 +256,7 @@ export function ServicesDeckSection() {
                     "h-[36px] rounded-full px-3.5 text-[13px] font-medium border cursor-pointer transition-[background-color,border-color,color] duration-150",
                     active
                       ? "border-[#F24E1E] bg-[#F24E1E] text-white"
-                      : "border-[#111111]/12 dark:border-white/15 bg-white dark:bg-[#111111] text-[#52504C] dark:text-white/65 hover:border-[#111111]/30 dark:hover:border-white/30 hover:text-[#111111] dark:hover:text-white"
+                      : "border-white/15 bg-[#181817] text-white/70 hover:border-white/35 hover:text-white"
                   )}
                 >
                   {service.goalLabel}
@@ -280,27 +279,6 @@ export function ServicesDeckSection() {
               isDimmed={selectedGoal !== "all" && selectedGoal !== service.slug}
             />
           ))}
-        </div>
-      </div>
-
-      {/* Dedicated Industry Playbooks container placed below the Services deck */}
-      <div className="intent-container mt-8">
-        <div className="flex flex-col gap-4 rounded-[16px] border border-[#111111]/10 dark:border-white/10 bg-white dark:bg-[#111111] px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="space-y-1">
-            <p className="text-[13px] font-medium text-[#52504C] dark:text-[#A0A0A0]">
-              Dedicated industry playbooks
-            </p>
-            <p className="text-[15px] text-[#111111] dark:text-[#F5F5F5]">
-              Deepest recent work in Fitness &amp; Wellness and D2C &amp; Product Brands — plus startups and service businesses.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2.5 shrink-0">
-            {INDUSTRIES.map((ind) => (
-              <Button key={ind.slug} href={ind.href} variant="secondary" size="md" showArrow>
-                {ind.name}
-              </Button>
-            ))}
-          </div>
         </div>
       </div>
     </section>

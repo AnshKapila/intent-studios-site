@@ -1,10 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
-import { PHOTOS, type LocalPhotoAsset } from "@/data/media";
+import type { LocalPhotoAsset } from "@/data/media";
 import { Button } from "@/components/ui/Button";
 import { INTENT_EASE } from "@/lib/motion";
 
@@ -28,102 +27,13 @@ export function ServicesOverviewShowcase({
   const [activeService, setActiveService] = useState(services[0]?.href ?? null);
   const prefersReducedMotion = useReducedMotion();
   const animationDuration = prefersReducedMotion ? 0 : 0.36;
-  const featuredServices = services.slice(0, 2);
 
   return (
-    <>
-      <section className="border-t border-[#111111]/8 bg-[#F7F4F1] pt-10 pb-14 dark:border-white/8 dark:bg-[#181817] sm:pt-12 sm:pb-16">
-        <div className="intent-container">
-          <div className="grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(280px,0.8fr)] sm:items-end sm:gap-10">
-            <div>
-              <p className="mb-3 text-[13px] font-medium leading-5 text-[#F24E1E]">
-                Opportunity
-              </p>
-              <h2 className="type-h2 text-[#111111] dark:text-white">
-                Design for the work ahead.
-              </h2>
-            </div>
-            <p className="type-p2 max-w-xl text-[#52504C] dark:text-[#A3A09A]">
-              Choose one discipline or bring the connected work together. We
-              shape the right mix around your brief.
-            </p>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredServices.map((service, index) => {
-              const photo = index === 0 ? PHOTOS.fitnessGym : PHOTOS.sunlitLamp;
-
-              return (
-                <Link
-                  key={service.href}
-                  href={service.href}
-                  aria-label={`Explore ${service.title}`}
-                  className="group relative block aspect-[5/4] overflow-hidden rounded-[16px] bg-[#262523] transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#F24E1E]"
-                >
-                  <img
-                    src={photo.src}
-                    srcSet={photo.srcSet}
-                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                    width={photo.width}
-                    height={photo.height}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    style={{ objectPosition: photo.objectPosition ?? "50% 50%" }}
-                    className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 bg-[#111111]/85 px-5 py-4 text-white sm:px-6 sm:py-5"
-                  >
-                    <p className="mb-2 text-[12px] font-medium leading-4 text-white/70">
-                      {service.tag}
-                    </p>
-                    <h3 className="type-h3">{service.title}</h3>
-                    <p className="type-p2 mt-2 text-white/80">
-                      {service.description}
-                    </p>
-                  </div>
-                  <ArrowUpRight
-                    aria-hidden="true"
-                    className="absolute right-4 top-4 h-10 w-10 rounded-full bg-white p-2.5 text-[#111111] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0"
-                  />
-                </Link>
-              );
-            })}
-
-            <div className="flex aspect-[5/4] flex-col items-start justify-between rounded-[16px] bg-[#E7E1DA] p-5 dark:bg-[#262523] sm:p-6">
-              <div>
-                <p className="mb-3 text-[12px] font-medium leading-4 text-[#F24E1E]">
-                  One connected team
-                </p>
-                <h3 className="type-h3 text-[#111111] dark:text-white">
-                  More ways to move a brief forward.
-                </h3>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {services.slice(2).map((service) => (
-                  <span
-                    key={service.href}
-                    className="rounded-full bg-white/80 px-3 py-2 text-[13px] leading-4 text-[#33312E] dark:bg-white/10 dark:text-white"
-                  >
-                    {service.title}
-                  </span>
-                ))}
-              </div>
-              <Button href="#services" variant="secondary" size="md" showArrow>
-                See all services
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="services"
-        aria-labelledby="services-heading"
-        className="bg-white py-14 dark:bg-[#111111] sm:py-16"
-      >
+    <section
+      id="services"
+      aria-labelledby="services-heading"
+      className="bg-white py-14 dark:bg-[#111111] sm:py-16"
+    >
         <div className="intent-container">
           <div className="mb-8 grid gap-4 sm:mb-10 sm:grid-cols-[minmax(0,1fr)_minmax(280px,0.8fr)] sm:items-end sm:gap-10">
             <div>
@@ -288,6 +198,5 @@ export function ServicesOverviewShowcase({
           </div>
         </div>
       </section>
-    </>
   );
 }

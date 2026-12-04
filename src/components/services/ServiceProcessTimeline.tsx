@@ -70,7 +70,7 @@ export function ServiceProcessTimeline({
           ref={trackRef}
           className="hidden md:block w-full overflow-x-auto pb-2"
         >
-          <div className="relative min-w-[960px] h-[460px] overflow-hidden rounded-[16px] border border-[#111111]/12 dark:border-white/12 bg-white dark:bg-[#1F1E1C] px-10">
+          <div className="relative min-w-[960px] h-[460px] px-4">
             {/* Horizontal Center Base Track Line */}
             <div
               aria-hidden="true"

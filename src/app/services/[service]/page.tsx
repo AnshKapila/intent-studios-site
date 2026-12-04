@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { SERVICES, getServiceBySlug } from "@/data/services";
 import { SERVICE_PAGE_CONFIGS } from "@/data/service-pages";
 import { SERVICE_TOOL_LOGOS } from "@/data/service-tools";
@@ -10,6 +10,7 @@ import { getProjectPhoto } from "@/data/media";
 import { SITE } from "@/data/site";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Button } from "@/components/ui/Button";
+import { ServiceDeliverableCards } from "@/components/services/ServiceDeliverableCards";
 import { ServiceLogoMarquee } from "@/components/services/ServiceLogoMarquee";
 import { ServiceProcessTimeline } from "@/components/services/ServiceProcessTimeline";
 import { ServiceVisualGallery } from "@/components/services/ServiceVisualGallery";
@@ -132,47 +133,8 @@ export default async function ServiceDetailPage({
                 </p>
               </div>
 
-              {/* 4 Deliverable Pillars with Micro-Deliverables & Intent Standard */}
-              <div className="grid gap-4 sm:grid-cols-2 pt-2">
-                {config.capabilities.map((cap) => (
-                  <div
-                    key={cap.title}
-                    className="flex flex-col justify-between gap-5 rounded-[16px] border border-[#111111]/10 dark:border-white/10 bg-[#F7F4F1] dark:bg-[#1F1E1C] p-6"
-                  >
-                    <div className="space-y-2.5">
-                      <span className="tabular-nums text-[13px] font-semibold text-[#F24E1E]">
-                        {cap.index}
-                      </span>
-                      <h3 className="type-h3 text-[#111111] dark:text-white">
-                        {cap.title}
-                      </h3>
-                      <p className="text-[14.5px] leading-[22px] text-[#52504C] dark:text-[#A3A09A]">
-                        {cap.detail}
-                      </p>
-                    </div>
-
-                    <div className="space-y-3 border-t border-[#111111]/10 dark:border-white/10 pt-4">
-                      <ul className="space-y-1.5">
-                        {cap.microDeliverables.map((micro) => (
-                          <li
-                            key={micro}
-                            className="flex items-center gap-2 text-[13px] font-medium text-[#111111] dark:text-white/90"
-                          >
-                            <Check
-                              className="h-3.5 w-3.5 shrink-0 text-[#F24E1E]"
-                              aria-hidden="true"
-                            />
-                            <span>{micro}</span>
-                          </li>
-                        ))}
-                      </ul>
-                      <p className="text-[12.5px] leading-[18px] text-[#52504C] dark:text-[#FFD1C2]">
-                        {cap.studioEdge}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              {/* 4 Interactive Deliverable Pillars with Micro-Deliverables & Intent Standard */}
+              <ServiceDeliverableCards capabilities={config.capabilities} />
             </div>
 
             {/* Right Column (5 cols): Cobalt Sticky 3-Feature Details Sidebar */}

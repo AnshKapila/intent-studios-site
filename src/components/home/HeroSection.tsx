@@ -27,8 +27,9 @@ export function HeroSection() {
           transition={{ duration: 0.55, delay: 0.06, ease: INTENT_EASE }}
           className="type-h1 mt-6 max-w-[1120px] text-center text-[#111111] dark:text-white"
         >
-          Turn Hesitation into Customer{" "}
-          <span className="font-editorial font-normal">Action.</span>
+          Turn Hesitation into
+          <br />
+          Customer <span className="font-editorial font-normal">Action.</span>
         </motion.h1>
 
         {/* Subcopy: Locked .type-p1 */}

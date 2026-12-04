@@ -4,6 +4,7 @@ import { SERVICES, WEBSITE_TYPE_PAGES } from "@/data/services";
 import { SERVICE_PAGE_CONFIGS } from "@/data/service-pages";
 import { PHOTOS, type LocalPhotoAsset } from "@/data/media";
 import { Button } from "@/components/ui/Button";
+import { FaqSection } from "@/components/sections/FaqSection";
 import { ServiceContactForm } from "@/components/services/ServiceContactForm";
 import {
   ServicesOverviewShowcase,
@@ -141,37 +142,12 @@ export default function ServicesOverviewPage() {
 
       <ServicesOverviewShowcase services={ALL_SERVICES_LIST} />
 
-      <section
-        aria-labelledby="service-faq-heading"
-        className="bg-[#F7F4F1] py-14 dark:bg-[#181817] sm:py-16"
-      >
-        <div className="intent-container grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-          <div className="max-w-xl">
-            <p className="mb-3 text-[13px] font-medium leading-5 text-[#F24E1E]">
-              FAQ
-            </p>
-            <h2
-              id="service-faq-heading"
-              className="type-h2 text-[#111111] dark:text-white"
-            >
-              Project questions
-            </h2>
-          </div>
-
-          <div className="divide-y divide-[#111111]/12 border-t border-[#111111]/12 dark:divide-white/12 dark:border-white/12">
-            {SERVICE_OVERVIEW_FAQS.map((item) => (
-              <article key={item.question} className="py-5 sm:py-6">
-                <h3 className="type-h3 text-[#111111] dark:text-white">
-                  {item.question}
-                </h3>
-                <p className="type-p2 mt-3 max-w-2xl text-[#52504C] dark:text-[#A3A09A]">
-                  {item.answer}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <FaqSection
+        eyebrow="FAQ"
+        heading="Project questions."
+        intro="Scope, timelines, and how our disciplines work together."
+        items={SERVICE_OVERVIEW_FAQS}
+      />
 
       <ServiceContactForm />
     </>

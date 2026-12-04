@@ -20,17 +20,16 @@ export function HeroSection() {
       />
 
       <div className="intent-container relative z-10 flex flex-col items-center pt-12 pb-8 sm:pt-16 sm:pb-12">
-        {/* Display H1: Locked .type-h1 (64/72 desktop, 40/48 mobile) */}
+        {/* Display H1: Locked .type-h1 (48/56 desktop, 40/48 mobile) — balanced 2-line width */}
         <motion.h1
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, delay: 0.06, ease: INTENT_EASE }}
-          className="type-h1 mt-6 max-w-[920px] text-center text-[#111111] dark:text-white"
+          className="type-h1 mt-6 max-w-[1120px] text-center text-[#111111] dark:text-white"
         >
-          Website &amp; online product
-          <br className="hidden sm:inline" /> designed for{" "}
-          <span className="font-editorial font-normal">conversion,</span>
-          <br className="hidden sm:inline" /> not just looks.
+          Website &amp; online product designed for{" "}
+          <span className="font-editorial font-normal">conversion,</span> not
+          just looks.
         </motion.h1>
 
         {/* Subcopy: Locked .type-p1 */}
@@ -38,10 +37,10 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.14, ease: INTENT_EASE }}
-          className="type-p1 mt-6 max-w-[660px] text-center text-[#52504C] dark:text-[#A3A09A]"
+          className="type-p1 mt-6 max-w-[720px] text-center text-[#52504C] dark:text-[#A3A09A]"
         >
-          Strategy, design and AI-powered execution.
-          <br className="hidden sm:inline" /> Built around your business. Focused on what happens next.
+          Strategy, design and AI-powered execution. Built around your business.
+          Focused on what happens next.
         </motion.p>
 
         {/* Unified Forma Kinetic Pill Buttons */}

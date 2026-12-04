@@ -18,30 +18,24 @@ export function WebsiteTypeTemplate({ data }: { data: WebsiteTypePageData }) {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-white dark:bg-[#111111] pt-32 pb-16 sm:pt-40 sm:pb-20">
-        <div className="absolute inset-0 bg-grid-dark opacity-55" aria-hidden="true" />
-        <div className="absolute inset-0 glow-edge-top-right opacity-70" aria-hidden="true" />
-
-        <div className="intent-container relative z-10 max-w-4xl space-y-6">
+      <section className="bg-[#F7F4F1] dark:bg-[#181817] pt-28 pb-12 sm:pt-36 sm:pb-16 transition-colors duration-200">
+        <div className="intent-container max-w-4xl space-y-5">
           <Link
             href="/services/website-design/"
-            className="inline-flex min-h-[44px] items-center gap-2 text-sm text-[#52504C] dark:text-[#A0A0A0] hover:text-[#F5F5F5] transition-colors"
+            className="inline-flex min-h-[40px] items-center gap-2 text-[14px] font-medium text-[#52504C] dark:text-[#A3A09A] hover:text-[#111111] dark:hover:text-white transition-colors"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to Website Design &amp; Build
           </Link>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <SectionEyebrow>{data.name}</SectionEyebrow>
-            <span className="text-[13px] font-medium text-[#52504C] dark:text-[#A0A0A0]">
-              · Timeline: {data.timeline}
-            </span>
-          </div>
+          <p className="text-[13px] font-medium leading-5 text-[#F24E1E]">
+            {data.name} · {data.timeline}
+          </p>
 
-          <h1 className="text-[clamp(2rem,3.6vw,3rem)] font-medium leading-[1.1] tracking-[-0.03em] text-[#111111] dark:text-[#F5F5F5]">
+          <h1 className="type-h1 text-[#111111] dark:text-white">
             {data.h1}
           </h1>
-          <p className="max-w-2xl text-base sm:text-[17px] leading-[1.6] text-[#52504C] dark:text-[#A0A0A0]">
+          <p className="type-p1 max-w-2xl text-[#52504C] dark:text-[#A3A09A]">
             {data.intro}
           </p>
 

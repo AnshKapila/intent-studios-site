@@ -30,83 +30,44 @@ export default function AboutPage() {
 
   return (
     <>
-      {/* 1. Opening: H1, studio frame, CTA */}
-      <section className="relative overflow-hidden bg-white dark:bg-[#111111] pt-36 pb-16 sm:pt-44 sm:pb-24">
-        <div className="absolute inset-0 bg-grid-dark opacity-50" aria-hidden="true" />
-        <div className="absolute inset-0 glow-edge-top-right opacity-65" aria-hidden="true" />
-
-        <div className="intent-container relative z-10 grid gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <SectionEyebrow>About Intent Studios</SectionEyebrow>
-            <h1 className="text-[clamp(2rem,3.6vw,3rem)] font-medium leading-[1.1] tracking-[-0.03em] text-[#111111] dark:text-[#F5F5F5]">
-              A creative &amp; product partner built for teams who want{" "}
-              <span className="font-editorial font-normal text-[#F24E1E] dark:text-[#FFD1C2]">
-                real leverage.
-              </span>
-            </h1>
-            <p className="max-w-xl text-base sm:text-[17px] leading-[1.6] text-[#52504C] dark:text-[#A0A0A0]">
-              We combine sharp design direction, full-stack engineering, and practical AI production workflows to help ambitious businesses look legitimate and convert better.
-            </p>
-            <div className="pt-2">
-              <Button href={SITE.primaryCta.href} variant="primary" size="lg" showArrow>
-                {SITE.primaryCta.label}
-              </Button>
+      {/* 1. Unified 12-Column Split Hero (matches Services & Work hero structure) */}
+      <section className="bg-[#F7F4F1] pt-28 pb-10 dark:bg-[#181817] sm:pt-32 sm:pb-12 lg:pt-36 lg:pb-14 transition-colors duration-200">
+        <div className="intent-container">
+          <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-6">
+              <p className="mb-4 text-[13px] font-medium leading-5 text-[#F24E1E]">
+                About / Intent Studios
+              </p>
+              <h1 className="type-h1 max-w-[650px] text-[#111111] dark:text-white">
+                Built for teams who want{" "}
+                <span className="font-editorial font-normal text-[#F24E1E] dark:text-[#FFD1C2]">
+                  real leverage.
+                </span>
+              </h1>
+              <p className="type-p1 mt-4 max-w-[560px] text-[#52504C] dark:text-[#A3A09A]">
+                We combine sharp design direction, full-stack engineering, and practical AI production workflows to help ambitious businesses look legitimate and convert better.
+              </p>
+              <div className="mt-5">
+                <Button href={SITE.primaryCta.href} variant="primary" size="lg" showArrow>
+                  {SITE.primaryCta.label}
+                </Button>
+              </div>
             </div>
-          </div>
 
-          {/* Editorial Founder & Studio Frame (real photography, zero AI face, zero debug label) */}
-          <div className="lg:col-span-5">
-            <div className="relative overflow-hidden rounded-[16px] border border-white/12 bg-[#FAF9F7] dark:bg-[#181817] min-h-[380px] flex flex-col justify-between">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-[#E4DED8] dark:bg-[#262523] lg:col-span-6">
               <img
                 src={studioPhoto.src}
                 srcSet={studioPhoto.srcSet}
-                sizes="(max-width: 1023px) 100vw, 40vw"
+                sizes="(max-width: 1023px) 100vw, 50vw"
                 width={studioPhoto.width}
                 height={studioPhoto.height}
                 alt={studioPhoto.alt}
-                loading="eager"
-                decoding="async"
-                data-source={studioPhoto.source}
-                data-subject={studioPhoto.subject}
-                className="absolute inset-0 h-full w-full object-cover opacity-35 grayscale"
+                style={{
+                  objectPosition: studioPhoto.objectPosition ?? "50% 50%",
+                }}
+                className="h-full w-full object-cover"
+                fetchPriority="high"
               />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/35"
-              />
-              <div className="relative z-10 p-8 flex flex-1 flex-col justify-between">
-                <span className="text-[13px] font-medium text-[#F24E1E] dark:text-[#FFD1C2]">
-                  Creative direction
-                </span>
-
-                <div className="my-8 space-y-1.5">
-                  <p className="text-2xl font-semibold tracking-[-0.025em] text-[#111111] dark:text-[#F5F5F5]">
-                    {SITE.founder.name}
-                  </p>
-                  <p className="text-[15px] text-[#52504C] dark:text-[#A0A0A0]">{SITE.founder.role}</p>
-                </div>
-
-                <div className="flex items-center justify-between border-t border-[#111111]/15 dark:border-white/15 pt-4 text-[14px] text-[#111111] dark:text-[#F5F5F5]/85">
-                  <a
-                    href={SITE.founder.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-white"
-                  >
-                    {SITE.founder.instagramHandle}
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                  <a
-                    href={SITE.founder.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-white"
-                  >
-                    LinkedIn
-                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </a>
-                </div>
-              </div>
             </div>
           </div>
         </div>

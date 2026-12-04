@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import Link from "next/link";
-import { PROJECTS } from "@/data/projects";
+import { PHOTOS } from "@/data/media";
 import { SITE } from "@/data/site";
 import { WorkFilterGrid } from "@/components/work/WorkFilterGrid";
 import { ClosingBand } from "@/components/sections/ClosingBand";
@@ -17,47 +16,86 @@ export const metadata: Metadata = {
 };
 
 export default function WorkPage() {
+  const heroPhoto = PHOTOS.studioNotebook;
+
   return (
     <>
-      <section className="relative overflow-hidden bg-[#f0efed] dark:bg-[#111111] pt-32 pb-12 sm:pt-40 sm:pb-16">
+      {/* 1. Unified 12-Column Split Hero (matches Services overview hero structure) */}
+      <section className="bg-[#F7F4F1] pt-28 pb-10 dark:bg-[#181817] sm:pt-32 sm:pb-12 lg:pt-36 lg:pb-14 transition-colors duration-200">
         <div className="intent-container">
-          <div className="mb-10 flex items-center justify-between border-t border-[#111111]/20 dark:border-white/20 pt-3 text-[11px] font-medium uppercase tracking-[0.12em] text-[#52504C] dark:text-[#A0A0A0]">
-            <span>Intent Studios / Selected work</span>
-            <span>{String(PROJECTS.length).padStart(2, "0")} case studies</span>
-          </div>
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <h1 className="text-[clamp(3.25rem,10vw,8.5rem)] font-semibold uppercase leading-[0.82] tracking-[-0.075em] text-[#111111] dark:text-[#F5F5F5]">
-              Selected
-              <br />
-              Work <span className="align-top text-[0.38em] font-medium tracking-[-0.04em] text-[#a3a09a]">{PROJECTS.length}</span>
-            </h1>
-            <p className="max-w-[19rem] pb-1 text-sm leading-relaxed text-[#52504C] dark:text-[#A0A0A0] md:text-[15px]">
-              A selection of work across brand identity, digital experiences, and products—made with intent.
-            </p>
+          <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-6">
+              <p className="mb-4 text-[13px] font-medium leading-5 text-[#F24E1E]">
+                Work / Intent Studios
+              </p>
+              <h1 className="type-h1 max-w-[650px] text-[#111111] dark:text-white">
+                Selected work built with{" "}
+                <span className="font-editorial font-normal text-[#F24E1E] dark:text-[#FFD1C2]">
+                  intent.
+                </span>
+              </h1>
+              <p className="type-p1 mt-4 max-w-[560px] text-[#52504C] dark:text-[#A3A09A]">
+                Websites, digital products, brand identity systems, and
+                art-directed visuals designed to earn trust and convert.
+              </p>
+              <div className="mt-5">
+                <Button href={SITE.primaryCta.href} variant="primary" size="lg" showArrow>
+                  Start a project
+                </Button>
+              </div>
+            </div>
+
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-[#E4DED8] dark:bg-[#262523] lg:col-span-6">
+              <img
+                src={heroPhoto.src}
+                srcSet={heroPhoto.srcSet}
+                sizes="(max-width: 1023px) 100vw, 50vw"
+                width={heroPhoto.width}
+                height={heroPhoto.height}
+                alt={heroPhoto.alt}
+                style={{
+                  objectPosition: heroPhoto.objectPosition ?? "50% 50%",
+                }}
+                className="h-full w-full object-cover"
+                fetchPriority="high"
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="border-t border-[#111111]/10 dark:border-white/10 bg-[#f0efed] dark:bg-[#111111] pb-20 sm:pb-28">
+      {/* 2. Filterable Project Grid (Design System Cards + Hover Reveal) */}
+      <section className="border-t border-[#111111]/10 dark:border-white/10 bg-white dark:bg-[#111111] py-14 sm:py-20 transition-colors duration-200">
         <div className="intent-container">
-          <Suspense fallback={<div className="h-48 rounded-2xl bg-[#FAF9F7] dark:bg-[#181817] border border-[#111111]/10 dark:border-white/10" />}>
+          <Suspense
+            fallback={
+              <div className="h-64 rounded-[16px] border border-[#111111]/10 dark:border-white/10 bg-[#F7F4F1] dark:bg-[#181817]" />
+            }
+          >
             <WorkFilterGrid />
           </Suspense>
         </div>
       </section>
 
-      <section className="border-t border-[#111111]/10 dark:border-white/10 bg-[#F7F4F1] dark:bg-[#111111] py-14">
+      {/* 3. NDA / Private Decks Note */}
+      <section className="border-t border-[#111111]/10 dark:border-white/10 bg-[#F7F4F1] dark:bg-[#181817] py-14 transition-colors duration-200">
         <div className="intent-container">
-          <div className="flex flex-col gap-5 rounded-2xl border border-[#111111]/10 dark:border-white/10 bg-[#FAF9F7] dark:bg-[#181817] p-7 sm:flex-row sm:items-center sm:justify-between">
-            <div className="space-y-1.5 max-w-xl">
-              <h2 className="text-xl font-semibold text-[#111111] dark:text-[#F5F5F5]">
+          <div className="flex flex-col gap-5 rounded-[16px] border border-[#111111]/10 dark:border-white/10 bg-white dark:bg-[#1F1E1C] p-7 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-2 max-w-xl">
+              <h2 className="type-h3 text-[#111111] dark:text-white">
                 Need to see something specific to your category?
               </h2>
-              <p className="text-sm text-[#52504C] dark:text-[#A0A0A0]">
+              <p className="type-p2 text-[#52504C] dark:text-[#A3A09A]">
                 Some client builds live under NDA or in private product decks. Mention your industry on a discovery call and we will walk you through relevant examples live.
               </p>
             </div>
-            <Button href={SITE.primaryCta.href} variant="primary" size="md" showArrow className="shrink-0">
+            <Button
+              href={SITE.primaryCta.href}
+              variant="primary"
+              size="md"
+              showArrow
+              className="shrink-0"
+            >
               {SITE.primaryCta.label}
             </Button>
           </div>

@@ -170,7 +170,7 @@ button:not([data-button-shape="media"]),
 
 /* ==========================================================================
    LOCKED TYPOGRAPHY SCALE (8px Grid x Golden Ratio 1.618)
-   Desktop: H1 64/72 | H2 40/48 | H3 24/32 | P1 20/32 | P2 16/24 | P3 13/20
+   Desktop: H1 56/64 | H2 40/48 | H3 24/32 | P1 20/32 | P2 16/24 | P3 13/20
    Mobile:  H1 40/48 | H2 32/40 | H3 20/28 | P1 18/28 | P2 16/24 | P3 12/16
    ========================================================================== */
 
@@ -193,8 +193,8 @@ h4,
 }
 @media (min-width: 1024px) {
   .type-h1 {
-    font-size: 4rem;      /* 64px desktop (40 x 1.618) */
-    line-height: 4.5rem;  /* 72px */
+    font-size: 3.5rem;    /* 56px desktop (strict 8px grid) */
+    line-height: 4rem;    /* 64px */
   }
 }
 

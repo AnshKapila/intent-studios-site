@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Mail, MessageSquare, ArrowDown } from "lucide-react";
+import { ArrowUpRight, Mail, MessageSquare } from "lucide-react";
 import { SITE } from "@/data/site";
+import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { ClientQuoteCard } from "@/components/sections/ClientQuoteCard";
 import { FaqSection } from "@/components/sections/FaqSection";
 
 export const metadata: Metadata = {
@@ -35,97 +35,120 @@ const CONTACT_FAQ = [
 export default function ContactPage() {
   return (
     <>
-      <section className="bg-[#F7F4F1] py-8 sm:py-10">
-        <div className="intent-container grid items-stretch gap-0 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)]">
-          <div className="flex flex-col justify-center space-y-8 bg-white px-6 py-10 sm:px-10 lg:sticky lg:top-28 lg:min-h-[calc(100svh-8rem)] lg:justify-start lg:px-12">
-            <p className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.12em] text-[#52504C]">
-              01 / Start a conversation
-              <span className="h-1 w-1 rounded-full bg-[#F24E1E]" aria-hidden="true" />
-            </p>
-            <h1 className="text-[clamp(2.7rem,4.2vw,4.5rem)] font-medium leading-[0.9] tracking-[-0.075em] text-[#111111]">
-              <span className="whitespace-nowrap">Let’s make</span>
-              <br />
-              <span className="whitespace-nowrap">it happen</span>
-              <span className="text-[#F24E1E]">.</span>
-            </h1>
-            <p className="max-w-[24rem] text-sm leading-relaxed text-[#52504C]">
-              Great work starts with a conversation. Share your plans — we’ll help
-              shape what comes next.
-            </p>
-            <a
-              href="#other-ways"
-              className="inline-flex min-h-11 items-center gap-2 text-xs font-medium text-[#52504C] transition-colors hover:text-[#111111]"
-            >
-              Prefer to reach us directly?
-              <ArrowDown className="h-4 w-4 text-[#F24E1E]" aria-hidden="true" />
-            </a>
-          </div>
+      {/* 1. Unified Split Contact Hero & Brief Form (Homepage Design System + Full Light/Dark Parity) */}
+      <section className="bg-[#F7F4F1] dark:bg-[#181817] pt-28 pb-16 sm:pt-36 sm:pb-24 transition-colors duration-200">
+        <div className="intent-container">
+          <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-14">
+            {/* Left Column (5 cols): Editorial Intro + Direct Access Channels */}
+            <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-8">
+              <div className="space-y-4">
+                <SectionEyebrow>Start a conversation</SectionEyebrow>
+                <h1 className="type-h1 text-[#111111] dark:text-white">
+                  Let’s make it{" "}
+                  <span className="font-editorial font-normal text-[#F24E1E] dark:text-[#FFD1C2]">
+                    happen.
+                  </span>
+                </h1>
+                <p className="type-p1 max-w-[440px] text-[#52504C] dark:text-[#A3A09A]">
+                  Great work starts with a clear conversation. Share what you
+                  are building — Ansh reads every brief personally and replies
+                  within one business day.
+                </p>
+              </div>
 
-          <div className="relative isolate overflow-hidden bg-[#F0EDE9] px-5 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12">
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_15%,rgba(242,78,30,0.1),transparent_45%)]" aria-hidden="true" />
-            <div className="relative z-10 space-y-6">
-              <p className="max-w-2xl text-sm leading-relaxed text-[#52504C] sm:text-base">
-                Start with your name, email and idea. Budget and timing can be worked
-                out together.
-              </p>
+              {/* Direct Contact Channels */}
+              <div className="space-y-3 border-t border-[#111111]/10 dark:border-white/10 pt-6">
+                <p className="type-p3 text-[#7C756D] dark:text-[#A3A09A]">
+                  Prefer to reach out directly?
+                </p>
+                <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+                  <a
+                    href={`mailto:${SITE.contact.email}`}
+                    className="group flex min-h-[52px] items-center justify-between gap-3 rounded-[12px] border border-[#111111]/10 dark:border-white/12 bg-white dark:bg-[#1F1E1C] px-4 py-3 text-[14px] font-medium text-[#111111] dark:text-white transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[#111111]/25 dark:hover:border-white/25"
+                  >
+                    <span className="flex items-center gap-3 min-w-0">
+                      <Mail
+                        className="h-4 w-4 shrink-0 text-[#F24E1E]"
+                        aria-hidden="true"
+                      />
+                      <span className="truncate">{SITE.contact.email}</span>
+                    </span>
+                    <ArrowUpRight
+                      className="h-4 w-4 shrink-0 text-[#7C756D] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F24E1E]"
+                      aria-hidden="true"
+                    />
+                  </a>
+
+                  <a
+                    href={SITE.contact.whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex min-h-[52px] items-center justify-between gap-3 rounded-[12px] border border-[#111111]/10 dark:border-white/12 bg-white dark:bg-[#1F1E1C] px-4 py-3 text-[14px] font-medium text-[#111111] dark:text-white transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[#111111]/25 dark:hover:border-white/25"
+                  >
+                    <span className="flex items-center gap-3 min-w-0">
+                      <MessageSquare
+                        className="h-4 w-4 shrink-0 text-[#F24E1E]"
+                        aria-hidden="true"
+                      />
+                      <span>{SITE.contact.whatsappLabel}</span>
+                    </span>
+                    <ArrowUpRight
+                      className="h-4 w-4 shrink-0 text-[#7C756D] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F24E1E]"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </div>
+              </div>
+
+              {/* Compact Founder Direct Note */}
+              <div className="rounded-[16px] border border-[#111111]/10 dark:border-white/10 bg-white dark:bg-[#1F1E1C] p-6 space-y-3">
+                <p className="type-p2 text-[#111111] dark:text-white/90">
+                  “We listen first, then lead. If a direction works against your
+                  own goals, we say it clearly and show you the stronger path.”
+                </p>
+                <div className="flex items-center gap-3 pt-1">
+                  <img
+                    src="/images/founder-ansh.jpg"
+                    width={36}
+                    height={36}
+                    alt={SITE.founder.name}
+                    className="h-9 w-9 rounded-full object-cover object-top border border-[#111111]/10 dark:border-white/15"
+                  />
+                  <div>
+                    <p className="text-[13px] font-semibold text-[#111111] dark:text-white">
+                      {SITE.founder.name}
+                    </p>
+                    <p className="text-[12px] text-[#7C756D] dark:text-[#A3A09A]">
+                      {SITE.founder.role}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column (7 cols): Clean Elevated Form Container */}
+            <div className="lg:col-span-7 rounded-[16px] border border-[#111111]/10 dark:border-white/10 bg-white dark:bg-[#111111] p-6 sm:p-8 lg:p-10 shadow-[0_16px_44px_-20px_rgba(17,17,17,0.12)] dark:shadow-none">
+              <div className="mb-6 space-y-1.5 border-b border-[#111111]/10 dark:border-white/10 pb-5">
+                <h2 className="type-h3 text-[#111111] dark:text-white">
+                  Tell us about your project
+                </h2>
+                <p className="type-p2 text-[#52504C] dark:text-[#A3A09A]">
+                  Start with your name, email, and idea. Scope and timing can be
+                  worked out together.
+                </p>
+              </div>
               <ContactForm />
             </div>
           </div>
         </div>
       </section>
 
-      <section
-        id="other-ways"
-        className="border-t border-[#111111]/10 bg-[#F7F4F1] py-14 dark:border-white/10 dark:bg-[#111111] sm:py-20"
-      >
-        <div className="intent-container grid items-start gap-10 lg:grid-cols-12">
-          <div className="space-y-6 lg:col-span-7">
-            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#F24E1E]">
-              02 / Other ways to connect
-            </p>
-            <h2 className="max-w-lg text-3xl font-medium tracking-[-0.04em] text-[#111111] dark:text-[#F5F5F5] sm:text-4xl">
-              Prefer a direct conversation?
-            </h2>
-            <p className="max-w-xl text-sm leading-relaxed text-[#52504C] dark:text-[#A0A0A0]">
-              Reach out by email or WhatsApp and tell us a little about what you need.
-              We’ll get back to you within one business day.
-            </p>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <a
-                href={`mailto:${SITE.contact.email}`}
-                className="flex min-h-[52px] items-center gap-3 rounded-full border border-[#111111]/10 bg-white px-5 py-3 text-sm text-[#111111] transition-colors hover:border-[#F24E1E] dark:border-white/10 dark:bg-[#181817] dark:text-[#F5F5F5]"
-              >
-                <Mail className="h-4 w-4 shrink-0 text-[#F24E1E]" aria-hidden="true" />
-                <span className="truncate">{SITE.contact.email}</span>
-              </a>
-              <a
-                href={SITE.contact.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex min-h-[52px] items-center gap-3 rounded-full border border-[#111111]/10 bg-white px-5 py-3 text-sm text-[#111111] transition-colors hover:border-[#F24E1E] dark:border-white/10 dark:bg-[#181817] dark:text-[#F5F5F5]"
-              >
-                <MessageSquare className="h-4 w-4 shrink-0 text-[#F24E1E]" aria-hidden="true" />
-                <span>{SITE.contact.whatsappLabel}</span>
-              </a>
-            </div>
-          </div>
-          <div className="lg:col-span-5">
-            <ClientQuoteCard
-              quote="We listen first, then lead. If a requested direction works against your own goals, we say it once clearly and show you the stronger path."
-              name={SITE.founder.name}
-              role="Founder & Creative Director"
-              company="Intent Studios"
-              credibilityLine="Direct senior communication"
-            />
-          </div>
-        </div>
-      </section>
-
+      {/* 2. Homepage-Matched Interactive FAQ */}
       <FaqSection
         eyebrow="Before We Speak"
         heading="Three quick answers."
+        intro="What happens after you send a brief."
         items={CONTACT_FAQ}
-        surface="deep"
       />
     </>
   );

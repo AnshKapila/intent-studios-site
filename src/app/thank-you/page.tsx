@@ -24,20 +24,25 @@ export default function ThankYouPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-white dark:bg-[#111111] pt-36 pb-16 sm:pt-44 sm:pb-20">
-        <div className="absolute inset-0 bg-grid-dark opacity-50" aria-hidden="true" />
-        <div className="absolute inset-0 glow-edge-bottom-right opacity-65" aria-hidden="true" />
-
-        <div className="intent-container relative z-10 max-w-3xl space-y-6">
+      <section className="bg-[#F7F4F1] dark:bg-[#181817] pt-32 pb-16 sm:pt-40 sm:pb-24 transition-colors duration-200">
+        <div className="intent-container max-w-3xl space-y-6">
           <SectionEyebrow>Brief Received</SectionEyebrow>
-          <div className="flex items-center gap-3">
-            <CheckCircle2 className="h-8 w-8 text-[#F24E1E] shrink-0" aria-hidden="true" />
-            <h1 className="text-[clamp(2rem,4.5vw,3.4rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-[#111111] dark:text-[#F5F5F5]">
-              Thank you — we are on it.
+          <div className="flex items-start gap-3.5">
+            <CheckCircle2
+              className="mt-1.5 h-8 w-8 shrink-0 text-[#F24E1E]"
+              aria-hidden="true"
+            />
+            <h1 className="type-h1 text-[#111111] dark:text-white">
+              Thank you — we are{" "}
+              <span className="font-editorial font-normal text-[#F24E1E] dark:text-[#FFD1C2]">
+                on it.
+              </span>
             </h1>
           </div>
-          <p className="text-base sm:text-lg leading-relaxed text-[#52504C] dark:text-[#A0A0A0]">
-            We review every enquiry personally and respond within one business day. If you have not booked your 15-minute discovery call yet, you can grab a time directly below.
+          <p className="type-p1 text-[#52504C] dark:text-[#A3A09A]">
+            We review every enquiry personally and respond within one business
+            day. If you have not booked your 15-minute discovery call yet, you
+            can grab a time directly below.
           </p>
 
           <div className="pt-4">

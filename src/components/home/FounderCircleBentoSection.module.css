@@ -22,17 +22,19 @@
   grid-column: span 7;
   margin: 0;
   color: var(--color-text-primary);
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
   font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.055em;
+  line-height: 3rem;
+  letter-spacing: -0.03em;
 }
 
 .sectionTitle em {
   color: var(--color-accent);
   font-family: var(--font-serif);
+  font-style: italic;
   font-weight: 400;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.01em;
 }
 
 .sectionIntro {

@@ -36,10 +36,10 @@ export function RelatedWorkSection({
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-3 max-w-2xl">
             <SectionEyebrow>{eyebrow}</SectionEyebrow>
-            <h2 className="text-[clamp(1.75rem,3.2vw,2.6rem)] font-semibold leading-[1.12] tracking-[-0.03em] text-[#F5F5F5]">
+            <h2 className="type-h2 text-white">
               {heading}
             </h2>
-            {intro && <p className="text-base text-[#A0A0A0]">{intro}</p>}
+            {intro && <p className="type-p2 text-[#A3A09A]">{intro}</p>}
           </div>
 
           <div className="flex flex-wrap gap-3">

@@ -6,17 +6,18 @@ import { Button } from "@/components/ui/Button";
 
 export default function NotFound() {
   return (
-    <section className="relative flex min-h-[75vh] items-center overflow-hidden bg-white dark:bg-[#111111] pt-32 pb-20">
-      <div className="absolute inset-0 bg-grid-dark opacity-55" aria-hidden="true" />
-      <div className="absolute inset-0 glow-edge-bottom-right opacity-70" aria-hidden="true" />
-
-      <div className="intent-container relative z-10 max-w-3xl space-y-6">
+    <section className="flex min-h-[75vh] items-center bg-[#F7F4F1] dark:bg-[#181817] pt-32 pb-20 transition-colors duration-200">
+      <div className="intent-container max-w-3xl space-y-6">
         <SectionEyebrow>404 — Page not found</SectionEyebrow>
-        <h1 className="text-[clamp(2rem,3.6vw,3rem)] font-medium leading-[1.1] tracking-[-0.03em] text-[#111111] dark:text-[#F5F5F5]">
-          That page moved — or never existed.
+        <h1 className="type-h1 text-[#111111] dark:text-white">
+          That page moved — or{" "}
+          <span className="font-editorial font-normal text-[#F24E1E] dark:text-[#FFD1C2]">
+            never existed.
+          </span>
         </h1>
-        <p className="max-w-xl text-base sm:text-[17px] leading-[1.6] text-[#52504C] dark:text-[#A0A0A0]">
-          Start from our work, explore our four services, or jump straight to booking a discovery call.
+        <p className="type-p1 max-w-xl text-[#52504C] dark:text-[#A3A09A]">
+          Start from our work, explore our four services, or jump straight to
+          booking a discovery call.
         </p>
 
         <div className="flex flex-wrap gap-3 pt-2">
@@ -31,10 +32,10 @@ export default function NotFound() {
           </Button>
         </div>
 
-        <div className="pt-6">
+        <div className="pt-4">
           <Link
             href="/"
-            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#F24E1E] dark:text-[#FFD1C2] hover:text-white"
+            className="inline-flex min-h-[44px] items-center gap-1.5 text-[14px] font-semibold text-[#F24E1E] dark:text-[#FFD1C2] transition-colors hover:text-[#111111] dark:hover:text-white"
           >
             Return to Homepage
             <ArrowUpRight className="h-4 w-4 text-[#F24E1E]" aria-hidden="true" />

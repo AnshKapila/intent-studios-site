@@ -81,7 +81,7 @@ export function ServicesOverviewShowcase({
                     className="grid min-h-[84px] w-full cursor-pointer grid-cols-[36px_minmax(0,1fr)_40px] items-center gap-x-3 px-4 py-4 text-left focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-[#F24E1E] sm:grid-cols-[56px_minmax(0,1fr)_minmax(120px,0.5fr)_40px] sm:gap-x-5 sm:px-6 lg:grid-cols-[64px_minmax(0,1.2fr)_minmax(140px,0.6fr)_40px] lg:px-8"
                   >
                     <span
-                      className={`font-mono text-[13px] font-medium leading-5 ${
+                      className={`tabular-nums text-[13px] font-medium leading-5 ${
                         isActive ? "text-[#FFD1C2]" : "text-[#F24E1E]"
                       }`}
                     >

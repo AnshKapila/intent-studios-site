@@ -119,9 +119,10 @@ html[data-theme="dark"] {
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
-  --font-heading: var(--font-termina), "Termina Test", var(--font-inter), system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+  --font-sans: var(--font-inter), "Inter", sans-serif;
+  --font-heading: var(--font-termina), "Termina Test", var(--font-inter), sans-serif;
+  --font-serif: var(--font-instrument-serif), "Instrument Serif", serif;
+  --font-mono: var(--font-inter), "Inter", sans-serif;
 
   --color-bg-global: var(--color-bg-global);
   --color-bg-section: var(--color-bg-section);
@@ -161,6 +162,18 @@ body {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hard-lock all UI controls and code elements to our 3-font system (zero Menlo/Times New Roman leaks) */
+button,
+input,
+textarea,
+select,
+code,
+pre,
+kbd,
+samp {
+  font-family: var(--font-sans);
 }
 
 button:not([data-button-shape="media"]),

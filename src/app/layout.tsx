@@ -34,7 +34,7 @@ const terminaTest = localFont({
 const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   weight: ["400"],
-  style: ["italic"],
+  style: ["normal", "italic"],
   variable: "--font-instrument-serif",
   display: "swap",
 });

@@ -55,6 +55,162 @@ export interface ProjectCaseStudy {
 
 export const PROJECTS: ProjectCaseStudy[] = [
   {
+    slug: "furrytail",
+    title: "Furrytail",
+    outcomeTitle:
+      "Editorial D2C pet care storefront built around radical ISO 16128-2 ingredient transparency",
+    clientLabel: "Furrytail — D2C & Product Brands",
+    featured: true,
+    serviceSlug: "website-design",
+    serviceName: "Website Design & Build",
+    industrySlug: "d2c-brands",
+    industryLabel: "D2C & Product Brands",
+    tags: ["Web Design", "D2C Ecommerce", "UX Design", "Brand Strategy"],
+    role: "End-to-End Web Design, Digital Storefront Architecture & Brand Strategy",
+    timeline: "4–5 weeks",
+    liveUrl: "https://furrytailjoy.com/",
+    atAGlance: {
+      client: "Furrytail",
+      whatWeDid: "Editorial D2C storefront, interactive ingredient transparency matrix, and guided product quiz",
+      time: "4–5 weeks",
+      result: "7 core formulations and 12 curated ritual bundles unified in a clinical-trust D2C shopping flow",
+    },
+    situation:
+      "Furrytail is an Indian direct-to-consumer pet care brand formulating 99.5% natural-origin, probiotic-preserved grooming products for dogs and cats. In a market crowded with vague herbal claims, they needed a storefront built around radical ingredient transparency.",
+    decisions: [
+      "Designed an interactive 'Nothing List' exclusion matrix and ISO 16128-2 ingredient transparency breakdown alongside veterinarian insights.",
+      "Structured shopping around 4 clear care pillars (Ritual, Defense, Remedy, Refresh) and a 2-step 'Find Your Product' quiz.",
+      "Paired warm alabaster and muted sage-olive editorial styling with conversion-first bundle pathways.",
+    ],
+    whatWeMade: [
+      { label: "Editorial D2C Storefront", description: "Custom shopping experience for 7 core formulations and 12 ritual bundles." },
+      { label: "Transparency & Quiz UX", description: "Interactive exclusion matrix and 2-step guided product finder." },
+      { label: "Vet-Authored Journal", description: "Educational content hub engineered for organic pet-parent discovery." },
+    ],
+    resultDetail:
+      "Launched furrytailjoy.com uniting clinical pet-care credibility, guided product discovery, and smooth pan-India checkout.",
+    clientQuote: {
+      quote: "Client testimonial pending verified publication.",
+      name: "Furrytail Team",
+      role: "Founders",
+      company: "Furrytail",
+      credibilityLine: "D2C E-commerce · Pet Care",
+      isPlaceholder: true,
+    },
+    underTheHood: {
+      stack: ["Next.js", "TypeScript", "E-commerce UX", "Technical SEO"],
+      architectureNotes: [
+        "Mobile-first product discovery flow with quiz routing and curated bundle upsells.",
+        "Clean editorial typography and fast static asset delivery.",
+      ],
+    },
+    visualTheme: { accent: "#F24E1E", surface: "#171412", layout: "product" },
+  },
+  {
+    slug: "the-roadsides",
+    title: "The Roadsides",
+    outcomeTitle:
+      "Civic non-profit web platform transforming grassroots urban greening into donor and CSR trust",
+    clientLabel: "The Roadsides — NGO & Non-Profit",
+    featured: true,
+    serviceSlug: "website-design",
+    serviceName: "Website Design & Build",
+    industrySlug: "professional-services",
+    industryLabel: "NGO & Civic Impact",
+    tags: ["Web Design", "Non-Profit & Civic", "UX Design", "Editorial Strategy"],
+    role: "Editorial Strategy, UX Architecture & Modular Next.js Web Build",
+    timeline: "3–4 weeks",
+    liveUrl: "https://theroadsides.co.in/",
+    atAGlance: {
+      client: "Vibrant Walkable Roadsides Foundation",
+      whatWeDid: "Complete non-profit web presence, impact storytelling, and donate/volunteer/CSR pathways",
+      time: "3–4 weeks",
+      result: "Credible civic platform ready for local volunteers, individual donors, and corporate CSR partners",
+    },
+    situation:
+      "The Roadsides (Vibrant Walkable Roadsides Foundation, Section 8 non-profit in Faridabad, Haryana, founded by Seema Chowdhry Dhawan) needed a transparent digital platform to turn grassroots cleanups and sapling drives into scalable donor and CSR partnerships.",
+    decisions: [
+      "Highlighted founder credibility, field impact galleries, and the illustrated habit book 'Baby Steps to Green Revolution'.",
+      "Created three frictionless participation paths: Donate, Volunteer, and Corporate CSR Partner.",
+      "Built a modular Next.js architecture supporting ongoing field stories and ground-work proof.",
+    ],
+    whatWeMade: [
+      { label: "Impact & Storytelling Architecture", description: "Editorial layout balancing warmth, civic transparency, and real ground-work proof." },
+      { label: "Donate, Volunteer & CSR Flows", description: "Dedicated conversion routes for individuals, volunteers, and corporate partners." },
+      { label: "Field Insights & Book Hub", description: "Modular content system linking field stories and sustainability education." },
+    ],
+    resultDetail:
+      "Delivered theroadsides.co.in as a credible, transparent digital foundation for civic action and corporate CSR conversations.",
+    clientQuote: {
+      quote: "Client testimonial pending verified publication.",
+      name: "Seema Chowdhry Dhawan",
+      role: "Founder",
+      company: "The Roadsides",
+      credibilityLine: "Non-Profit & Civic Platform",
+      isPlaceholder: true,
+    },
+    underTheHood: {
+      stack: ["Next.js", "TypeScript", "Tailwind CSS", "Editorial UX"],
+      architectureNotes: [
+        "Modular field-story and gallery architecture for rapid impact updates.",
+        "Fast mobile loading for on-ground volunteer and donor access.",
+      ],
+    },
+    visualTheme: { accent: "#F24E1E", surface: "#1E201D", layout: "editorial" },
+  },
+  {
+    slug: "ansh-kapila-anchoring",
+    title: "Ansh Kapila — Model & Anchor",
+    outcomeTitle:
+      "Commanding dark-editorial talent portfolio and one-click booking media kit for live events",
+    clientLabel: "Ansh Kapila — Personal Brand & Portfolio",
+    featured: false,
+    serviceSlug: "website-design",
+    serviceName: "Website Design & Build",
+    industrySlug: "professional-services",
+    industryLabel: "Personal Brand & Talent",
+    tags: ["Web Design", "Personal Brand", "Portfolio Website", "Editorial UX"],
+    role: "Positioning, Editorial UI Design, Reel Showcase & Booking Funnel",
+    timeline: "2–3 weeks",
+    liveUrl: "https://ansh-anchoring.vercel.app/",
+    atAGlance: {
+      client: "Ansh Kapila",
+      whatWeDid: "Dark-editorial portfolio, 9:16 hosting reel showcase, filterable 14-item credit archive, and media kit",
+      time: "2–3 weeks",
+      result: "Replaced scattered social links with a one-click booking engine for event organisers and casting directors",
+    },
+    situation:
+      "With live stage and brand credits spanning Microsoft AI Tour, Toyota at Bharat Mobility Global Expo, Delhi Investor Summit, and 5,000+ attendee festivals, Ansh needed a singular digital portfolio and media kit built for high-stakes event organisers and marketing teams.",
+    decisions: [
+      "Engineered a dark editorial aesthetic with monochrome-to-color hover photography and vertical 9:16 hosting reels.",
+      "Organized 14 appearances into filterable categories (Event Hosting, Brand Representation, Commercial & Modelling, Public Speaking).",
+      "Placed direct WhatsApp and Media Kit download paths at every high-intent scroll point.",
+    ],
+    whatWeMade: [
+      { label: "Dark Editorial Portfolio", description: "High-contrast visual system spotlighting stage presence and brand credits." },
+      { label: "Interactive Reel & Credit Archive", description: "Vertical hosting reels paired with a filterable 14-item portfolio." },
+      { label: "One-Click Booking & Media Kit", description: "Direct WhatsApp booking and organiser-ready credentials hub." },
+    ],
+    resultDetail:
+      "Transformed a multi-disciplinary hosting and modelling profile into a commanding, conversion-ready digital media kit.",
+    clientQuote: {
+      quote: "Client testimonial pending verified publication.",
+      name: "Ansh Kapila",
+      role: "Event Host & Commercial Model",
+      company: "New Delhi",
+      credibilityLine: "Personal Brand & Portfolio Website",
+      isPlaceholder: true,
+    },
+    underTheHood: {
+      stack: ["Next.js", "TypeScript", "Tailwind CSS", "Responsive Video"],
+      architectureNotes: [
+        "Fast-loading 9:16 vertical reel embeds and monochrome-to-color visual transitions.",
+        "Direct WhatsApp booking conversion hooks for event organisers.",
+      ],
+    },
+    visualTheme: { accent: "#F24E1E", surface: "#0A0A0A", layout: "editorial" },
+  },
+  {
     slug: "ironform-athletics",
     title: "FitYard",
     outcomeTitle:

@@ -105,6 +105,36 @@ export const PHOTOS: Record<string, LocalPhotoAsset> = {
 };
 
 export const PROJECT_PHOTOS: Record<string, LocalPhotoAsset> = {
+  furrytail: {
+    src: "/images/projects/furrytail.png",
+    srcSet: "/images/projects/furrytail.png 1280w",
+    width: 1280,
+    height: 853,
+    alt: "Furrytail D2C pet care editorial storefront and ingredient transparency web design",
+    objectPosition: "50% 50%",
+    source: "library-057",
+    subject: "furrytail",
+  },
+  "the-roadsides": {
+    src: "/images/projects/theroadsides.png",
+    srcSet: "/images/projects/theroadsides.png 1280w",
+    width: 1280,
+    height: 853,
+    alt: "The Roadsides environmental non-profit web platform and civic initiative site",
+    objectPosition: "50% 50%",
+    source: "library-057",
+    subject: "the-roadsides",
+  },
+  "ansh-kapila-anchoring": {
+    src: "/images/projects/ansh-anchoring.png",
+    srcSet: "/images/projects/ansh-anchoring.png 1280w",
+    width: 1280,
+    height: 853,
+    alt: "Ansh Kapila model and anchor editorial portfolio and digital media kit",
+    objectPosition: "50% 45%",
+    source: "library-057",
+    subject: "ansh-kapila-anchoring",
+  },
   "ironform-athletics": {
     src: "/images/projects/fityard.webp",
     srcSet: "/images/projects/fityard.webp 1280w",

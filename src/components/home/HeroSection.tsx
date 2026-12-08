@@ -115,10 +115,10 @@ export function HeroSection() {
           </Button>
         </motion.div>
 
-        {/* 5 Real Project Showcase Cards: Stacked-deck entry unfold + scroll-linked fan-out / fold-in */}
+        {/* 5 Clean 1-Second Glance Project Mockup Cards: Stacked-deck entry unfold + scroll-linked fan-out / fold-in */}
         <div className="mt-10 sm:mt-12 w-full">
           <div className="flex items-end justify-center gap-3 overflow-x-auto pb-6 pt-4 px-2 lg:overflow-visible lg:gap-0">
-            {/* Card 1: The Forward Org — Consultant Website (-7deg, #D7D4CD) */}
+            {/* Mockup 1: Furrytail — D2C Storefront (-7deg) */}
             <motion.div
               style={
                 prefersReducedMotion
@@ -137,36 +137,36 @@ export function HeroSection() {
                 transition={{ duration: 0.95, delay: 0.34, ease: INTENT_EASE }}
               >
                 <Link
-                  href="/work/northline-advisory/"
-                  className="group w-[215px] sm:w-[235px] h-[290px] rounded-[12px] bg-[#D7D4CD] p-3.5 flex flex-col justify-between shadow-[0_14px_34px_rgba(17,17,17,0.08)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 focus-visible:outline-2 focus-visible:outline-[#F24E1E]"
+                  href="/work/furrytail/"
+                  aria-label="Furrytail — D2C Storefront"
+                  className="group relative block w-[215px] sm:w-[235px] h-[290px] rounded-[14px] bg-[#E8E4DE] p-2 shadow-[0_14px_34px_rgba(17,17,17,0.1)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 focus-visible:outline-2 focus-visible:outline-[#F24E1E]"
                 >
-                  <span className="text-[10.5px] font-medium text-[#111111]/75">
-                    01 / Consultant Web
-                  </span>
-                  <div className="my-2.5 flex-1 overflow-hidden rounded-[7px] bg-[#111111]">
-                    <img
-                      src={PROJECT_PHOTOS["northline-advisory"].src}
-                      width={PROJECT_PHOTOS["northline-advisory"].width}
-                      height={PROJECT_PHOTOS["northline-advisory"].height}
-                      alt={PROJECT_PHOTOS["northline-advisory"].alt}
-                      loading="eager"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
-                    />
-                  </div>
-                  <div>
-                    <p className="text-[16px] font-medium leading-[1.15] tracking-[-0.02em] text-[#111111]">
-                      The Forward Org
-                    </p>
-                    <p className="mt-0.5 text-[11px] leading-[1.3] text-[#111111]/65">
-                      AI advisory brand &amp; lead funnel
-                    </p>
+                  <div className="flex h-full w-full flex-col overflow-hidden rounded-[9px] bg-[#111111]">
+                    <div className="flex items-center gap-1 bg-[#1D1C1A] px-2.5 py-1.5">
+                      <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                    </div>
+                    <div className="relative flex-1 overflow-hidden">
+                      <img
+                        src={PROJECT_PHOTOS.furrytail.src}
+                        width={PROJECT_PHOTOS.furrytail.width}
+                        height={PROJECT_PHOTOS.furrytail.height}
+                        alt={PROJECT_PHOTOS.furrytail.alt}
+                        loading="eager"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                      />
+                      <span className="pointer-events-none absolute bottom-2 left-2 rounded-full bg-black/65 px-2.5 py-1 text-[11px] font-medium text-white opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100">
+                        Furrytail
+                      </span>
+                    </div>
                   </div>
                 </Link>
               </motion.div>
             </motion.div>
 
-            {/* Card 2: Clickpic — Product & Dashboard Design (-3deg, #E9E6E1) */}
+            {/* Mockup 2: Clickpic — Mobile App & Dashboard (-3deg) */}
             <motion.div
               style={
                 prefersReducedMotion
@@ -186,35 +186,33 @@ export function HeroSection() {
               >
                 <Link
                   href="/work/apex-recovery-lab/"
-                  className="group w-[235px] sm:w-[260px] h-[335px] rounded-[12px] bg-[#E9E6E1] p-3.5 flex flex-col justify-between shadow-[0_16px_38px_rgba(17,17,17,0.09)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 focus-visible:outline-2 focus-visible:outline-[#F24E1E]"
+                  aria-label="Clickpic — Mobile App & Dashboard"
+                  className="group relative block w-[235px] sm:w-[260px] h-[335px] rounded-[14px] bg-[#E9E6E1] p-2 shadow-[0_16px_38px_rgba(17,17,17,0.11)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 focus-visible:outline-2 focus-visible:outline-[#F24E1E]"
                 >
-                  <span className="text-[10.5px] font-medium text-[#111111]/75">
-                    02 / Product UI/UX
-                  </span>
-                  <div className="my-2.5 flex-1 overflow-hidden rounded-[8px] bg-[#181817]">
-                    <img
-                      src={PROJECT_PHOTOS["apex-recovery-lab"].src}
-                      width={PROJECT_PHOTOS["apex-recovery-lab"].width}
-                      height={PROJECT_PHOTOS["apex-recovery-lab"].height}
-                      alt={PROJECT_PHOTOS["apex-recovery-lab"].alt}
-                      loading="eager"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="px-0.5">
-                    <p className="text-[19px] font-medium leading-[1.15] tracking-[-0.02em] text-[#111111]">
-                      Clickpic
-                    </p>
-                    <p className="mt-0.5 text-[11.5px] leading-[1.35] text-[#52504C]">
-                      Mobile app &amp; merchant dashboard
-                    </p>
+                  <div className="flex h-full w-full flex-col overflow-hidden rounded-[9px] bg-[#141413]">
+                    <div className="flex items-center justify-center bg-[#1D1C1A] py-1.5">
+                      <span className="h-1 w-8 rounded-full bg-white/25" />
+                    </div>
+                    <div className="relative flex-1 overflow-hidden">
+                      <img
+                        src={PROJECT_PHOTOS["apex-recovery-lab"].src}
+                        width={PROJECT_PHOTOS["apex-recovery-lab"].width}
+                        height={PROJECT_PHOTOS["apex-recovery-lab"].height}
+                        alt={PROJECT_PHOTOS["apex-recovery-lab"].alt}
+                        loading="eager"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                      />
+                      <span className="pointer-events-none absolute bottom-2.5 left-2.5 rounded-full bg-black/65 px-2.5 py-1 text-[11px] font-medium text-white opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100">
+                        Clickpic
+                      </span>
+                    </div>
                   </div>
                 </Link>
               </motion.div>
             </motion.div>
 
-            {/* Card 3: Centerpiece — Eqologiq Headless D2C Storefront (0deg, #111111) */}
+            {/* Mockup 3: Centerpiece — Eqologiq Headless D2C (0deg) */}
             <motion.div
               style={
                 prefersReducedMotion
@@ -234,35 +232,39 @@ export function HeroSection() {
               >
                 <Link
                   href="/work/kora-botanicals/"
-                  className="group w-[280px] sm:w-[325px] h-[390px] rounded-[14px] bg-[#111111] p-3.5 flex flex-col justify-between shadow-[0_24px_56px_rgba(17,17,17,0.22)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 focus-visible:outline-2 focus-visible:outline-[#F24E1E]"
+                  aria-label="Eqologiq — Headless E-Commerce"
+                  className="group relative block w-[280px] sm:w-[325px] h-[390px] rounded-[16px] bg-[#111111] p-2.5 shadow-[0_24px_56px_rgba(17,17,17,0.24)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 focus-visible:outline-2 focus-visible:outline-[#F24E1E]"
                 >
-                  <div className="h-[258px] w-full overflow-hidden rounded-[8px] bg-[#1D1D1D]">
-                    <img
-                      src={PROJECT_PHOTOS["kora-botanicals"].src}
-                      width={PROJECT_PHOTOS["kora-botanicals"].width}
-                      height={PROJECT_PHOTOS["kora-botanicals"].height}
-                      alt={PROJECT_PHOTOS["kora-botanicals"].alt}
-                      loading="eager"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="px-2 pb-1.5 pt-3 space-y-1.5">
-                    <p className="text-[24px] sm:text-[26px] font-medium leading-[1.1] tracking-[-0.03em] text-white">
-                      Eqologiq
-                    </p>
-                    <p className="text-[12.5px] leading-[1.35] text-white/75">
-                      Headless Next.js D2C storefront, brand &amp; SEO
-                    </p>
-                    <p className="text-[10px] font-medium uppercase tracking-[0.06em] text-[#FFD1C2]">
-                      03 / E-COMMERCE · LIVE CASE STUDY
-                    </p>
+                  <div className="flex h-full w-full flex-col overflow-hidden rounded-[10px] bg-[#1B1A18]">
+                    <div className="flex items-center justify-between bg-[#22211F] px-3 py-2">
+                      <div className="flex items-center gap-1.5">
+                        <span className="h-2 w-2 rounded-full bg-white/30" />
+                        <span className="h-2 w-2 rounded-full bg-white/30" />
+                        <span className="h-2 w-2 rounded-full bg-white/30" />
+                      </div>
+                      <span className="h-1.5 w-16 rounded-full bg-white/15" />
+                      <span className="w-6" />
+                    </div>
+                    <div className="relative flex-1 overflow-hidden">
+                      <img
+                        src={PROJECT_PHOTOS["kora-botanicals"].src}
+                        width={PROJECT_PHOTOS["kora-botanicals"].width}
+                        height={PROJECT_PHOTOS["kora-botanicals"].height}
+                        alt={PROJECT_PHOTOS["kora-botanicals"].alt}
+                        loading="eager"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                      />
+                      <span className="pointer-events-none absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1 text-[12px] font-medium text-white opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100">
+                        Eqologiq
+                      </span>
+                    </div>
                   </div>
                 </Link>
               </motion.div>
             </motion.div>
 
-            {/* Card 4: Bergaria Luxury — AI Content & Campaign Visuals (+3deg, #E5D3C3) */}
+            {/* Mockup 4: The Roadsides — Non-Profit Website (+3deg) */}
             <motion.div
               style={
                 prefersReducedMotion
@@ -281,36 +283,36 @@ export function HeroSection() {
                 transition={{ duration: 0.85, delay: 0.24, ease: INTENT_EASE }}
               >
                 <Link
-                  href="/work/velour-roast/"
-                  className="group w-[235px] sm:w-[260px] h-[335px] rounded-[12px] bg-[#E5D3C3] p-3.5 flex flex-col justify-between shadow-[0_16px_38px_rgba(17,17,17,0.09)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 focus-visible:outline-2 focus-visible:outline-[#F24E1E]"
+                  href="/work/the-roadsides/"
+                  aria-label="The Roadsides — Non-Profit Web Platform"
+                  className="group relative block w-[235px] sm:w-[260px] h-[335px] rounded-[14px] bg-[#E5D3C3] p-2 shadow-[0_16px_38px_rgba(17,17,17,0.11)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 focus-visible:outline-2 focus-visible:outline-[#F24E1E]"
                 >
-                  <span className="text-[10.5px] font-medium text-[#111111]/75">
-                    04 / AI Content
-                  </span>
-                  <div className="my-2.5 flex-1 overflow-hidden rounded-[8px] bg-[#D8C2AE]">
-                    <img
-                      src={PROJECT_PHOTOS["velour-roast"].src}
-                      width={PROJECT_PHOTOS["velour-roast"].width}
-                      height={PROJECT_PHOTOS["velour-roast"].height}
-                      alt={PROJECT_PHOTOS["velour-roast"].alt}
-                      loading="eager"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="px-0.5">
-                    <p className="text-[19px] font-medium leading-[1.15] tracking-[-0.02em] text-[#111111]">
-                      Bergaria Luxury
-                    </p>
-                    <p className="mt-0.5 text-[11.5px] leading-[1.35] text-[#52504C]">
-                      AI photoshoot &amp; luxury catalog
-                    </p>
+                  <div className="flex h-full w-full flex-col overflow-hidden rounded-[9px] bg-[#141413]">
+                    <div className="flex items-center gap-1 bg-[#1D1C1A] px-2.5 py-1.5">
+                      <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                      <span className="h-1.5 w-1.5 rounded-full bg-white/30" />
+                    </div>
+                    <div className="relative flex-1 overflow-hidden">
+                      <img
+                        src={PROJECT_PHOTOS["the-roadsides"].src}
+                        width={PROJECT_PHOTOS["the-roadsides"].width}
+                        height={PROJECT_PHOTOS["the-roadsides"].height}
+                        alt={PROJECT_PHOTOS["the-roadsides"].alt}
+                        loading="eager"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                      />
+                      <span className="pointer-events-none absolute bottom-2.5 left-2.5 rounded-full bg-black/65 px-2.5 py-1 text-[11px] font-medium text-white opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100">
+                        The Roadsides
+                      </span>
+                    </div>
                   </div>
                 </Link>
               </motion.div>
             </motion.div>
 
-            {/* Card 5: FitYard — Brand Website & Local SEO (+7deg, #252720) */}
+            {/* Mockup 5: Bergaria Luxury — AI Visuals (+7deg) */}
             <motion.div
               style={
                 prefersReducedMotion
@@ -329,30 +331,23 @@ export function HeroSection() {
                 transition={{ duration: 0.95, delay: 0.34, ease: INTENT_EASE }}
               >
                 <Link
-                  href="/work/ironform-athletics/"
-                  className="group w-[215px] sm:w-[235px] h-[290px] rounded-[12px] bg-[#252720] p-3.5 flex flex-col justify-between shadow-[0_14px_34px_rgba(17,17,17,0.14)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 focus-visible:outline-2 focus-visible:outline-[#F24E1E]"
+                  href="/work/velour-roast/"
+                  aria-label="Bergaria Luxury — AI Campaign Visuals"
+                  className="group relative block w-[215px] sm:w-[235px] h-[290px] rounded-[14px] bg-[#252720] p-2 shadow-[0_14px_34px_rgba(17,17,17,0.16)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 focus-visible:outline-2 focus-visible:outline-[#F24E1E]"
                 >
-                  <span className="text-[10.5px] font-medium text-white/65">
-                    05 / Brand &amp; Web
-                  </span>
-                  <div className="my-2.5 flex-1 overflow-hidden rounded-[7px] bg-[#161712]">
+                  <div className="relative h-full w-full overflow-hidden rounded-[9px] bg-[#161712]">
                     <img
-                      src={PROJECT_PHOTOS["ironform-athletics"].src}
-                      width={PROJECT_PHOTOS["ironform-athletics"].width}
-                      height={PROJECT_PHOTOS["ironform-athletics"].height}
-                      alt={PROJECT_PHOTOS["ironform-athletics"].alt}
+                      src={PROJECT_PHOTOS["velour-roast"].src}
+                      width={PROJECT_PHOTOS["velour-roast"].width}
+                      height={PROJECT_PHOTOS["velour-roast"].height}
+                      alt={PROJECT_PHOTOS["velour-roast"].alt}
                       loading="eager"
                       decoding="async"
                       className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
                     />
-                  </div>
-                  <div>
-                    <p className="text-[17px] font-medium leading-[1.15] tracking-[-0.02em] text-white">
-                      FitYard Gym
-                    </p>
-                    <p className="mt-0.5 text-[11px] leading-[1.3] text-white/70">
-                      Brand website, AI visuals &amp; SEO
-                    </p>
+                    <span className="pointer-events-none absolute bottom-2 left-2 rounded-full bg-black/65 px-2.5 py-1 text-[11px] font-medium text-white opacity-0 backdrop-blur-sm transition-opacity duration-200 group-hover:opacity-100">
+                      Bergaria Luxury
+                    </span>
                   </div>
                 </Link>
               </motion.div>

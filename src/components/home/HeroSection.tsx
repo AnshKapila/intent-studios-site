@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import {
   motion,
   useScroll,
@@ -9,7 +10,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { SITE } from "@/data/site";
-import { PHOTOS } from "@/data/media";
+import { PROJECT_PHOTOS } from "@/data/media";
 import { Button } from "@/components/ui/Button";
 import { INTENT_EASE } from "@/lib/motion";
 
@@ -114,10 +115,10 @@ export function HeroSection() {
           </Button>
         </motion.div>
 
-        {/* 5 Fanned Concept Preview Cards: Stacked-deck entry unfold + scroll-linked fan-out / fold-in */}
+        {/* 5 Real Project Showcase Cards: Stacked-deck entry unfold + scroll-linked fan-out / fold-in */}
         <div className="mt-10 sm:mt-12 w-full">
           <div className="flex items-end justify-center gap-3 overflow-x-auto pb-6 pt-4 px-2 lg:overflow-visible lg:gap-0">
-            {/* Card 1: 01 / Web (-7deg, #D7D4CD) */}
+            {/* Card 1: The Forward Org — Consultant Website (-7deg, #D7D4CD) */}
             <motion.div
               style={
                 prefersReducedMotion
@@ -134,29 +135,38 @@ export function HeroSection() {
                 }
                 animate={{ opacity: 1, x: 0, y: 0, rotate: -7, scale: 1 }}
                 transition={{ duration: 0.95, delay: 0.34, ease: INTENT_EASE }}
-                className="w-[215px] sm:w-[235px] h-[290px] rounded-[12px] bg-[#D7D4CD] p-4 flex flex-col justify-between shadow-[0_14px_34px_rgba(17,17,17,0.08)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2"
               >
-                <span className="text-[10px] font-normal text-[#111111]">01 / Web</span>
-                <div className="my-2.5 flex-1 overflow-hidden rounded-[6px] bg-[#111111]">
-                  <img
-                    src={PHOTOS.studioNotebook.src}
-                    srcSet={PHOTOS.studioNotebook.srcSet}
-                    sizes="240px"
-                    width={PHOTOS.studioNotebook.width}
-                    height={PHOTOS.studioNotebook.height}
-                    alt={PHOTOS.studioNotebook.alt}
-                    loading="eager"
-                    decoding="async"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <p className="text-[17px] font-medium leading-[1.15] tracking-[-0.02em] text-[#111111]">
-                  Built for your next chapter.
-                </p>
+                <Link
+                  href="/work/northline-advisory/"
+                  className="group w-[215px] sm:w-[235px] h-[290px] rounded-[12px] bg-[#D7D4CD] p-3.5 flex flex-col justify-between shadow-[0_14px_34px_rgba(17,17,17,0.08)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 focus-visible:outline-2 focus-visible:outline-[#F24E1E]"
+                >
+                  <span className="text-[10.5px] font-medium text-[#111111]/75">
+                    01 / Consultant Web
+                  </span>
+                  <div className="my-2.5 flex-1 overflow-hidden rounded-[7px] bg-[#111111]">
+                    <img
+                      src={PROJECT_PHOTOS["northline-advisory"].src}
+                      width={PROJECT_PHOTOS["northline-advisory"].width}
+                      height={PROJECT_PHOTOS["northline-advisory"].height}
+                      alt={PROJECT_PHOTOS["northline-advisory"].alt}
+                      loading="eager"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                    />
+                  </div>
+                  <div>
+                    <p className="text-[16px] font-medium leading-[1.15] tracking-[-0.02em] text-[#111111]">
+                      The Forward Org
+                    </p>
+                    <p className="mt-0.5 text-[11px] leading-[1.3] text-[#111111]/65">
+                      AI advisory brand &amp; lead funnel
+                    </p>
+                  </div>
+                </Link>
               </motion.div>
             </motion.div>
 
-            {/* Card 2: Product Dashboard (-3deg, #E9E6E1) */}
+            {/* Card 2: Clickpic — Product & Dashboard Design (-3deg, #E9E6E1) */}
             <motion.div
               style={
                 prefersReducedMotion
@@ -173,34 +183,38 @@ export function HeroSection() {
                 }
                 animate={{ opacity: 1, x: 0, y: 0, rotate: -3, scale: 1 }}
                 transition={{ duration: 0.85, delay: 0.24, ease: INTENT_EASE }}
-                className="w-[235px] sm:w-[260px] h-[335px] rounded-[12px] bg-[#E9E6E1] p-5 flex items-center justify-center shadow-[0_16px_38px_rgba(17,17,17,0.09)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2"
               >
-                <div className="h-full w-[178px] rounded-[18px] bg-[#FAFAF8] p-4 flex flex-col justify-between shadow-sm">
-                  <div>
-                    <p className="text-[18px] font-medium leading-[1.1] tracking-[-0.02em] text-[#111111]">
-                      Your day, in focus.
-                    </p>
-                    <p className="mt-2 text-[9px] uppercase tracking-[0.06em] text-[#52504C]">
-                      MONDAY, 24 AUG
-                    </p>
-                    <div className="mt-3 rounded-[9px] bg-[#111111] p-3">
-                      <p className="text-[15px] font-medium leading-[1.2] text-white">
-                        Make room
-                        <br />
-                        for progress.
-                      </p>
-                    </div>
+                <Link
+                  href="/work/apex-recovery-lab/"
+                  className="group w-[235px] sm:w-[260px] h-[335px] rounded-[12px] bg-[#E9E6E1] p-3.5 flex flex-col justify-between shadow-[0_16px_38px_rgba(17,17,17,0.09)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 focus-visible:outline-2 focus-visible:outline-[#F24E1E]"
+                >
+                  <span className="text-[10.5px] font-medium text-[#111111]/75">
+                    02 / Product UI/UX
+                  </span>
+                  <div className="my-2.5 flex-1 overflow-hidden rounded-[8px] bg-[#181817]">
+                    <img
+                      src={PROJECT_PHOTOS["apex-recovery-lab"].src}
+                      width={PROJECT_PHOTOS["apex-recovery-lab"].width}
+                      height={PROJECT_PHOTOS["apex-recovery-lab"].height}
+                      alt={PROJECT_PHOTOS["apex-recovery-lab"].alt}
+                      loading="eager"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                    />
                   </div>
-                  <div className="divide-y divide-[#E4E1DD] border-t border-[#E4E1DD] text-[9px] text-[#111111]">
-                    <div className="py-1.5">Morning flow</div>
-                    <div className="py-1.5">Strength session</div>
-                    <div className="pt-1.5">A little reflection</div>
+                  <div className="px-0.5">
+                    <p className="text-[19px] font-medium leading-[1.15] tracking-[-0.02em] text-[#111111]">
+                      Clickpic
+                    </p>
+                    <p className="mt-0.5 text-[11.5px] leading-[1.35] text-[#52504C]">
+                      Mobile app &amp; merchant dashboard
+                    </p>
                   </div>
-                </div>
+                </Link>
               </motion.div>
             </motion.div>
 
-            {/* Card 3: Centerpiece Brand Concept (0deg, #111111) */}
+            {/* Card 3: Centerpiece — Eqologiq Headless D2C Storefront (0deg, #111111) */}
             <motion.div
               style={
                 prefersReducedMotion
@@ -217,34 +231,38 @@ export function HeroSection() {
                 }
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: 0.7, delay: 0.16, ease: INTENT_EASE }}
-                className="w-[280px] sm:w-[325px] h-[390px] rounded-[14px] bg-[#111111] p-3 flex flex-col justify-between shadow-[0_24px_56px_rgba(17,17,17,0.22)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2"
               >
-                <div className="h-[258px] w-full overflow-hidden rounded-[8px] bg-[#1D1D1D]">
-                  <img
-                    src={PHOTOS.sunlitLamp.src}
-                    srcSet={PHOTOS.sunlitLamp.srcSet}
-                    sizes="325px"
-                    width={PHOTOS.sunlitLamp.width}
-                    height={PHOTOS.sunlitLamp.height}
-                    alt={PHOTOS.sunlitLamp.alt}
-                    loading="eager"
-                    decoding="async"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div className="px-3 pb-2 pt-3 space-y-2">
-                  <p className="text-[26px] sm:text-[28px] font-medium leading-[1.08] tracking-[-0.03em] text-white">
-                    Ideas with
-                    <br />a point of view.
-                  </p>
-                  <p className="text-[9px] uppercase tracking-[0.08em] text-[#A0A0A0]">
-                    INTENT STUDIOS / CONCEPT STUDY
-                  </p>
-                </div>
+                <Link
+                  href="/work/kora-botanicals/"
+                  className="group w-[280px] sm:w-[325px] h-[390px] rounded-[14px] bg-[#111111] p-3.5 flex flex-col justify-between shadow-[0_24px_56px_rgba(17,17,17,0.22)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 focus-visible:outline-2 focus-visible:outline-[#F24E1E]"
+                >
+                  <div className="h-[258px] w-full overflow-hidden rounded-[8px] bg-[#1D1D1D]">
+                    <img
+                      src={PROJECT_PHOTOS["kora-botanicals"].src}
+                      width={PROJECT_PHOTOS["kora-botanicals"].width}
+                      height={PROJECT_PHOTOS["kora-botanicals"].height}
+                      alt={PROJECT_PHOTOS["kora-botanicals"].alt}
+                      loading="eager"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="px-2 pb-1.5 pt-3 space-y-1.5">
+                    <p className="text-[24px] sm:text-[26px] font-medium leading-[1.1] tracking-[-0.03em] text-white">
+                      Eqologiq
+                    </p>
+                    <p className="text-[12.5px] leading-[1.35] text-white/75">
+                      Headless Next.js D2C storefront, brand &amp; SEO
+                    </p>
+                    <p className="text-[10px] font-medium uppercase tracking-[0.06em] text-[#FFD1C2]">
+                      03 / E-COMMERCE · LIVE CASE STUDY
+                    </p>
+                  </div>
+                </Link>
               </motion.div>
             </motion.div>
 
-            {/* Card 4: D2C Concept (+3deg, #E5D3C3) */}
+            {/* Card 4: Bergaria Luxury — AI Content & Campaign Visuals (+3deg, #E5D3C3) */}
             <motion.div
               style={
                 prefersReducedMotion
@@ -261,28 +279,38 @@ export function HeroSection() {
                 }
                 animate={{ opacity: 1, x: 0, y: 0, rotate: 3, scale: 1 }}
                 transition={{ duration: 0.85, delay: 0.24, ease: INTENT_EASE }}
-                className="w-[235px] sm:w-[260px] h-[335px] rounded-[12px] bg-[#E5D3C3] p-3 flex flex-col justify-between shadow-[0_16px_38px_rgba(17,17,17,0.09)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2"
               >
-                <div className="h-[246px] w-full overflow-hidden rounded-[7px] bg-[#D8C2AE]">
-                  <img
-                    src={PHOTOS.cosmeticBottle.src}
-                    srcSet={PHOTOS.cosmeticBottle.srcSet}
-                    sizes="260px"
-                    width={PHOTOS.cosmeticBottle.width}
-                    height={PHOTOS.cosmeticBottle.height}
-                    alt={PHOTOS.cosmeticBottle.alt}
-                    loading="eager"
-                    decoding="async"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <p className="px-2 pb-1 text-[23px] font-medium leading-[1.2] tracking-[-0.025em] text-[#111111]">
-                  Less, but better.
-                </p>
+                <Link
+                  href="/work/velour-roast/"
+                  className="group w-[235px] sm:w-[260px] h-[335px] rounded-[12px] bg-[#E5D3C3] p-3.5 flex flex-col justify-between shadow-[0_16px_38px_rgba(17,17,17,0.09)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 focus-visible:outline-2 focus-visible:outline-[#F24E1E]"
+                >
+                  <span className="text-[10.5px] font-medium text-[#111111]/75">
+                    04 / AI Content
+                  </span>
+                  <div className="my-2.5 flex-1 overflow-hidden rounded-[8px] bg-[#D8C2AE]">
+                    <img
+                      src={PROJECT_PHOTOS["velour-roast"].src}
+                      width={PROJECT_PHOTOS["velour-roast"].width}
+                      height={PROJECT_PHOTOS["velour-roast"].height}
+                      alt={PROJECT_PHOTOS["velour-roast"].alt}
+                      loading="eager"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="px-0.5">
+                    <p className="text-[19px] font-medium leading-[1.15] tracking-[-0.02em] text-[#111111]">
+                      Bergaria Luxury
+                    </p>
+                    <p className="mt-0.5 text-[11.5px] leading-[1.35] text-[#52504C]">
+                      AI photoshoot &amp; luxury catalog
+                    </p>
+                  </div>
+                </Link>
               </motion.div>
             </motion.div>
 
-            {/* Card 5: Fitness Concept (+7deg, #252720) */}
+            {/* Card 5: FitYard — Brand Website & Local SEO (+7deg, #252720) */}
             <motion.div
               style={
                 prefersReducedMotion
@@ -299,26 +327,34 @@ export function HeroSection() {
                 }
                 animate={{ opacity: 1, x: 0, y: 0, rotate: 7, scale: 1 }}
                 transition={{ duration: 0.95, delay: 0.34, ease: INTENT_EASE }}
-                className="w-[215px] sm:w-[235px] h-[290px] rounded-[12px] bg-[#252720] p-3 flex flex-col justify-between shadow-[0_14px_34px_rgba(17,17,17,0.14)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2"
               >
-                <div className="h-[180px] w-full overflow-hidden rounded-[6px] bg-[#161712]">
-                  <img
-                    src={PHOTOS.fitnessGym.src}
-                    srcSet={PHOTOS.fitnessGym.srcSet}
-                    sizes="240px"
-                    width={PHOTOS.fitnessGym.width}
-                    height={PHOTOS.fitnessGym.height}
-                    alt={PHOTOS.fitnessGym.alt}
-                    loading="eager"
-                    decoding="async"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <p className="px-2 pb-1 text-[28px] font-medium leading-[1.02] tracking-[-0.03em] text-white">
-                  Find your
-                  <br />
-                  strong.
-                </p>
+                <Link
+                  href="/work/ironform-athletics/"
+                  className="group w-[215px] sm:w-[235px] h-[290px] rounded-[12px] bg-[#252720] p-3.5 flex flex-col justify-between shadow-[0_14px_34px_rgba(17,17,17,0.14)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 focus-visible:outline-2 focus-visible:outline-[#F24E1E]"
+                >
+                  <span className="text-[10.5px] font-medium text-white/65">
+                    05 / Brand &amp; Web
+                  </span>
+                  <div className="my-2.5 flex-1 overflow-hidden rounded-[7px] bg-[#161712]">
+                    <img
+                      src={PROJECT_PHOTOS["ironform-athletics"].src}
+                      width={PROJECT_PHOTOS["ironform-athletics"].width}
+                      height={PROJECT_PHOTOS["ironform-athletics"].height}
+                      alt={PROJECT_PHOTOS["ironform-athletics"].alt}
+                      loading="eager"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105"
+                    />
+                  </div>
+                  <div>
+                    <p className="text-[17px] font-medium leading-[1.15] tracking-[-0.02em] text-white">
+                      FitYard Gym
+                    </p>
+                    <p className="mt-0.5 text-[11px] leading-[1.3] text-white/70">
+                      Brand website, AI visuals &amp; SEO
+                    </p>
+                  </div>
+                </Link>
               </motion.div>
             </motion.div>
           </div>

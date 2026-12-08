@@ -19,6 +19,29 @@ import { ServiceSubcategoriesAccordion } from "@/components/services/ServiceSubc
 import { ServiceContactForm } from "@/components/services/ServiceContactForm";
 import { FaqSection } from "@/components/sections/FaqSection";
 
+const OPTION_CARD_THEMES = [
+  {
+    lightBg: "linear-gradient(170deg, #E5EFE9 0%, #F7FBF8 100%)",
+    darkBg: "linear-gradient(170deg, #16221C 0%, #121A16 100%)",
+    badgeClass: "bg-[#B5D49A] text-[#1E2A14]",
+  },
+  {
+    lightBg: "linear-gradient(170deg, #FCE6D4 0%, #FFF8F2 100%)",
+    darkBg: "linear-gradient(170deg, #281C14 0%, #1B1511 100%)",
+    badgeClass: "bg-[#F4B98A] text-[#3A1E0A]",
+  },
+  {
+    lightBg: "linear-gradient(170deg, #E4EDF4 0%, #F7FAFD 100%)",
+    darkBg: "linear-gradient(170deg, #151F28 0%, #12181E 100%)",
+    badgeClass: "bg-[#9EC7E3] text-[#102636]",
+  },
+  {
+    lightBg: "linear-gradient(170deg, #EAE6F5 0%, #F9F8FD 100%)",
+    darkBg: "linear-gradient(170deg, #1E1A2A 0%, #16141F 100%)",
+    badgeClass: "bg-[#111111] text-white dark:bg-[#F24E1E] dark:text-white",
+  },
+] as const;
+
 export function generateStaticParams() {
   return SERVICES.map((service) => ({ service: service.slug }));
 }
@@ -204,14 +227,22 @@ export default async function ServiceDetailPage({
         </div>
       </section>
 
-      {/* 03 · Sub-Categories We Work Within (4-panel horizontal hover accordion) */}
+      {/* 03 · Compact 2-Row Visual Gallery + Fullscreen Lightbox (Right after How It Runs, before Subcategories) */}
+      <ServiceVisualGallery
+        serviceName={service.shortName}
+        intro={config.galleryIntro}
+        items={config.gallery}
+        layout={config.galleryLayout}
+      />
+
+      {/* 04 · Sub-Categories We Work Within (4-panel horizontal hover accordion) */}
       <ServiceSubcategoriesAccordion
         serviceShortName={service.shortName}
         intro={config.subcategoriesIntro}
         subcategories={config.subcategories}
       />
 
-      {/* 03b · Complete Hub Sub-Services Directory (every specialized page under this hub) */}
+      {/* 04b · Complete Hub Sub-Services Directory (4-Color Taffy Palette matching "From First Call to Shipped Product") */}
       {hubSubServices.length > 0 && (
         <section className="border-t border-[#111111]/10 dark:border-white/10 bg-white dark:bg-[#111111] py-14 sm:py-16 transition-colors duration-200">
           <div className="intent-container space-y-8">
@@ -229,53 +260,65 @@ export default async function ServiceDetailPage({
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {hubSubServices.map((sub, idx) => (
-                <Link
-                  key={sub.href}
-                  href={sub.href}
-                  className="group flex flex-col justify-between gap-4 rounded-[16px] border border-[#111111]/[0.08] dark:border-white/[0.08] bg-[#F7F4F1] dark:bg-[#181817] p-5 transition-[background-color,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[#111111]/18 hover:bg-white dark:hover:border-white/20 dark:hover:bg-[#1F1E1C]"
-                >
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="tabular-nums text-[12px] font-semibold text-[#F24E1E]">
+              {hubSubServices.map((sub, idx) => {
+                const theme = OPTION_CARD_THEMES[idx % OPTION_CARD_THEMES.length];
+                return (
+                  <Link
+                    key={sub.href}
+                    href={sub.href}
+                    className="group relative flex flex-col justify-between gap-6 overflow-hidden rounded-[16px] border border-[#111111]/[0.08] dark:border-white/10 p-6 transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-[#111111]/20 dark:hover:border-white/25 hover:shadow-[0_20px_40px_-18px_rgba(17,17,17,0.18)]"
+                  >
+                    {/* Light Mode Gradient Layer */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 dark:opacity-0"
+                      style={{ background: theme.lightBg }}
+                    />
+                    {/* Dark Mode Gradient Layer */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 opacity-0 dark:opacity-100"
+                      style={{ background: theme.darkBg }}
+                    />
+
+                    <div className="relative z-10 space-y-3">
+                      <span className="block tabular-nums text-[32px] font-medium leading-none tracking-[-0.04em] text-[#111111] dark:text-[#F5F5F5]">
                         {String(idx + 1).padStart(2, "0")}
                       </span>
-                      <span className="type-p3 text-[#7C756D] dark:text-[#A3A09A]">
-                        {sub.timeline}
+                      <div className="space-y-1.5">
+                        <h3 className="type-h3 text-[#111111] dark:text-white transition-colors group-hover:text-[#F24E1E]">
+                          {sub.name}
+                        </h3>
+                        <p className="type-p2 text-[14px] leading-[21px] text-[#52504C] dark:text-[#A3A09A] line-clamp-2">
+                          {sub.intro}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="relative z-10 pt-1">
+                      <span className="inline-flex items-center gap-2 rounded-full border border-transparent bg-white dark:bg-[#1C1C1C] py-[6px] pl-[7px] pr-[14px] text-[12.5px] font-medium leading-none text-[#1E1E1E] dark:text-[#F5F5F5] shadow-[0_1px_2px_rgba(0,0,0,0.05),0_10px_24px_rgba(0,0,0,0.07)] dark:shadow-none transition-colors duration-200 group-hover:border-[#F24E1E]/25">
+                        <span
+                          aria-hidden="true"
+                          className={`flex h-[20px] w-[20px] shrink-0 items-center justify-center rounded-full transition-colors duration-200 ${theme.badgeClass} group-hover:bg-[#F24E1E] group-hover:text-white`}
+                        >
+                          <ArrowUpRight className="h-3 w-3 stroke-[2.4]" />
+                        </span>
+                        <span>View page</span>
                       </span>
                     </div>
-                    <h3 className="type-h3 text-[#111111] dark:text-white transition-colors group-hover:text-[#F24E1E]">
-                      {sub.name}
-                    </h3>
-                    <p className="type-p2 text-[14px] leading-[21px] text-[#52504C] dark:text-[#A3A09A] line-clamp-2">
-                      {sub.intro}
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#111111] dark:text-white group-hover:text-[#F24E1E]">
-                    View page
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#F24E1E]" aria-hidden="true" />
-                  </span>
-                </Link>
-              ))}
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </section>
       )}
 
-      {/* 04 · Process & Sign-Offs Timeline (Cobalt "Eight weeks, six sign-offs" Track) */}
+      {/* 05 · Process & Sign-Offs Timeline (Scroll-Driven Left-to-Right Progress Bar & Sequential Pop-Ups) */}
       <ServiceProcessTimeline
         serviceName={service.shortName}
-        timeline={service.timeline}
         intro={config.processIntro}
         steps={config.processSteps}
-      />
-
-      {/* 05 · Compact 2-Row Visual Gallery + Fullscreen Lightbox */}
-      <ServiceVisualGallery
-        serviceName={service.shortName}
-        intro={config.galleryIntro}
-        items={config.gallery}
-        layout={config.galleryLayout}
       />
 
       {/* 05 · Relevant Projects (Scarlet 4:3 Full-Bleed Hover-Zoom Cards) */}

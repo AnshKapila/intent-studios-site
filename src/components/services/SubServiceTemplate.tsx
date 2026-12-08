@@ -156,7 +156,7 @@ export function SubServiceTemplate({ data }: { data: SubServicePageData }) {
             </div>
 
             <div className="lg:col-span-7 rounded-[16px] border border-[#111111]/10 dark:border-white/10 bg-[#F7F4F1] dark:bg-[#181817] p-7 space-y-5">
-              <SectionEyebrow>{`How it ships · ${data.timeline}`}</SectionEyebrow>
+              <SectionEyebrow>How it ships</SectionEyebrow>
               <div className="grid gap-5 sm:grid-cols-3">
                 {data.steps.map((s) => (
                   <div key={s.step} className="space-y-1.5">

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { SITE } from "@/data/site";
 import { SERVICES } from "@/data/services";
 import { SERVICE_PAGE_CONFIGS } from "@/data/service-pages";
@@ -14,6 +14,7 @@ import {
   ServicesOverviewShowcase,
   type ServiceOverviewItem,
 } from "@/components/services/ServicesOverviewShowcase";
+import { ServiceVideoShowcase } from "@/components/services/ServiceVideoShowcase";
 
 export const metadata: Metadata = {
   title: "Services — Website Design, Product Design, Branding & AI Content",
@@ -57,27 +58,6 @@ const SERVICE_META: Record<
     ctaLabel: "Explore AI Content",
   },
 };
-
-const JOURNEY_STEPS = [
-  {
-    step: "01",
-    label: "Branding",
-    href: "/services/branding/",
-    summary: "Establish your visual identity, positioning, packaging, and collateral.",
-  },
-  {
-    step: "02",
-    label: "Website & Product",
-    href: "/services/website-design/",
-    summary: "Turn that identity into a high-converting website, store, or digital product.",
-  },
-  {
-    step: "03",
-    label: "AI Content",
-    href: "/services/ai-content/",
-    summary: "Fuel your brand with studio-grade AI video ads, series, and social visuals.",
-  },
-];
 
 const SERVICE_OVERVIEW_FAQS = [
   {
@@ -181,42 +161,14 @@ export default function ServicesOverviewPage() {
               />
             </div>
           </div>
-
-          {/* Branding -> Website/Product -> AI Content Journey Strip */}
-          <div className="mt-10 grid gap-4 border-t border-[#111111]/10 dark:border-white/10 pt-8 md:grid-cols-3">
-            {JOURNEY_STEPS.map((item, idx) => (
-              <Link
-                key={item.step}
-                href={item.href}
-                className="group flex flex-col justify-between gap-3 rounded-[16px] border border-[#111111]/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#1F1E1C] p-5 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[#F24E1E]/45"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="tabular-nums text-[12px] font-semibold text-[#F24E1E]">
-                    Step {item.step}
-                  </span>
-                  {idx < JOURNEY_STEPS.length - 1 && (
-                    <ArrowRight
-                      className="h-3.5 w-3.5 text-[#7C756D] dark:text-[#A3A09A] transition-transform group-hover:translate-x-0.5 group-hover:text-[#F24E1E]"
-                      aria-hidden="true"
-                    />
-                  )}
-                </div>
-                <div>
-                  <h2 className="type-h3 text-[#111111] dark:text-white transition-colors group-hover:text-[#F24E1E]">
-                    {item.label}
-                  </h2>
-                  <p className="type-p2 mt-1 text-[14px] leading-[21px] text-[#52504C] dark:text-[#A3A09A]">
-                    {item.summary}
-                  </p>
-                </div>
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
 
       {/* 2. Primary Four Service Hubs */}
       <ServicesOverviewShowcase services={PRIMARY_SERVICES_LIST} />
+
+      {/* 2b. Taffy-Inspired Video & Motion Showcase */}
+      <ServiceVideoShowcase />
 
       {/* 3. Complete Specialized & Sub-Services Directory (All 21 Pages) */}
       <section

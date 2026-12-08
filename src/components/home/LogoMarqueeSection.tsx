@@ -100,7 +100,7 @@ function BareLogoItem({ item }: { item: ClientLogoItem }) {
   return (
     <li
       tabIndex={0}
-      className="group/logo relative flex w-[200px] shrink-0 flex-col items-center pt-[44px] cursor-default select-none focus-visible:outline-2 focus-visible:outline-[#F24E1E] rounded-[12px]"
+      className="group/logo relative flex w-[220px] shrink-0 flex-col items-center pt-[44px] cursor-default select-none focus-visible:outline-2 focus-visible:outline-[#F24E1E] rounded-[12px]"
     >
       {/* Floating Tooltip Anchor — positioned directly ABOVE the logo (Taffy exact geometry) */}
       <div
@@ -139,27 +139,39 @@ function BareLogoItem({ item }: { item: ClientLogoItem }) {
         </div>
       </div>
 
-      {/* Bare transparent hit plate (200px × 72px, zero border/background) */}
-      <div className="flex h-[72px] w-[200px] items-center justify-center px-[20px]">
+      {/* Bare transparent hit plate (220px × 72px, zero border/background) */}
+      <div className="flex h-[72px] w-[220px] items-center justify-center px-[16px]">
         <div
           className={cn(
-            "flex h-[32px] w-[160px] items-center justify-center gap-2.5",
-            "grayscale opacity-[0.45]",
+            "flex h-[44px] w-full items-center justify-center gap-2.5",
+            "grayscale opacity-[0.55]",
             "transition-[filter,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
             "group-hover/logo:grayscale-0 group-hover/logo:opacity-100",
             "group-focus-visible/logo:grayscale-0 group-focus-visible/logo:opacity-100"
           )}
         >
           {item.logoSrc ? (
-            <img
-              src={item.logoSrc}
-              alt={item.name}
-              width={160}
-              height={32}
-              loading="lazy"
-              decoding="async"
-              className="h-[32px] w-auto max-w-[160px] object-contain"
-            />
+            <>
+              <img
+                src={item.logoSrc}
+                alt={item.showNameBesideIcon ? "" : item.name}
+                width={180}
+                height={40}
+                loading="lazy"
+                decoding="async"
+                className={cn(
+                  "w-auto object-contain shrink-0",
+                  item.showNameBesideIcon ? "max-w-[44px]" : "max-w-[180px]",
+                  item.logoHeightClass ?? "h-[32px]",
+                  item.invertOnLight && "invert dark:invert-0"
+                )}
+              />
+              {item.showNameBesideIcon && (
+                <span className="text-[16px] font-semibold tracking-[-0.025em] text-[#111111] dark:text-[#F5F5F5] whitespace-nowrap">
+                  {item.name}
+                </span>
+              )}
+            </>
           ) : (
             <>
               <BrandMarkSvg mark={item.mark} color={item.accentColor} />

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE } from "@/data/site";
 import { PROJECTS } from "@/data/projects";
 import { SERVICES } from "@/data/services";
+import { SUB_SERVICES } from "@/data/sub-services";
 import { INDUSTRIES } from "@/data/industries";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -12,8 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/",
     "/work/",
     "/services/",
-    "/services/website-design/ecommerce/",
-    "/services/website-design/business/",
     "/about/",
     "/contact/",
     "/who-we-help/",
@@ -23,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const serviceRoutes = SERVICES.map((s) => s.href);
+  const subServiceRoutes = SUB_SERVICES.map((s) => s.href);
   const projectRoutes = PROJECTS.map((p) => `/work/${p.slug}/`);
   const industryRoutes = INDUSTRIES.map((i) => i.href);
 
@@ -30,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const allRoutes = [
     ...staticRoutes,
     ...serviceRoutes,
+    ...subServiceRoutes,
     ...projectRoutes,
     ...industryRoutes,
   ];

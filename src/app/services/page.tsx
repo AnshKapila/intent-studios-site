@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SITE } from "@/data/site";
-import { SERVICES, WEBSITE_TYPE_PAGES } from "@/data/services";
+import { SERVICES } from "@/data/services";
 import { SERVICE_PAGE_CONFIGS } from "@/data/service-pages";
-import { SUB_SERVICES } from "@/data/sub-services";
+import { getSubServicesByParent } from "@/data/sub-services";
 import { PHOTOS } from "@/data/media";
 import { Button } from "@/components/ui/Button";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
@@ -16,9 +16,9 @@ import {
 } from "@/components/services/ServicesOverviewShowcase";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Services — Website Design, Product Design, Branding & AI Content",
   description:
-    "Website Design & Build, Product & App Design, Brand Identity, and Content & Social — plus dedicated sub-services for E-commerce, SEO, Graphic Design, LinkedIn Copywriting, UGC Ads, and Motion.",
+    "Explore Intent Studios' four service hubs — Website Design, Product Design, Branding, and AI Content — plus 21 dedicated service pages built for conversion.",
   alternates: {
     canonical: `${SITE.url}/services/`,
   },
@@ -29,46 +29,71 @@ const SERVICE_META: Record<
   { timeline: string; tag: string; description: string }
 > = {
   "website-design": {
-    timeline: "3–6 weeks",
-    tag: "Next.js & Shopify",
-    description: "Marketing sites, e-commerce storefronts, and technical SEO built for conversion.",
+    timeline: "2–6 weeks",
+    tag: "Design & Build · No Ads",
+    description:
+      "E-commerce, business, consultant, NGO, B2B catalog, local business, landing pages, and post-launch maintenance.",
   },
   "product-design": {
-    timeline: "4–8 weeks",
-    tag: "UI/UX & Systems",
-    description: "SaaS interfaces, mobile apps, and tokenized design systems for digital products.",
+    timeline: "3–8 weeks",
+    tag: "UI/UX Design Only · No Audits",
+    description:
+      "End-to-end mobile apps, web apps, merchant dashboards, and startup MVPs from user flows to final screens.",
   },
-  "brand-identity": {
-    timeline: "2–4 weeks",
-    tag: "Identity · Graphic · Copy",
-    description: "Visual identities, posters & banners, packaging, and LinkedIn/social copywriting.",
+  branding: {
+    timeline: "1–4 weeks",
+    tag: "Identity · Packaging · Print · Decks",
+    description:
+      "Complete brand identity systems, packaging design, brochures & catalogs, and investor pitch decks.",
   },
-  "content-social": {
+  "ai-content": {
     timeline: "1–3 weeks",
-    tag: "AI · UGC · Motion",
-    description: "Social media management, faceless channels, UGC ads, and motion-graphic talking head videos.",
+    tag: "Content Production · No Paid Ads",
+    description:
+      "AI video ads & UGC, short-form drama series, social content, talking-head videos, faceless 2D/3D, and product visuals.",
   },
 };
 
+const JOURNEY_STEPS = [
+  {
+    step: "01",
+    label: "Branding",
+    href: "/services/branding/",
+    summary: "Establish your visual identity, positioning, packaging, and collateral.",
+  },
+  {
+    step: "02",
+    label: "Website & Product",
+    href: "/services/website-design/",
+    summary: "Turn that identity into a high-converting website, store, or digital product.",
+  },
+  {
+    step: "03",
+    label: "AI Content",
+    href: "/services/ai-content/",
+    summary: "Fuel your brand with studio-grade AI video ads, series, and social visuals.",
+  },
+];
+
 const SERVICE_OVERVIEW_FAQS = [
   {
-    question: "Can I combine services?",
+    question: "Can I combine Branding, Website Design, and AI Content in one project?",
     answer:
-      "Yes. Select multiple services in the enquiry form, or share the full brief and we can discuss the right scope.",
+      "Yes. Many clients start with Branding or Website Design and continue directly into Product Design or AI Content under one team — keeping every surface visually consistent.",
+  },
+  {
+    question: "Do you run paid ads, performance marketing, or lead generation?",
+    answer:
+      "No. Intent Studios focuses strictly on design, websites, digital products, branding, and AI content production. We build the assets that make your traffic convert.",
   },
   {
     question: "How is project pricing scoped?",
     answer:
-      "Pricing depends on the services, deliverables, integrations, and timeline in your brief. Share what you need for a project estimate.",
-  },
-  {
-    question: "How long does a project take?",
-    answer:
-      "Typical timelines are listed beside each service. The final schedule depends on the agreed scope and deliverables.",
+      "Pricing depends on the service hub, page or screen depth, and timeline in your brief. After a 15-minute discovery call, we send a fixed-scope proposal with clear milestones.",
   },
 ];
 
-// Strictly ONLY the 4 Primary Services in the main showcase (no duplicates)
+// Strictly ONLY the 4 Primary Service Hubs in the main showcase
 const PRIMARY_SERVICES_LIST: ServiceOverviewItem[] = SERVICES.map((service) => ({
   index: service.index,
   title: service.name,
@@ -79,51 +104,31 @@ const PRIMARY_SERVICES_LIST: ServiceOverviewItem[] = SERVICES.map((service) => (
   tag: SERVICE_META[service.slug]?.tag ?? service.shortName,
 }));
 
-// Dedicated Specialized & Sub-Services Directory (grouped by parent discipline, zero duplication)
+// Complete 21 Canonical Sub-Services Directory grouped by the 4 Hubs
 const SUB_SERVICE_GROUPS = [
   {
-    group: "Websites & Search",
-    items: [
-      {
-        name: WEBSITE_TYPE_PAGES.ecommerce.name,
-        timeline: WEBSITE_TYPE_PAGES.ecommerce.timeline,
-        href: WEBSITE_TYPE_PAGES.ecommerce.href,
-      },
-      {
-        name: WEBSITE_TYPE_PAGES.business.name,
-        timeline: WEBSITE_TYPE_PAGES.business.timeline,
-        href: WEBSITE_TYPE_PAGES.business.href,
-      },
-      ...SUB_SERVICES.filter((s) => s.parentSlug === "website-design").map((s) => ({
-        name: s.name,
-        timeline: s.timeline,
-        href: s.href,
-      })),
-    ],
+    group: "Website Design",
+    hubHref: "/services/website-design/",
+    note: "Design & build only — no ads or lead generation.",
+    items: getSubServicesByParent("website-design"),
   },
   {
-    group: "Product & UI/UX",
-    items: SUB_SERVICES.filter((s) => s.parentSlug === "product-design").map((s) => ({
-      name: s.name,
-      timeline: s.timeline,
-      href: s.href,
-    })),
+    group: "Product Design",
+    hubHref: "/services/product-design/",
+    note: "End-to-end UI/UX design — no standalone audits.",
+    items: getSubServicesByParent("product-design"),
   },
   {
-    group: "Branding, Graphic Design & Copy",
-    items: SUB_SERVICES.filter((s) => s.parentSlug === "brand-identity").map((s) => ({
-      name: s.name,
-      timeline: s.timeline,
-      href: s.href,
-    })),
+    group: "Branding",
+    hubHref: "/services/branding/",
+    note: "Cohesive identity systems — no cheap standalone logos.",
+    items: getSubServicesByParent("branding"),
   },
   {
-    group: "AI Content, UGC & Motion",
-    items: SUB_SERVICES.filter((s) => s.parentSlug === "content-social").map((s) => ({
-      name: s.name,
-      timeline: s.timeline,
-      href: s.href,
-    })),
+    group: "AI Content",
+    hubHref: "/services/ai-content/",
+    note: "Creative & video production — no paid advertising.",
+    items: getSubServicesByParent("ai-content"),
   },
 ];
 
@@ -145,8 +150,8 @@ export default function ServicesOverviewPage() {
                 </span>
               </h1>
               <p className="type-p1 mt-4 max-w-[560px] text-[#52504C] dark:text-[#A3A09A]">
-                One senior team handles brand, web, product, and content from
-                strategy through launch.
+                Pick where you need leverage today — Branding, Website Design,
+                Product Design, or AI Content — all under one senior studio.
               </p>
               <div className="mt-5">
                 <Button href="#service-contact" variant="primary" size="lg" showArrow>
@@ -171,13 +176,44 @@ export default function ServicesOverviewPage() {
               />
             </div>
           </div>
+
+          {/* Branding -> Website/Product -> AI Content Journey Strip */}
+          <div className="mt-10 grid gap-4 border-t border-[#111111]/10 dark:border-white/10 pt-8 md:grid-cols-3">
+            {JOURNEY_STEPS.map((item, idx) => (
+              <Link
+                key={item.step}
+                href={item.href}
+                className="group flex flex-col justify-between gap-3 rounded-[16px] border border-[#111111]/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#1F1E1C] p-5 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[#F24E1E]/45"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="tabular-nums text-[12px] font-semibold text-[#F24E1E]">
+                    Step {item.step}
+                  </span>
+                  {idx < JOURNEY_STEPS.length - 1 && (
+                    <ArrowRight
+                      className="h-3.5 w-3.5 text-[#7C756D] dark:text-[#A3A09A] transition-transform group-hover:translate-x-0.5 group-hover:text-[#F24E1E]"
+                      aria-hidden="true"
+                    />
+                  )}
+                </div>
+                <div>
+                  <h2 className="type-h3 text-[#111111] dark:text-white transition-colors group-hover:text-[#F24E1E]">
+                    {item.label}
+                  </h2>
+                  <p className="type-p2 mt-1 text-[14px] leading-[21px] text-[#52504C] dark:text-[#A3A09A]">
+                    {item.summary}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 2. Primary Four Services Showcase */}
+      {/* 2. Primary Four Service Hubs */}
       <ServicesOverviewShowcase services={PRIMARY_SERVICES_LIST} />
 
-      {/* 3. Dedicated Specialized & Sub-Services Directory */}
+      {/* 3. Complete Specialized & Sub-Services Directory (All 21 Pages) */}
       <section
         aria-labelledby="sub-services-heading"
         className="border-t border-[#111111]/10 dark:border-white/10 bg-[#F7F4F1] dark:bg-[#181817] py-16 sm:py-24 transition-colors duration-200"
@@ -185,7 +221,7 @@ export default function ServicesOverviewPage() {
         <div className="intent-container space-y-12">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-6 space-y-3">
-              <SectionEyebrow>Specialized &amp; sub-services</SectionEyebrow>
+              <SectionEyebrow>All specialized services</SectionEyebrow>
               <h2
                 id="sub-services-heading"
                 className="type-h2 text-[#111111] dark:text-white"
@@ -198,8 +234,8 @@ export default function ServicesOverviewPage() {
             </div>
             <div className="lg:col-span-6">
               <p className="type-p2 max-w-xl text-[#52504C] dark:text-[#A3A09A]">
-                Need something specific instead of a full multi-discipline
-                overhaul? Explore our standalone sub-services below.
+                Jump straight to the exact website type, product surface,
+                branding deliverable, or AI content format your team needs.
               </p>
             </div>
           </div>
@@ -210,9 +246,22 @@ export default function ServicesOverviewPage() {
                 key={group.group}
                 className="rounded-[16px] border border-[#111111]/10 dark:border-white/10 bg-white dark:bg-[#1F1E1C] p-6 sm:p-7 space-y-5"
               >
-                <h3 className="type-h3 text-[#111111] dark:text-white">
-                  {group.group}
-                </h3>
+                <div className="flex items-start justify-between gap-4">
+                  <div className="space-y-1">
+                    <h3 className="type-h3 text-[#111111] dark:text-white">
+                      {group.group}
+                    </h3>
+                    <p className="type-p3 text-[#7C756D] dark:text-[#A3A09A]">
+                      {group.note}
+                    </p>
+                  </div>
+                  <Link
+                    href={group.hubHref}
+                    className="shrink-0 text-[13px] font-medium text-[#F24E1E] underline underline-offset-4 hover:text-[#D94114]"
+                  >
+                    Hub
+                  </Link>
+                </div>
 
                 <ul className="divide-y divide-[#111111]/10 dark:divide-white/10 border-t border-[#111111]/10 dark:border-white/10">
                   {group.items.map((item) => (

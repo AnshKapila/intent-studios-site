@@ -35,7 +35,7 @@ const SERVICE_TAGS: Record<ServiceSlug, string[]> = {
     "Onboarding Flows",
     "Frontend Build",
   ],
-  "brand-identity": [
+  branding: [
     "Brand Strategy",
     "Visual Identity",
     "Logo Systems",
@@ -45,7 +45,7 @@ const SERVICE_TAGS: Record<ServiceSlug, string[]> = {
     "Packaging Direction",
     "Digital Collateral",
   ],
-  "content-social": [
+  "ai-content": [
     "AI Product Shoots",
     "Editorial Visuals",
     "Campaign Kits",
@@ -158,13 +158,13 @@ function StickyServiceCard({
                 {service.hasTypePages && (
                   <div className="flex flex-wrap items-center gap-4 text-[14px] text-[#52504C] dark:text-[#A3A09A]">
                     <Link
-                      href="/services/website-design/ecommerce/"
+                      href="/services/website-design/ecommerce-website-design/"
                       className="underline decoration-[#111111]/25 dark:decoration-white/20 underline-offset-4 hover:text-[#111111] dark:hover:text-white hover:decoration-[#F24E1E] transition-colors"
                     >
                       E-commerce
                     </Link>
                     <Link
-                      href="/services/website-design/business/"
+                      href="/services/website-design/business-website-design/"
                       className="underline decoration-[#111111]/25 dark:decoration-white/20 underline-offset-4 hover:text-[#111111] dark:hover:text-white hover:decoration-[#F24E1E] transition-colors"
                     >
                       Business sites

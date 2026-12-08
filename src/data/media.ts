@@ -220,15 +220,15 @@ export const PROJECT_PHOTOS: Record<string, LocalPhotoAsset> = {
 export const SERVICE_PHOTOS: Record<ServiceSlug, LocalPhotoAsset> = {
   "website-design": PHOTOS.studioNotebook,
   "product-design": PHOTOS.darkLightTunnel,
-  "brand-identity": PHOTOS.paperEdgesDark,
-  "content-social": PHOTOS.coffeePourWarm,
+  branding: PHOTOS.paperEdgesDark,
+  "ai-content": PHOTOS.coffeePourWarm,
 };
 
 const SERVICE_GALLERY_PHOTOS: Record<ServiceSlug, LocalPhotoAsset[]> = {
   "website-design": [PHOTOS.studioNotebook, PHOTOS.stackedBooks, PHOTOS.scatteredCard],
   "product-design": [PHOTOS.darkLightTunnel, PHOTOS.scatteredCard, PHOTOS.stackedBooks],
-  "brand-identity": [PHOTOS.paperEdgesDark, PHOTOS.sunlitLamp, PHOTOS.stackedBooks],
-  "content-social": [PHOTOS.coffeePourWarm, PHOTOS.cosmeticBottle, PHOTOS.paperEdgesDark],
+  branding: [PHOTOS.paperEdgesDark, PHOTOS.sunlitLamp, PHOTOS.stackedBooks],
+  "ai-content": [PHOTOS.coffeePourWarm, PHOTOS.cosmeticBottle, PHOTOS.paperEdgesDark],
 };
 
 export function getProjectPhoto(slug: string): LocalPhotoAsset {

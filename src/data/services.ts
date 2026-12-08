@@ -3,8 +3,8 @@ import type { FaqItem, ProofItem } from "./site";
 export type ServiceSlug =
   | "website-design"
   | "product-design"
-  | "brand-identity"
-  | "content-social";
+  | "branding"
+  | "ai-content";
 
 export interface ServiceItem {
   slug: ServiceSlug;
@@ -35,10 +35,10 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "website-design",
     index: "01",
-    name: "Website Design & Build",
-    shortName: "Websites",
+    name: "Website Design",
+    shortName: "Website Design",
     href: "/services/website-design/",
-    outcomeLine: "High-converting marketing sites and storefronts engineered to turn visitors into qualified leads and buyers.",
+    outcomeLine: "Conversion-led websites across e-commerce, business, consultant, NGO, B2B catalog, local business, and landing pages — design & build only (no ads or lead generation).",
     proofLine: "Built on modern full-stack architecture with sub-second loads and clean SEO foundations.",
     goalLabel: "Turn traffic into enquiries or sales",
     summary:
@@ -108,17 +108,17 @@ export const SERVICES: ServiceItem[] = [
           "Yes. Every website launch includes canonical URLs, unique titles and meta descriptions, sitemap.xml, robots.txt, and 301 redirects so you preserve search equity.",
       },
     ],
-    relatedServices: ["brand-identity", "product-design", "content-social"],
+    relatedServices: ["branding", "product-design", "ai-content"],
     hasTypePages: true,
     previewType: "website",
   },
   {
     slug: "product-design",
     index: "02",
-    name: "Product & App Design",
-    shortName: "Product & App",
+    name: "Product Design",
+    shortName: "Product Design",
     href: "/services/product-design/",
-    outcomeLine: "Intuitive UI/UX and end-to-end digital product systems that reduce friction and keep users coming back.",
+    outcomeLine: "End-to-end UI/UX design for mobile apps, web apps, dashboards, and startup MVPs — from user flows to engineering-ready screens (design only, no standalone audits).",
     proofLine: "Component-driven interfaces designed directly for engineering clarity and fast iteration.",
     goalLabel: "Launch or redesign a digital product",
     summary:
@@ -188,16 +188,16 @@ export const SERVICES: ServiceItem[] = [
           "Yes. Our Discovery and Strategy phase trims unnecessary feature bloat so your first release ships faster and validates the core value proposition.",
       },
     ],
-    relatedServices: ["website-design", "brand-identity"],
+    relatedServices: ["website-design", "branding"],
     previewType: "product",
   },
   {
-    slug: "brand-identity",
+    slug: "branding",
     index: "03",
-    name: "Brand Identity",
-    shortName: "Brand Identity",
-    href: "/services/brand-identity/",
-    outcomeLine: "Distinctive visual identities and brand systems that make ambitious businesses immediately recognisable.",
+    name: "Branding",
+    shortName: "Branding",
+    href: "/services/branding/",
+    outcomeLine: "Complete brand identity systems, packaging, print collateral, and pitch decks — logo design lives inside a cohesive visual system, never as a cheap standalone deliverable.",
     proofLine: "Cohesive wordmarks, typography, color rules, and practical guidelines built for digital-first brands.",
     goalLabel: "Look legitimate and stand apart",
     summary:
@@ -267,16 +267,16 @@ export const SERVICES: ServiceItem[] = [
           "You receive vector SVG/EPS/PDF logo suites, color and font specifications, Figma component tokens, and a practical Visual Brand Guide for your team.",
       },
     ],
-    relatedServices: ["website-design", "content-social", "product-design"],
+    relatedServices: ["website-design", "ai-content", "product-design"],
     previewType: "brand",
   },
   {
-    slug: "content-social",
+    slug: "ai-content",
     index: "04",
-    name: "Content & Social",
-    shortName: "Content & Social",
-    href: "/services/content-social/",
-    outcomeLine: "Art-directed AI-led product shoots, campaign visuals, and social design systems that look like a real studio.",
+    name: "AI Content",
+    shortName: "AI Content",
+    href: "/services/ai-content/",
+    outcomeLine: "AI-produced video ads, UGC, short-form drama series, social content, and product visuals for brands needing creative volume without a shoot — content production only, not paid advertising.",
     proofLine: "Studio-grade visual assets delivered at modern speed — without sacrificing brand taste.",
     goalLabel: "Elevate visuals and social presence",
     summary:
@@ -346,7 +346,7 @@ export const SERVICES: ServiceItem[] = [
           "Our core strength is art-directed visual creation and social design systems. We confirm ongoing publishing or management scope during your discovery call based on your team’s setup.",
       },
     ],
-    relatedServices: ["brand-identity", "website-design"],
+    relatedServices: ["branding", "website-design"],
     previewType: "content",
   },
 ];

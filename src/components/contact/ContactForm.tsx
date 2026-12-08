@@ -17,10 +17,10 @@ interface ChoiceOption {
 }
 
 const SERVICE_OPTIONS: ChoiceOption[] = [
-  { value: "website-design", label: "Website Design & Build" },
-  { value: "product-design", label: "Product & App Design" },
-  { value: "brand-identity", label: "Brand Identity" },
-  { value: "content-social", label: "Content & Social" },
+  { value: "website-design", label: "Website Design" },
+  { value: "product-design", label: "Product Design" },
+  { value: "branding", label: "Branding" },
+  { value: "ai-content", label: "AI Content" },
   { value: "other", label: "Other" },
 ];
 

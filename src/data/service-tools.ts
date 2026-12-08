@@ -181,7 +181,7 @@ export const SERVICE_TOOL_LOGOS: Record<ServiceSlug, ServiceToolLogo[]> = {
       accentColor: "#2563EB",
     },
   ],
-  "brand-identity": [
+  branding: [
     {
       id: "brand-illustrator",
       label: "Illustrator",
@@ -247,7 +247,7 @@ export const SERVICE_TOOL_LOGOS: Record<ServiceSlug, ServiceToolLogo[]> = {
       accentColor: "#10B981",
     },
   ],
-  "content-social": [
+  "ai-content": [
     {
       id: "content-photoshop",
       label: "Photoshop",

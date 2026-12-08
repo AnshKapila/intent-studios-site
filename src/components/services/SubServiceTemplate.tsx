@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, Check } from "lucide-react";
+import { ArrowLeft, Check, XCircle } from "lucide-react";
 import type { SubServicePageData } from "@/data/sub-services";
 import { SERVICE_TOOL_LOGOS } from "@/data/service-tools";
 import { getProjectsByService } from "@/data/projects";
@@ -13,8 +13,8 @@ import { FaqSection } from "@/components/sections/FaqSection";
 
 /**
  * Shortened, design-system-compliant Secondary Service Page template
- * used for all micro-services (SEO, Graphic Design, LinkedIn Copywriting,
- * Social Media Management, Faceless Channels, UGC Ads, Motion Talking Head, etc.).
+ * strictly adhering to our 3-font system (Termina Test, Inter, Instrument Serif),
+ * 8/12/16px radii, and clean light/dark parity.
  */
 export function SubServiceTemplate({ data }: { data: SubServicePageData }) {
   const matchingProjects = getProjectsByService(data.parentSlug).slice(0, 2);
@@ -43,6 +43,11 @@ export function SubServiceTemplate({ data }: { data: SubServicePageData }) {
               <p className="type-p1 mt-4 max-w-[560px] text-[#52504C] dark:text-[#A3A09A]">
                 {data.intro}
               </p>
+              {data.proofLabel && (
+                <p className="type-p3 mt-4 text-[#7C756D] dark:text-[#A3A09A]">
+                  {data.proofLabel}
+                </p>
+              )}
               <div className="mt-6">
                 <Button href="#service-contact" variant="primary" size="lg" showArrow>
                   {SITE.primaryCta.label}
@@ -73,7 +78,7 @@ export function SubServiceTemplate({ data }: { data: SubServicePageData }) {
         ariaLabel={`${data.name} tools and craft`}
       />
 
-      {/* 3. Three Core Highlights + Included Deliverables */}
+      {/* 3. Three Core Highlights + Included Deliverables + Honest Scope Fit */}
       <section className="border-t border-[#111111]/10 dark:border-white/10 bg-white dark:bg-[#111111] py-16 sm:py-20 transition-colors duration-200">
         <div className="intent-container space-y-12">
           <div className="max-w-2xl space-y-3">
@@ -102,6 +107,33 @@ export function SubServiceTemplate({ data }: { data: SubServicePageData }) {
               </div>
             ))}
           </div>
+
+          {/* Optional Extra Section (Maintenance Tiers, Logo Inside Identity, Local Categories) */}
+          {data.extraSection && (
+            <div className="space-y-6 pt-4">
+              <div className="max-w-2xl space-y-2">
+                <SectionEyebrow>{data.extraSection.eyebrow}</SectionEyebrow>
+                <h2 className="type-h2 text-[#111111] dark:text-white">
+                  {data.extraSection.heading}
+                </h2>
+              </div>
+              <div className="grid gap-6 md:grid-cols-3">
+                {data.extraSection.items.map((item) => (
+                  <div
+                    key={item.title}
+                    className="rounded-[16px] border border-[#111111]/10 dark:border-white/10 bg-[#F7F4F1] dark:bg-[#181817] p-6 space-y-2.5"
+                  >
+                    <h3 className="type-h3 text-[#111111] dark:text-white">
+                      {item.title}
+                    </h3>
+                    <p className="type-p2 text-[#52504C] dark:text-[#A3A09A]">
+                      {item.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Compact Deliverables + 3-Step Delivery Strip */}
           <div className="grid gap-6 lg:grid-cols-12">
@@ -140,6 +172,28 @@ export function SubServiceTemplate({ data }: { data: SubServicePageData }) {
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+
+          {/* Honest Scope Fit / Not a Fit Row */}
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="rounded-[16px] border border-[#111111]/10 dark:border-white/10 bg-[#F7F4F1] dark:bg-[#181817] p-6 space-y-2">
+              <div className="flex items-center gap-2 text-[13px] font-semibold text-[#111111] dark:text-white">
+                <Check className="h-4 w-4 text-[#F24E1E]" aria-hidden="true" />
+                <span>Built for</span>
+              </div>
+              <p className="type-p2 text-[#52504C] dark:text-[#A3A09A]">
+                {data.whoItIsFor}
+              </p>
+            </div>
+            <div className="rounded-[16px] border border-[#111111]/10 dark:border-white/10 bg-[#F7F4F1] dark:bg-[#181817] p-6 space-y-2">
+              <div className="flex items-center gap-2 text-[13px] font-semibold text-[#111111] dark:text-white">
+                <XCircle className="h-4 w-4 text-[#7C756D]" aria-hidden="true" />
+                <span>Not a fit</span>
+              </div>
+              <p className="type-p2 text-[#52504C] dark:text-[#A3A09A]">
+                {data.notAFit}
+              </p>
             </div>
           </div>
         </div>

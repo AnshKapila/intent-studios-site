@@ -18,11 +18,11 @@ const CATEGORY_FILTERS = [
 
 function getProjectCategory(serviceSlug: string) {
   switch (serviceSlug) {
-    case "brand-identity":
+    case "branding":
       return "branding";
     case "product-design":
       return "digital-design";
-    case "content-social":
+    case "ai-content":
       return "other";
     default:
       return "marketing";

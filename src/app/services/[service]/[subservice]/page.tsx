@@ -21,7 +21,7 @@ export async function generateMetadata({
   if (!data) return { title: "Service Not Found" };
 
   return {
-    title: data.name,
+    title: data.seoTitle,
     description: data.intro,
     alternates: {
       canonical: `${SITE.url}${data.href}`,

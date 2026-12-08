@@ -50,7 +50,7 @@ export const INDUSTRIES: IndustryPageData[] = [
       { value: "Mobile-first", label: "Booking architecture", context: "Engineered for Instagram-to-trial conversion on phones." },
       { value: "3–5 wks", label: "Typical launch", context: "Focused sprint from positioning to live booking site." },
     ],
-    serviceSlugs: ["website-design", "brand-identity", "product-design"],
+    serviceSlugs: ["website-design", "branding", "product-design"],
     clientQuote: {
       quote: "Industry client quote placeholder — awaiting verified fitness & wellness founder quote.",
       name: "Verified Fitness Founder [Pending]",
@@ -104,7 +104,7 @@ export const INDUSTRIES: IndustryPageData[] = [
       { value: "PDP-first", label: "Conversion focus", context: "Built around mobile add-to-cart clarity and fast load times." },
       { value: "Web + Visuals", label: "Unified craft", context: "Storefront, identity, and campaign scenes under one direction." },
     ],
-    serviceSlugs: ["website-design", "brand-identity", "content-social"],
+    serviceSlugs: ["website-design", "branding", "ai-content"],
     clientQuote: {
       quote: "Industry client quote placeholder — awaiting verified D2C founder quote.",
       name: "Verified D2C Founder [Pending]",

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { notFound, redirect } from "next/navigation";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { SERVICES, getServiceBySlug } from "@/data/services";
 import { SERVICE_PAGE_CONFIGS } from "@/data/service-pages";
+import { getSubServicesByParent } from "@/data/sub-services";
 import { SERVICE_TOOL_LOGOS } from "@/data/service-tools";
 import { getProjectsByService } from "@/data/projects";
 import { getProjectPhoto } from "@/data/media";
@@ -46,6 +47,9 @@ export default async function ServiceDetailPage({
   params: Promise<{ service: string }>;
 }) {
   const { service: slug } = await params;
+  if (slug === "brand-identity") redirect("/services/branding/");
+  if (slug === "content-social") redirect("/services/ai-content/");
+
   const service = getServiceBySlug(slug);
   if (!service) notFound();
 
@@ -53,6 +57,7 @@ export default async function ServiceDetailPage({
   const nextService = SERVICES[(currentIndex + 1) % SERVICES.length];
 
   const config = SERVICE_PAGE_CONFIGS[service.slug];
+  const hubSubServices = getSubServicesByParent(service.slug);
   const matchingProjects = getProjectsByService(service.slug).slice(0, 4);
 
   return (
@@ -205,6 +210,57 @@ export default async function ServiceDetailPage({
         intro={config.subcategoriesIntro}
         subcategories={config.subcategories}
       />
+
+      {/* 03b · Complete Hub Sub-Services Directory (every specialized page under this hub) */}
+      {hubSubServices.length > 0 && (
+        <section className="border-t border-[#111111]/10 dark:border-white/10 bg-white dark:bg-[#111111] py-14 sm:py-16 transition-colors duration-200">
+          <div className="intent-container space-y-8">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div className="space-y-2">
+                <SectionEyebrow>{`All ${service.shortName.toLowerCase()} pages`}</SectionEyebrow>
+                <h2 className="type-h2 text-[#111111] dark:text-white">
+                  Explore every{" "}
+                  <span className="font-editorial font-normal">
+                    {service.shortName.toLowerCase()}
+                  </span>{" "}
+                  option.
+                </h2>
+              </div>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {hubSubServices.map((sub, idx) => (
+                <Link
+                  key={sub.href}
+                  href={sub.href}
+                  className="group flex flex-col justify-between gap-4 rounded-[16px] border border-[#111111]/[0.08] dark:border-white/[0.08] bg-[#F7F4F1] dark:bg-[#181817] p-5 transition-[background-color,border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[#111111]/18 hover:bg-white dark:hover:border-white/20 dark:hover:bg-[#1F1E1C]"
+                >
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="tabular-nums text-[12px] font-semibold text-[#F24E1E]">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <span className="type-p3 text-[#7C756D] dark:text-[#A3A09A]">
+                        {sub.timeline}
+                      </span>
+                    </div>
+                    <h3 className="type-h3 text-[#111111] dark:text-white transition-colors group-hover:text-[#F24E1E]">
+                      {sub.name}
+                    </h3>
+                    <p className="type-p2 text-[14px] leading-[21px] text-[#52504C] dark:text-[#A3A09A] line-clamp-2">
+                      {sub.intro}
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#111111] dark:text-white group-hover:text-[#F24E1E]">
+                    View page
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#F24E1E]" aria-hidden="true" />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 04 · Process & Sign-Offs Timeline (Cobalt "Eight weeks, six sign-offs" Track) */}
       <ServiceProcessTimeline

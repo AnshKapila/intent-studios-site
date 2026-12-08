@@ -26,31 +26,35 @@ export const metadata: Metadata = {
 
 const SERVICE_META: Record<
   string,
-  { timeline: string; tag: string; description: string }
+  { timeline: string; tag: string; description: string; ctaLabel: string }
 > = {
   "website-design": {
     timeline: "2–6 weeks",
     tag: "Design & Build · No Ads",
     description:
       "E-commerce, business, consultant, NGO, B2B catalog, local business, landing pages, and post-launch maintenance.",
+    ctaLabel: "Explore Websites",
   },
   "product-design": {
     timeline: "3–8 weeks",
     tag: "UI/UX Design Only · No Audits",
     description:
       "End-to-end mobile apps, web apps, merchant dashboards, and startup MVPs from user flows to final screens.",
+    ctaLabel: "Explore Products",
   },
   branding: {
     timeline: "1–4 weeks",
     tag: "Identity · Packaging · Print · Decks",
     description:
       "Complete brand identity systems, packaging design, brochures & catalogs, and investor pitch decks.",
+    ctaLabel: "Explore Branding",
   },
   "ai-content": {
     timeline: "1–3 weeks",
     tag: "Content Production · No Paid Ads",
     description:
       "AI video ads & UGC, short-form drama series, social content, talking-head videos, faceless 2D/3D, and product visuals.",
+    ctaLabel: "Explore AI Content",
   },
 };
 
@@ -102,6 +106,7 @@ const PRIMARY_SERVICES_LIST: ServiceOverviewItem[] = SERVICES.map((service) => (
   photo: SERVICE_PAGE_CONFIGS[service.slug].heroPhoto,
   timeline: SERVICE_META[service.slug]?.timeline ?? service.timeline,
   tag: SERVICE_META[service.slug]?.tag ?? service.shortName,
+  ctaLabel: SERVICE_META[service.slug]?.ctaLabel ?? `Explore ${service.shortName}`,
 }));
 
 // Complete 21 Canonical Sub-Services Directory grouped by the 4 Hubs

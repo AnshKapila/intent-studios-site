@@ -8,7 +8,7 @@ import {
   useTransform,
   useReducedMotion,
 } from "framer-motion";
-import { SITE, HOME_PROOF_BAR } from "@/data/site";
+import { SITE } from "@/data/site";
 import { PHOTOS } from "@/data/media";
 import { Button } from "@/components/ui/Button";
 import { INTENT_EASE } from "@/lib/motion";
@@ -324,30 +324,6 @@ export function HeroSection() {
           </div>
         </div>
 
-      </div>
-
-      {/* Sitemap Section 3: Theme-Consistent Proof Bar */}
-      <div className="border-y border-[#111111]/10 dark:border-white/10 bg-white dark:bg-[#181817] transition-colors duration-200">
-        <div className="intent-container">
-          <dl className="grid gap-6 py-6 sm:grid-cols-2 lg:grid-cols-4">
-            {HOME_PROOF_BAR.map((item) => (
-              <div
-                key={item.label}
-                className="flex flex-col gap-1 border-l border-[#111111]/10 dark:border-white/10 pl-4 first:border-l-0 first:pl-0 sm:first:border-l sm:first:pl-4"
-              >
-                <dt className="type-p3 text-[#52504C] dark:text-[#A3A09A]">
-                  {item.label}
-                </dt>
-                <dd className="type-h3 tabular-nums text-[#111111] dark:text-white">
-                  {item.value}
-                </dd>
-                <p className="text-[14px] leading-[22px] text-[#52504C] dark:text-[#A3A09A]">
-                  {item.context}
-                </p>
-              </div>
-            ))}
-          </dl>
-        </div>
       </div>
     </section>
   );

@@ -371,7 +371,7 @@ export default async function ServiceDetailPage({
                     className="pointer-events-none absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(0deg, rgba(17,17,17,0.8) 0%, rgba(17,17,17,0.28) 34%, rgba(17,17,17,0) 62%)",
+                        "linear-gradient(0deg, rgba(17,17,17,0.95) 0%, rgba(17,17,17,0.72) 42%, rgba(17,17,17,0.3) 100%)",
                     }}
                   />
                   <div className="absolute inset-x-0 bottom-0 z-10 p-6 sm:p-7">

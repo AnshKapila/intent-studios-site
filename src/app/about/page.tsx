@@ -100,18 +100,24 @@ export default function AboutPage() {
                 About / Intent Studios
               </p>
               <h1 className="type-h1 max-w-[650px] text-[#111111] dark:text-white">
-                Built for teams who want{" "}
+                A founder-led studio for{" "}
                 <span className="font-editorial font-normal text-[#F24E1E] dark:text-[#FFD1C2]">
-                  real leverage.
+                  what comes next.
                 </span>
               </h1>
               <p className="type-p1 mt-4 max-w-[560px] text-[#52504C] dark:text-[#A3A09A]">
-                We combine sharp design direction, full-stack engineering, and practical AI production workflows to help ambitious businesses look legitimate and convert better.
+                Work directly with Ansh Kapila and the team behind Intent Studios. We design brands, build websites and digital products, and art-direct AI content around what your customers need to do next.
               </p>
-              <div className="mt-5">
+              <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <Button href={SITE.primaryCta.href} variant="primary" size="lg" showArrow>
                   {SITE.primaryCta.label}
                 </Button>
+                <a
+                  href="#about-founder-section-heading"
+                  className="type-p2 font-medium text-[#111111] underline underline-offset-4 dark:text-white"
+                >
+                  Meet Ansh
+                </a>
               </div>
             </div>
 
@@ -249,9 +255,9 @@ export default function AboutPage() {
                 id="meet-the-team-heading"
                 className="type-h2 text-[#111111] dark:text-white"
               >
-                Small senior team,{" "}
+                A small team,{" "}
                 <span className="font-editorial font-normal">
-                  zero handoff drift.
+                  working directly with you.
                 </span>
               </h2>
             </div>

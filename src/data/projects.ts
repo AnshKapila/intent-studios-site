@@ -51,6 +51,14 @@ export interface ProjectCaseStudy {
     surface: string;
     layout: "browser" | "mobile" | "editorial" | "product";
   };
+  beforeAfter?: {
+    beforeImage?: string;
+    beforeAlt?: string;
+    afterImage: string;
+    afterAlt: string;
+    domainLabel: string;
+    beforePainPoints?: string[];
+  };
 }
 
 export const PROJECTS: ProjectCaseStudy[] = [
@@ -105,6 +113,16 @@ export const PROJECTS: ProjectCaseStudy[] = [
       ],
     },
     visualTheme: { accent: "#F24E1E", surface: "#171412", layout: "product" },
+    beforeAfter: {
+      afterImage: "/images/projects/furrytail.png",
+      afterAlt: "Furrytail redesigned editorial D2C pet care desktop storefront",
+      domainLabel: "furrytailjoy.com",
+      beforePainPoints: [
+        "Generic template storefront with buried ingredient proof",
+        "No guided discovery path between shampoos, dry foams, and ritual bundles",
+        "Weak visual trust hierarchy for skeptical Indian pet parents",
+      ],
+    },
   },
   {
     slug: "the-roadsides",
@@ -157,6 +175,16 @@ export const PROJECTS: ProjectCaseStudy[] = [
       ],
     },
     visualTheme: { accent: "#F24E1E", surface: "#1E201D", layout: "editorial" },
+    beforeAfter: {
+      afterImage: "/images/projects/theroadsides.png",
+      afterAlt: "The Roadsides redesigned civic non-profit desktop website",
+      domainLabel: "theroadsides.co.in",
+      beforePainPoints: [
+        "Scattered social updates without a central credible NGO home",
+        "Unclear donate, volunteer, and corporate CSR partnership paths",
+        "Founder credentials and on-ground field proof hidden from first view",
+      ],
+    },
   },
   {
     slug: "ansh-kapila-anchoring",
@@ -313,6 +341,16 @@ export const PROJECTS: ProjectCaseStudy[] = [
       ],
     },
     visualTheme: { accent: "#F24E1E", surface: "#171412", layout: "product" },
+    beforeAfter: {
+      afterImage: "/images/projects/eqologiq.jpg",
+      afterAlt: "Eqologiq redesigned headless Next.js D2C desktop storefront",
+      domainLabel: "eqologiq.in",
+      beforePainPoints: [
+        "Slow legacy storefront architecture hurting mobile and desktop conversion",
+        "Flat product storytelling without clear plastic-free brand differentiation",
+        "Missing technical SEO schema and AI-search-ready product structure",
+      ],
+    },
   },
   {
     slug: "pulseflow-os",
@@ -615,6 +653,16 @@ export const PROJECTS: ProjectCaseStudy[] = [
       ],
     },
     visualTheme: { accent: "#F24E1E", surface: "#131416", layout: "browser" },
+    beforeAfter: {
+      afterImage: "/images/projects/forward-org.png",
+      afterAlt: "The Forward Org redesigned AI advisory desktop website",
+      domainLabel: "theforwardorg.com",
+      beforePainPoints: [
+        "Text-heavy, mobile-broken layout dependent on rigid legacy templates",
+        "Enterprise AI credentials and patents buried instead of anchoring authority",
+        "No structured lead qualification flow for executive advisory enquiries",
+      ],
+    },
   },
   {
     slug: "strata-realty",

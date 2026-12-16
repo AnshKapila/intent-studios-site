@@ -8,6 +8,7 @@ import { SITE } from "@/data/site";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Button } from "@/components/ui/Button";
 import { ProjectVisualFrame } from "@/components/ui/ProjectVisualFrame";
+import { BeforeAfterLaptopSlider } from "@/components/work/BeforeAfterLaptopSlider";
 import { ClosingBand } from "@/components/sections/ClosingBand";
 
 /**
@@ -174,6 +175,14 @@ export default async function ProjectDetailPage({
           </div>
         </div>
       </section>
+
+      {/* 1b. Interactive Before vs. After Laptop Screen Comparison Slider (for redesigned websites) */}
+      {project.beforeAfter && (
+        <BeforeAfterLaptopSlider
+          config={project.beforeAfter}
+          projectTitle={project.title}
+        />
+      )}
 
       {/* 2. The Situation & Key Decisions */}
       <section className="border-t border-[#111111]/10 dark:border-white/10 bg-white dark:bg-[#111111] py-16 sm:py-24 transition-colors duration-200">

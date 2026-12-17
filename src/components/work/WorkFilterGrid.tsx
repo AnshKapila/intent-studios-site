@@ -3,9 +3,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowUpRight, Search, SlidersHorizontal, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Search, SlidersHorizontal, X } from "lucide-react";
 import { PROJECTS } from "@/data/projects";
 import { ProjectVisualFrame } from "@/components/ui/ProjectVisualFrame";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { cn } from "@/lib/utils";
 
 const CATEGORY_FILTERS = [
@@ -120,7 +121,7 @@ export function WorkFilterGrid() {
   return (
     <div className="space-y-8">
       {/* Top Bar: "All Projects" Heading (Left) + Hover/Click Filter Popover Button (Right) */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#111111]/10 dark:border-white/10 pb-5">
+      <ScrollReveal className="flex flex-wrap items-center justify-between gap-4 border-b border-[#111111]/10 dark:border-white/10 pb-5">
         <h2 className="type-h2 text-[#111111] dark:text-white">
           All <span className="font-editorial font-normal">Projects.</span>
         </h2>
@@ -274,7 +275,7 @@ export function WorkFilterGrid() {
             </div>
           )}
         </div>
-      </div>
+      </ScrollReveal>
 
       {/* 3-Column Project Showcase Grid */}
       {filteredProjects.length === 0 ? (
@@ -317,31 +318,36 @@ export function WorkFilterGrid() {
                 />
               </div>
 
-              {/* Card footer: Project Name in H3 at rest; inline Service · Category revealed on hover */}
-              <div className="px-3 pt-4 pb-2 sm:px-4 sm:pt-5 sm:pb-3">
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="type-h3 text-[#111111] dark:text-white transition-colors duration-200 group-hover:text-[#F24E1E]">
-                    {project.title}
-                  </h3>
-                  <span
-                    aria-hidden="true"
-                    className="mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#111111]/12 dark:border-white/15 text-[#111111] dark:text-white opacity-0 -translate-x-1 transition-[opacity,transform,background-color,border-color,color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100 group-hover:translate-x-0 group-hover:border-[#F24E1E] group-hover:bg-[#F24E1E] group-hover:text-white group-focus-visible:opacity-100 group-focus-visible:translate-x-0"
-                  >
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </span>
+              {/* Card footer: Project Name + inline Service · Category + Secondary-style CTA pill */}
+              <div className="flex flex-1 flex-col justify-between gap-4 px-3 pt-4 pb-2 sm:px-4 sm:pt-5 sm:pb-3">
+                <div>
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="type-h3 text-[#111111] dark:text-white transition-colors duration-200 group-hover:text-[#F24E1E]">
+                      {project.title}
+                    </h3>
+                    <ArrowUpRight
+                      className="mt-1.5 h-4 w-4 shrink-0 text-[#7C756D] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F24E1E]"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <p className="type-p3 mt-1.5 text-[#52504C] dark:text-[#A3A09A]">
+                    <span>{project.serviceName}</span>
+                    <span aria-hidden="true" className="mx-2 text-[#F24E1E]">
+                      ·
+                    </span>
+                    <span>{project.industryLabel}</span>
+                  </p>
                 </div>
 
-                {/* Smooth hover-reveal inline Service · Industry detail (hidden at rest, not separate pills) */}
-                <div className="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-visible:grid-rows-[1fr] group-focus-visible:opacity-100">
-                  <div className="overflow-hidden">
-                    <p className="type-p3 pt-2 text-[#52504C] dark:text-[#A3A09A]">
-                      <span>{project.serviceName}</span>
-                      <span aria-hidden="true" className="mx-2 text-[#F24E1E]">
-                        ·
-                      </span>
-                      <span>{project.industryLabel}</span>
-                    </p>
-                  </div>
+                {/* Secondary-style pill button */}
+                <div>
+                  <span className="inline-flex h-[38px] items-center gap-2 rounded-full border border-[#111111]/16 bg-white px-4 text-[13px] font-medium text-[#111111] transition-[background-color,border-color,color] duration-200 group-hover:border-[#111111] group-hover:bg-[#111111] group-hover:text-white dark:border-white/18 dark:bg-[#1F1E1C] dark:text-white dark:group-hover:border-white dark:group-hover:bg-white dark:group-hover:text-[#111111]">
+                    <span>View project</span>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
                 </div>
               </div>
             </Link>

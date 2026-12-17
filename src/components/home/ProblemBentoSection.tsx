@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Plus, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { cn } from "@/lib/utils";
 
 interface ProblemMessage {
@@ -180,7 +181,7 @@ function MessageRow({
           isRight ? "items-end" : "items-start"
         )}
       >
-        <div className="w-full rounded-[12px] border border-[#111111]/12 dark:border-white/12 bg-white dark:bg-[#1F1E1C] px-5 py-4 transition-colors duration-200 hover:border-[#111111]/25 dark:hover:border-white/25">
+        <div className="w-full rounded-[14px] border border-[#111111]/[0.09] dark:border-white/12 bg-white/72 dark:bg-white/[0.045] backdrop-blur-xl px-5 py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_10px_28px_-14px_rgba(17,17,17,0.1)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_32px_-16px_rgba(0,0,0,0.45)] transition-[border-color,background-color,box-shadow] duration-200 hover:border-[#111111]/20 hover:bg-white/85 dark:hover:border-white/22 dark:hover:bg-white/[0.07]">
           {/* Top metadata line (Studio Maydit exact square-dot separator) */}
           <div className="flex flex-wrap items-center gap-2 text-[12.5px] leading-none tracking-[-0.01em]">
             <span className="font-medium text-[#52504C] dark:text-[#A0A0A0]">{item.role}</span>
@@ -249,8 +250,8 @@ function StudioReplyRow() {
         <Sparkles className="h-4 w-4 text-[#F24E1E]" />
       </div>
 
-      {/* High-contrast studio wrap-up card */}
-      <div className="w-full max-w-[360px] rounded-[12px] border border-[#111111] dark:border-white/30 bg-white dark:bg-[#1F1E1C] px-5 py-4">
+      {/* High-contrast studio wrap-up glass card */}
+      <div className="w-full max-w-[360px] rounded-[14px] border border-[#111111]/25 dark:border-white/25 bg-white/82 dark:bg-white/[0.07] backdrop-blur-xl px-5 py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_14px_32px_-16px_rgba(17,17,17,0.14)]">
         <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#52504C] dark:text-[#A0A0A0]">
           <span className="h-1.5 w-1.5 rounded-full bg-[#F24E1E]" aria-hidden="true" />
           Intent Studios
@@ -381,7 +382,7 @@ export function ProblemBentoSection() {
       <div className="intent-container w-full">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Column (5 cols): Editorial Header */}
-          <div className="lg:col-span-5 flex flex-col items-start">
+          <ScrollReveal className="lg:col-span-5 flex flex-col items-start">
             <h2
               id="problem-section-heading"
               className="type-h2 max-w-[440px] text-[#111111] dark:text-white"
@@ -403,7 +404,7 @@ export function ProblemBentoSection() {
                 See how we solve all four
               </Button>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Right Column (7 cols): Video-style auto-scrolling + manually scrollable problem thread */}
           <div
@@ -411,6 +412,15 @@ export function ProblemBentoSection() {
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
           >
+            {/* Subtle warm ambient light behind the glass dialogue cards */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-10 rounded-full blur-[72px] opacity-65 dark:opacity-25"
+              style={{
+                background:
+                  "radial-gradient(60% 60% at 55% 45%, rgba(255, 209, 194, 0.52) 0%, rgba(228, 237, 244, 0.42) 55%, rgba(255, 255, 255, 0) 100%)",
+              }}
+            />
             {/* Top fade mask */}
             <div
               aria-hidden="true"

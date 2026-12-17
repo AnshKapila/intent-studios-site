@@ -14,6 +14,7 @@ import { PROCESS_STAGES, SITE } from "@/data/site";
 import { PHOTOS, type LocalPhotoAsset } from "@/data/media";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Button } from "@/components/ui/Button";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { FitListSection } from "./FitListSection";
 import { cn } from "@/lib/utils";
 
@@ -221,7 +222,7 @@ export function HowWeWorkSection({
     <section className="relative overflow-hidden border-t border-[#111111]/10 dark:border-white/10 bg-white dark:bg-[#181817] py-16 lg:py-24 transition-colors duration-200">
       <div className="intent-container relative z-10">
         {/* Taffy-inspired Centered Header */}
-        <div className="mx-auto flex max-w-[780px] flex-col items-center text-center">
+        <ScrollReveal className="mx-auto flex max-w-[780px] flex-col items-center text-center">
           {showEyebrow && <SectionEyebrow>{eyebrow}</SectionEyebrow>}
 
           <h2
@@ -264,7 +265,7 @@ export function HowWeWorkSection({
               View services
             </Button>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* 4-Step Ascending Staircase Grid — sequential bottom-up scroll entry + hover image reveal */}
         <div

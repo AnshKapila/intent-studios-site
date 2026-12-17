@@ -15,9 +15,39 @@ import { INTENT_EASE } from "@/lib/motion";
 export function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isAtTop, setIsAtTop] = useState(true);
+  const [isOverDark, setIsOverDark] = useState(false);
 
   useEffect(() => {
     setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const updateNavSurface = () => {
+      const y = window.scrollY;
+      setIsAtTop(y < 24);
+
+      const darkSections = document.querySelectorAll<HTMLElement>(
+        '[data-nav-theme="dark"]'
+      );
+      let overDark = false;
+      const probeY = 36;
+      darkSections.forEach((sec) => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom > probeY) {
+          overDark = true;
+        }
+      });
+      setIsOverDark(overDark);
+    };
+
+    updateNavSurface();
+    window.addEventListener("scroll", updateNavSurface, { passive: true });
+    window.addEventListener("resize", updateNavSurface, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateNavSurface);
+      window.removeEventListener("resize", updateNavSurface);
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -33,20 +63,35 @@ export function Header() {
     };
   }, [menuOpen]);
 
+  const forceDark = isOverDark && !menuOpen;
+  const transparentTop = isAtTop && !menuOpen;
+
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 h-[72px] bg-white/90 dark:bg-[#111111]/90 backdrop-blur-md border-b border-[#111111]/10 dark:border-white/10 transition-colors duration-200">
+      <header
+        className={cn(
+          "fixed inset-x-0 top-0 z-50 h-[72px] transition-[background-color,border-color,backdrop-filter] duration-200",
+          transparentTop
+            ? "bg-transparent border-b border-transparent"
+            : forceDark
+              ? "bg-[#111111]/88 backdrop-blur-xl border-b border-white/10"
+              : "bg-white/85 dark:bg-[#111111]/88 backdrop-blur-xl border-b border-[#111111]/10 dark:border-white/10"
+        )}
+      >
         <div className="intent-container flex h-full items-center justify-between gap-4">
           <Link
             href="/"
             className="inline-flex min-h-[44px] items-center rounded-[6px] focus-visible:outline-2 focus-visible:outline-[#F24E1E]"
             aria-label="Intent Studios — Home"
           >
-            <BrandLogo size="md" tone="auto" />
+            <BrandLogo size="md" tone={forceDark ? "light" : "auto"} />
           </Link>
 
           {/* Desktop navigation */}
-          <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
+          <nav
+            aria-label="Primary navigation"
+            className="hidden lg:flex items-center gap-7"
+          >
             {SITE.navLinks.map((item) => {
               const isActive = pathname.startsWith(item.href.replace(/\/$/, ""));
               return (
@@ -57,9 +102,13 @@ export function Header() {
                   className={cn(
                     "relative inline-flex h-[44px] items-center text-[15px] font-medium whitespace-nowrap",
                     "transition-colors duration-150 ease-[cubic-bezier(0.2,0.8,0.2,1)]",
-                    isActive
-                      ? "text-[#111111] dark:text-[#F5F5F5]"
-                      : "text-[#52504C] hover:text-[#111111] dark:text-[#A0A0A0] dark:hover:text-[#F5F5F5]"
+                    forceDark
+                      ? isActive
+                        ? "text-white"
+                        : "text-white/75 hover:text-white"
+                      : isActive
+                        ? "text-[#111111] dark:text-[#F5F5F5]"
+                        : "text-[#52504C] hover:text-[#111111] dark:text-[#A0A0A0] dark:hover:text-[#F5F5F5]"
                   )}
                 >
                   {item.label}
@@ -77,7 +126,12 @@ export function Header() {
           {/* Desktop Theme Toggle + CTA */}
           <div className="hidden lg:flex items-center gap-3">
             <ThemeToggle />
-            <Button href={SITE.primaryCta.href} variant="primary" size="md" showArrow>
+            <Button
+              href={SITE.primaryCta.href}
+              variant="primary"
+              size="md"
+              showArrow
+            >
               {SITE.primaryCta.label}
             </Button>
           </div>
@@ -95,8 +149,15 @@ export function Header() {
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-expanded={menuOpen}
               aria-controls="mobile-nav-drawer"
-              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border border-[#111111]/15 dark:border-white/20 bg-transparent text-[#111111] dark:text-[#F5F5F5] cursor-pointer transition-[background-color,border-color] duration-150 hover:bg-[#111111]/[0.04] dark:hover:bg-white/[0.06]"
+              aria-label={
+                menuOpen ? "Close navigation menu" : "Open navigation menu"
+              }
+              className={cn(
+                "inline-flex h-[44px] w-[44px] items-center justify-center rounded-full border bg-transparent cursor-pointer transition-[background-color,border-color,color] duration-150",
+                forceDark
+                  ? "border-white/20 text-white hover:bg-white/[0.08]"
+                  : "border-[#111111]/15 dark:border-white/20 text-[#111111] dark:text-[#F5F5F5] hover:bg-[#111111]/[0.04] dark:hover:bg-white/[0.06]"
+              )}
             >
               {menuOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -125,7 +186,9 @@ export function Header() {
             <div className="intent-container py-8 flex flex-col justify-between min-h-full">
               <nav aria-label="Mobile navigation" className="flex flex-col">
                 {SITE.navLinks.map((item) => {
-                  const isActive = pathname.startsWith(item.href.replace(/\/$/, ""));
+                  const isActive = pathname.startsWith(
+                    item.href.replace(/\/$/, "")
+                  );
                   return (
                     <Link
                       key={item.href}
@@ -138,7 +201,9 @@ export function Header() {
                       )}
                     >
                       <span>{item.label}</span>
-                      <span className="text-xs text-[#7C756D] dark:text-[#A0A0A0]">→</span>
+                      <span className="text-xs text-[#7C756D] dark:text-[#A0A0A0]">
+                        →
+                      </span>
                     </Link>
                   );
                 })}

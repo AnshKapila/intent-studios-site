@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { PROJECTS, getProjectBySlug } from "@/data/projects";
 import { getProjectGalleryPhotos, type LocalPhotoAsset } from "@/data/media";
 import { SITE } from "@/data/site";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Button } from "@/components/ui/Button";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { ProjectVisualFrame } from "@/components/ui/ProjectVisualFrame";
 import { BeforeAfterLaptopSlider } from "@/components/work/BeforeAfterLaptopSlider";
 import { ClosingBand } from "@/components/sections/ClosingBand";
@@ -84,11 +85,12 @@ export default async function ProjectDetailPage({
   return (
     <>
       {/* 1. Unified Case Study Hero + Full-Width Clean Visual */}
-      <section className="bg-[#F7F4F1] dark:bg-[#181817] pt-28 pb-12 sm:pt-36 sm:pb-16 transition-colors duration-200">
-        <div className="intent-container space-y-10">
+      <section className="bg-[#F7F4F1] dark:bg-[#181817] pt-24 pb-12 sm:pt-32 sm:pb-16 lg:pt-36 transition-colors duration-200">
+        <div className="intent-container space-y-8 md:space-y-10">
+          {/* Mobile-Only "All projects" back link with clean top/bottom margins */}
           <Link
             href="/work/"
-            className="inline-flex min-h-[40px] items-center gap-2 text-[14px] font-medium text-[#52504C] dark:text-[#A3A09A] hover:text-[#111111] dark:hover:text-white transition-colors"
+            className="inline-flex md:hidden mt-1 mb-2 min-h-[40px] items-center gap-2 text-[14px] font-medium text-[#52504C] dark:text-[#A3A09A] hover:text-[#111111] dark:hover:text-white transition-colors"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             All projects
@@ -96,7 +98,7 @@ export default async function ProjectDetailPage({
 
           <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
             {/* Left (7 cols): Title, Outcome & Action */}
-            <div className="lg:col-span-7 space-y-5">
+            <ScrollReveal className="lg:col-span-7 space-y-5">
               <p className="text-[13px] font-medium leading-5 text-[#F24E1E]">
                 {project.serviceName} · {project.industryLabel}
               </p>
@@ -109,18 +111,15 @@ export default async function ProjectDetailPage({
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 {project.liveUrl ? (
-                  <a
+                  <Button
                     href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex h-[48px] items-center gap-2.5 rounded-full bg-[#F24E1E] px-6 text-[15px] font-medium text-white transition-colors duration-200 hover:bg-[#D94114]"
+                    external
+                    variant="primary"
+                    size="lg"
+                    showArrow
                   >
-                    <span>Visit live project</span>
-                    <ArrowUpRight
-                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      aria-hidden="true"
-                    />
-                  </a>
+                    Visit live project
+                  </Button>
                 ) : null}
                 <Button
                   href={SITE.primaryCta.href}
@@ -131,7 +130,7 @@ export default async function ProjectDetailPage({
                   Start a similar project
                 </Button>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* Right (5 cols): Clean Metadata Card */}
             <div className="lg:col-span-5 rounded-[16px] border border-[#111111]/10 dark:border-white/10 bg-white dark:bg-[#1F1E1C] p-6">
@@ -262,7 +261,10 @@ export default async function ProjectDetailPage({
       </section>
 
       {/* 3. Outcome & Technical Stack — Brand #111111 Charcoal Band */}
-      <section className="border-t border-white/10 bg-[#111111] text-white py-16 sm:py-24">
+      <section
+        data-nav-theme="dark"
+        className="border-t border-white/10 bg-[#111111] text-white py-16 sm:py-24"
+      >
         <div className="intent-container grid gap-10 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-7 space-y-4">
             <span className="type-p3 inline-flex items-center gap-2.5 text-[#FFD1C2]">
@@ -327,28 +329,27 @@ export default async function ProjectDetailPage({
                     className="rounded-[12px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                   />
                 </div>
-                <div className="px-3 pt-4 pb-2 sm:px-4 sm:pt-5 sm:pb-3">
-                  <div className="flex items-start justify-between gap-3">
+                <div className="flex flex-1 flex-col justify-between gap-4 px-3 pt-4 pb-2 sm:px-4 sm:pt-5 sm:pb-3">
+                  <div>
                     <h3 className="type-h3 text-[#111111] dark:text-white transition-colors group-hover:text-[#F24E1E]">
                       {item.title}
                     </h3>
-                    <span
-                      aria-hidden="true"
-                      className="mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#111111]/12 dark:border-white/15 text-[#111111] dark:text-white opacity-0 -translate-x-1 transition-[opacity,transform,background-color,border-color,color] duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-hover:border-[#F24E1E] group-hover:bg-[#F24E1E] group-hover:text-white"
-                    >
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </span>
+                    <p className="type-p3 mt-1.5 text-[#52504C] dark:text-[#A3A09A]">
+                      <span>{item.serviceName}</span>
+                      <span aria-hidden="true" className="mx-2 text-[#F24E1E]">
+                        ·
+                      </span>
+                      <span>{item.industryLabel}</span>
+                    </p>
                   </div>
-                  <div className="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:grid-rows-[1fr] group-hover:opacity-100">
-                    <div className="overflow-hidden">
-                      <p className="type-p3 pt-2 text-[#52504C] dark:text-[#A3A09A]">
-                        <span>{item.serviceName}</span>
-                        <span aria-hidden="true" className="mx-2 text-[#F24E1E]">
-                          ·
-                        </span>
-                        <span>{item.industryLabel}</span>
-                      </p>
-                    </div>
+                  <div>
+                    <span className="inline-flex h-[38px] items-center gap-2 rounded-full border border-[#111111]/16 bg-white px-4 text-[13px] font-medium text-[#111111] transition-[background-color,border-color,color] duration-200 group-hover:border-[#111111] group-hover:bg-[#111111] group-hover:text-white dark:border-white/18 dark:bg-[#1F1E1C] dark:text-white dark:group-hover:border-white dark:group-hover:bg-white dark:group-hover:text-[#111111]">
+                      <span>View project</span>
+                      <ArrowRight
+                        className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </span>
                   </div>
                 </div>
               </Link>

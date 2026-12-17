@@ -6,6 +6,7 @@ import { getProjectBySlug, PROJECTS } from "@/data/projects";
 import { getProjectPhoto } from "@/data/media";
 import { Button } from "@/components/ui/Button";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { cn } from "@/lib/utils";
 
 interface BrickSlot {
@@ -67,7 +68,7 @@ export function WorkShowcaseSection() {
     >
       <div className="intent-container space-y-10 sm:space-y-12">
         {/* Header Row: Left heading + Right concise subcopy & CTA */}
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <ScrollReveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="space-y-3 max-w-xl">
             <SectionEyebrow>Selected work</SectionEyebrow>
             <h2
@@ -90,7 +91,7 @@ export function WorkShowcaseSection() {
               View all work
             </Button>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Kontra-Inspired Unequal Brick Grid (7/5 -> 5/7 -> 12/12, uniform row height) */}
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
@@ -143,24 +144,22 @@ export function WorkShowcaseSection() {
                   </span>
                 </div>
 
-                {/* Bottom-Left Editorial Caption Stack */}
-                <div className="absolute inset-x-5 bottom-5 sm:inset-x-6 sm:bottom-6 z-10 flex flex-col gap-1.5">
-                  <span className="text-[12px] font-medium leading-4 text-white/75">
-                    {project.industryLabel}
-                  </span>
-                  <h3 className="type-h3 text-white">{project.title}</h3>
-                  <div className="mt-0.5 h-[22px] overflow-hidden text-[13.5px] leading-[22px]">
-                    <span className="block truncate text-white/75 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full">
-                      {project.outcomeTitle}
+                {/* Bottom Editorial Caption + Secondary-Style CTA Pill */}
+                <div className="absolute inset-x-5 bottom-5 sm:inset-x-6 sm:bottom-6 z-10 flex flex-wrap items-end justify-between gap-4">
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <span className="block text-[12px] font-medium leading-4 text-white/75">
+                      {project.industryLabel}
                     </span>
-                    <span
-                      aria-hidden="true"
-                      className="inline-flex items-center gap-1.5 font-medium text-white transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
-                    >
-                      View case study
-                      <ArrowRight className="h-3.5 w-3.5 text-[#F24E1E]" />
-                    </span>
+                    <h3 className="type-h3 text-white">{project.title}</h3>
                   </div>
+
+                  <span className="inline-flex h-[38px] shrink-0 items-center gap-2 rounded-full border border-white/25 bg-white/12 px-4 text-[13px] font-medium text-white backdrop-blur-md transition-[background-color,border-color,color] duration-200 group-hover:border-white group-hover:bg-white group-hover:text-[#111111]">
+                    <span>View project</span>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
                 </div>
               </Link>
             );

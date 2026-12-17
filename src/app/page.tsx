@@ -34,16 +34,16 @@ export default function HomePage() {
       {/* 4. The Problem (Buyer Quotes) + What We Do & Don't (Wireframe Block 2 Bento) */}
       <ProblemBentoSection />
 
-      {/* 5. Related Work: Featured Project + Two Smaller Projects (Wireframe Block 3) */}
+      {/* 5. Related Work: Kontra-inspired Unequal Brick Grid */}
       <WorkShowcaseSection />
 
-      {/* 6. Client Quote, Video First (Wireframe Block 5 Radial Orbit adapted) */}
-      <ClientQuoteOrbitSection />
-
-      {/* 7. Service Cards, Goal Chips & Industry Line (Wireframe Block 4 Stacked Deck) */}
+      {/* 6. Service Cards, Goal Chips (Dark #111111 Band with Dark Glassmorphism) */}
       <ServicesDeckSection />
 
-      {/* 8. How We Work (4-Step Staircase) */}
+      {/* 7. Client Quote / Trusted by Proof (Directly below Services, above How We Work) */}
+      <ClientQuoteOrbitSection />
+
+      {/* 8. How We Work (From First Call to Shipped Product in Four Steps) */}
       <HowWeWorkSection showEyebrow={false} />
 
       {/* 9. Who We Help (Scarlet-style 3-column interactive selector, replacing Honest Fit Check) */}

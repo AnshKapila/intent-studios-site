@@ -15,6 +15,7 @@ type ButtonSize = "sm" | "md" | "lg";
 interface ButtonProps {
   children: ReactNode;
   href?: string;
+  external?: boolean;
   onClick?: () => void;
   type?: "button" | "submit" | "reset";
   variant?: ButtonVariant;
@@ -27,7 +28,7 @@ interface ButtonProps {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#F24E1E] text-white border border-[#F24E1E] hover:bg-[#D94114] hover:border-[#D94114]",
+    "bg-[#F24E1E] text-white border border-[#F24E1E] hover:bg-[#111111] hover:border-[#111111] dark:hover:border-white/20",
   secondary:
     "bg-white text-[#111111] border border-[#111111]/16 hover:border-[#111111]/35 hover:bg-[#F7F4F1] dark:bg-[#1F1E1C] dark:text-white dark:border-white/18 dark:hover:bg-[#2A2926] dark:hover:border-white/35",
   tertiary:
@@ -55,6 +56,7 @@ const sizeClasses: Record<ButtonSize, string> = {
 export function Button({
   children,
   href,
+  external = false,
   onClick,
   type = "button",
   variant = "primary",
@@ -101,11 +103,11 @@ export function Button({
       <span
         aria-hidden="true"
         className={cn(
-          "relative flex shrink-0 items-center justify-center overflow-hidden rounded-full",
+          "relative flex shrink-0 items-center justify-center overflow-hidden rounded-full transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
           badgeSize,
           variant === "light-primary"
-            ? "bg-[#F24E1E] text-white"
-            : "bg-[#111111] text-white"
+            ? "bg-[#F24E1E] text-white group-hover:bg-[#111111]"
+            : "bg-[#111111] text-white group-hover:bg-[#F24E1E]"
         )}
       >
         <ArrowRight className="h-3.5 w-3.5 transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-7 group-hover:rotate-45 motion-reduce:transition-none" />
@@ -146,6 +148,19 @@ export function Button({
   );
 
   if (href) {
+    if (external) {
+      return (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={classes}
+          aria-label={ariaLabel}
+        >
+          {content}
+        </a>
+      );
+    }
     return (
       <Link href={href} className={classes} aria-label={ariaLabel}>
         {content}

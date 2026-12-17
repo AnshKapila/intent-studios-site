@@ -12,6 +12,7 @@ import {
 import { SITE } from "@/data/site";
 import { PROJECT_PHOTOS } from "@/data/media";
 import { Button } from "@/components/ui/Button";
+import { HeroAmbientBackground } from "@/components/home/HeroAmbientBackground";
 import { INTENT_EASE } from "@/lib/motion";
 
 export function HeroSection() {
@@ -54,15 +55,8 @@ export function HeroSection() {
       ref={heroRef}
       className="relative overflow-hidden bg-white dark:bg-[#111111] text-[#111111] dark:text-white pt-[72px] transition-colors duration-200"
     >
-      {/* Warm corner haze (top-right, adapts softly in dark mode) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-[70px] right-[-80px] h-[580px] w-[560px] dark:opacity-30"
-        style={{
-          background:
-            "radial-gradient(45% 45% at 50% 50%, rgba(255, 209, 194, 0.45) 0%, rgba(255, 255, 255, 0) 100%)",
-        }}
-      />
+      {/* ClipCut-inspired 4-layer bright-theme architectural background + cursor hover microanimation */}
+      <HeroAmbientBackground containerRef={heroRef} />
 
       <div className="intent-container relative z-10 flex flex-col items-center pt-12 pb-8 sm:pt-16 sm:pb-12">
         {/* Display H1: Locked .type-h1 (48/56 desktop, 40/48 mobile) — balanced 2-line width */}

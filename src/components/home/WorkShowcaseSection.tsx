@@ -2,60 +2,116 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { PROJECTS } from "@/data/projects";
+import { getProjectBySlug, PROJECTS } from "@/data/projects";
 import { getProjectPhoto } from "@/data/media";
 import { Button } from "@/components/ui/Button";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
+import { cn } from "@/lib/utils";
+
+interface BrickSlot {
+  slug: string;
+  spanClass: string;
+  badge: string;
+  sizes: string;
+}
+
+/**
+ * Kontra-inspired 3-row unequal brick layout (12-column CSS Grid):
+ * - Row 1: 7 / 5 split
+ * - Row 2: 5 / 7 mirrored split
+ * - Row 3: 12 / 12 full-width showcase
+ */
+const BRICK_SLOTS: BrickSlot[] = [
+  {
+    slug: "furrytail",
+    spanClass: "lg:col-span-7",
+    badge: "E-Commerce",
+    sizes: "(max-width: 1023px) 100vw, 58vw",
+  },
+  {
+    slug: "the-roadsides",
+    spanClass: "lg:col-span-5",
+    badge: "Non-Profit",
+    sizes: "(max-width: 1023px) 100vw, 42vw",
+  },
+  {
+    slug: "apex-recovery-lab",
+    spanClass: "lg:col-span-5",
+    badge: "Product UI/UX",
+    sizes: "(max-width: 1023px) 100vw, 42vw",
+  },
+  {
+    slug: "kora-botanicals",
+    spanClass: "lg:col-span-7",
+    badge: "Headless D2C",
+    sizes: "(max-width: 1023px) 100vw, 58vw",
+  },
+  {
+    slug: "ironform-athletics",
+    spanClass: "lg:col-span-12",
+    badge: "Brand & Web",
+    sizes: "100vw",
+  },
+];
 
 export function WorkShowcaseSection() {
-  // 2x2 symmetric Scarlet-style editorial grid (4 distinct studio case studies)
-  const showcaseProjects = PROJECTS.slice(0, 4);
+  const bricks = BRICK_SLOTS.map((slot, idx) => {
+    const project = getProjectBySlug(slot.slug) ?? PROJECTS[idx];
+    return { slot, project };
+  }).filter((entry) => Boolean(entry.project));
 
   return (
     <section
       aria-labelledby="selected-work-heading"
       className="relative overflow-hidden border-t border-[#111111]/10 dark:border-white/10 bg-white dark:bg-[#111111] py-16 lg:py-24 transition-colors duration-200"
     >
-      <div className="intent-container space-y-12">
-        {/* Header Row: Left heading + subheading, Right single CTA */}
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div className="space-y-4 max-w-xl">
+      <div className="intent-container space-y-10 sm:space-y-12">
+        {/* Header Row: Left heading + Right concise subcopy & CTA */}
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="space-y-3 max-w-xl">
             <SectionEyebrow>Selected work</SectionEyebrow>
             <h2
               id="selected-work-heading"
               className="type-h2 text-[#111111] dark:text-white"
             >
-              Selected{" "}
+              Featured{" "}
               <span className="font-editorial font-normal text-[#52504C] dark:text-[#A3A09A]">
-                Work.
+                work.
               </span>
             </h2>
-            <p className="type-p2 text-[#52504C] dark:text-[#A3A09A]">
-              Explore how Intent Studios helps ambitious brands turn digital
-              presence into measurable conversion.
-            </p>
           </div>
 
-          <Button href="/work/" variant="secondary" size="md" showArrow>
-            View all work
-          </Button>
+          <div className="flex flex-col items-start gap-4 lg:items-end max-w-md">
+            <p className="type-p2 text-[#52504C] dark:text-[#A3A09A] lg:text-right">
+              Websites, digital products, and brand systems built for founders
+              who refuse to blend in.
+            </p>
+            <Button href="/work/" variant="secondary" size="md" showArrow>
+              View all work
+            </Button>
+          </div>
         </div>
 
-        {/* Scarlet-Style 2-Column Symmetric 4:3 Full-Bleed Grid */}
-        <div className="grid gap-3 md:grid-cols-2">
-          {showcaseProjects.map((project) => {
+        {/* Kontra-Inspired Unequal Brick Grid (7/5 -> 5/7 -> 12/12, uniform row height) */}
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-12">
+          {bricks.map(({ slot, project }) => {
             const photo = getProjectPhoto(project.slug);
+            const tagLine = project.tags.slice(0, 2).join(" · ");
+
             return (
               <Link
                 key={project.slug}
                 href={`/work/${project.slug}/`}
-                className="group relative block aspect-[4/3] w-full overflow-hidden rounded-[16px] bg-[#181817] focus-visible:outline-2 focus-visible:outline-[#F24E1E]"
+                className={cn(
+                  "group relative block h-[380px] sm:h-[440px] lg:h-[520px] w-full overflow-hidden rounded-[16px] bg-[#111111] focus-visible:outline-2 focus-visible:outline-[#F24E1E]",
+                  slot.spanClass
+                )}
               >
-                {/* Full-bleed photograph with Scarlet 1.07x smooth hover zoom */}
+                {/* Full-bleed cover image with smooth 1.05x Kontra hover zoom */}
                 <img
                   src={photo.src}
                   srcSet={photo.srcSet}
-                  sizes="(max-width: 767px) 100vw, 48vw"
+                  sizes={slot.sizes}
                   width={photo.width}
                   height={photo.height}
                   alt={photo.alt}
@@ -64,32 +120,44 @@ export function WorkShowcaseSection() {
                   data-source={photo.source}
                   data-subject={photo.subject}
                   style={{ objectPosition: photo.objectPosition || "50% 50%" }}
-                  className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.07]"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
                 />
 
-                {/* Bottom-up contrast scrim (Scarlet lower-25% mask) */}
+                {/* Dual-end contrast scrim: subtle top protection for chips + deep bottom scrim for title */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0"
                   style={{
                     background:
-                      "linear-gradient(0deg, rgba(17,17,17,0.78) 0%, rgba(17,17,17,0.28) 32%, rgba(17,17,17,0) 60%)",
+                      "linear-gradient(180deg, rgba(17,17,17,0.44) 0%, rgba(17,17,17,0.06) 28%, rgba(17,17,17,0.2) 56%, rgba(17,17,17,0.9) 100%)",
                   }}
                 />
 
-                {/* Bottom-left title + vertical meta -> "View project →" hover swap */}
-                <div className="absolute inset-x-0 bottom-0 z-10 p-6 sm:p-7">
-                  <h3 className="type-h3 text-white">{project.title}</h3>
+                {/* Top Floating Chips Row (8px Balanced Modern radius, Inter body font) */}
+                <div className="absolute inset-x-4 top-4 sm:inset-x-5 sm:top-5 z-10 flex items-center justify-between gap-3">
+                  <span className="inline-flex items-center rounded-[8px] border border-white/12 bg-[#111111]/60 px-3 py-1.5 text-[11.5px] font-medium leading-none text-[#F7F4F1] backdrop-blur-md">
+                    {tagLine}
+                  </span>
+                  <span className="inline-flex items-center rounded-[8px] bg-[#F7F4F1]/92 px-3 py-1.5 text-[11.5px] font-medium leading-none text-[#111111]">
+                    {slot.badge}
+                  </span>
+                </div>
 
-                  <div className="mt-1 h-[22px] overflow-hidden text-[14px] leading-[22px]">
-                    <span className="block text-white/75 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full">
-                      {project.industryLabel} · {project.serviceName}
+                {/* Bottom-Left Editorial Caption Stack */}
+                <div className="absolute inset-x-5 bottom-5 sm:inset-x-6 sm:bottom-6 z-10 flex flex-col gap-1.5">
+                  <span className="text-[12px] font-medium leading-4 text-white/75">
+                    {project.industryLabel}
+                  </span>
+                  <h3 className="type-h3 text-white">{project.title}</h3>
+                  <div className="mt-0.5 h-[22px] overflow-hidden text-[13.5px] leading-[22px]">
+                    <span className="block truncate text-white/75 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full">
+                      {project.outcomeTitle}
                     </span>
                     <span
                       aria-hidden="true"
                       className="inline-flex items-center gap-1.5 font-medium text-white transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-full"
                     >
-                      View project
+                      View case study
                       <ArrowRight className="h-3.5 w-3.5 text-[#F24E1E]" />
                     </span>
                   </div>

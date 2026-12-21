@@ -114,6 +114,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
     },
     visualTheme: { accent: "#F24E1E", surface: "#171412", layout: "product" },
     beforeAfter: {
+      beforeImage: "/images/projects/before/furrytail-before.jpg",
+      beforeAlt: "Furrytail previous website design before Intent Studios redesign",
       afterImage: "/images/projects/furrytail.png",
       afterAlt: "Furrytail redesigned editorial D2C pet care desktop storefront",
       domainLabel: "furrytailjoy.com",
@@ -176,6 +178,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
     },
     visualTheme: { accent: "#F24E1E", surface: "#1E201D", layout: "editorial" },
     beforeAfter: {
+      beforeImage: "/images/projects/before/the-roadsides-before.jpg",
+      beforeAlt: "The Roadsides previous website design before Intent Studios redesign",
       afterImage: "/images/projects/theroadsides.png",
       afterAlt: "The Roadsides redesigned civic non-profit desktop website",
       domainLabel: "theroadsides.co.in",
@@ -342,6 +346,8 @@ export const PROJECTS: ProjectCaseStudy[] = [
     },
     visualTheme: { accent: "#F24E1E", surface: "#171412", layout: "product" },
     beforeAfter: {
+      beforeImage: "/images/projects/before/eqologiq-before.jpg",
+      beforeAlt: "Eqologiq previous website design before Intent Studios redesign",
       afterImage: "/images/projects/eqologiq.jpg",
       afterAlt: "Eqologiq redesigned headless Next.js D2C desktop storefront",
       domainLabel: "eqologiq.in",

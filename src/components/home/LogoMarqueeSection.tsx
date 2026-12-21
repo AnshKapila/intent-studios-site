@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { LOGO_ROW_ONE, LOGO_ROW_TWO, type ClientLogoItem } from "@/data/logos";
 import { cn } from "@/lib/utils";
 
@@ -98,90 +99,93 @@ function BrandMarkSvg({
  */
 function BareLogoItem({ item }: { item: ClientLogoItem }) {
   return (
-    <li
-      tabIndex={0}
-      className="group/logo relative flex w-[220px] shrink-0 flex-col items-center pt-[44px] cursor-default select-none focus-visible:outline-2 focus-visible:outline-[#F24E1E] rounded-[12px]"
-    >
-      {/* Floating Tooltip Anchor — positioned directly ABOVE the logo (Taffy exact geometry) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-[-60px] right-[-60px] z-20 flex h-[32px] items-center justify-center overflow-visible"
+    <li className="group/logo relative flex w-[220px] shrink-0 flex-col items-center pt-[44px] select-none">
+      <Link
+        href={item.href}
+        aria-label={`View ${item.name} — ${item.servicePill}`}
+        className="relative flex w-full flex-col items-center rounded-[12px] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#F24E1E]"
       >
+        {/* Floating Tooltip Anchor — positioned directly ABOVE the logo (Taffy exact geometry) */}
         <div
-          className={cn(
-            "inline-flex h-[32px] items-center gap-[7px] rounded-full border border-[#0A0A0A] pl-[4px] pr-[12px]",
-            "opacity-0 translate-y-[14px] scale-[0.96]",
-            "transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
-            "group-hover/logo:opacity-100 group-hover/logo:translate-y-[8px] group-hover/logo:scale-100",
-            "group-focus-visible/logo:opacity-100 group-focus-visible/logo:translate-y-[8px] group-focus-visible/logo:scale-100"
-          )}
-          style={{
-            background: "linear-gradient(rgb(44, 44, 44) 0%, rgb(21, 21, 21) 100%)",
-            boxShadow:
-              "rgba(255, 255, 255, 0.16) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.25) 0px 1px 2px 0px, rgba(0, 0, 0, 0.4) 0px 8px 16px -8px",
-          }}
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-[44px] left-[-60px] right-[-60px] z-20 flex h-[32px] items-center justify-center overflow-visible"
         >
-          {/* 24×24 circular indicator chip */}
-          <span
-            className="flex h-[24px] w-[24px] shrink-0 items-center justify-center rounded-full"
+          <div
+            className={cn(
+              "inline-flex h-[32px] items-center gap-[7px] rounded-full border border-[#0A0A0A] pl-[4px] pr-[12px]",
+              "opacity-0 translate-y-[14px] scale-[0.96]",
+              "transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
+              "group-hover/logo:opacity-100 group-hover/logo:translate-y-[8px] group-hover/logo:scale-100",
+              "group-focus-within/logo:opacity-100 group-focus-within/logo:translate-y-[8px] group-focus-within/logo:scale-100"
+            )}
             style={{
-              background: "linear-gradient(#FF7043 0%, #F24E1E 100%)",
-              boxShadow: "rgba(255, 255, 255, 0.18) 0px 1px 0px 0px inset",
+              background: "linear-gradient(rgb(44, 44, 44) 0%, rgb(21, 21, 21) 100%)",
+              boxShadow:
+                "rgba(255, 255, 255, 0.16) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.25) 0px 1px 2px 0px, rgba(0, 0, 0, 0.4) 0px 8px 16px -8px",
             }}
           >
-            <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-              <path d="M5 1.5L9 8.5H1L5 1.5Z" fill="#FFFFFF" />
-            </svg>
-          </span>
-          <span className="whitespace-nowrap text-[13px] font-medium leading-none tracking-[-0.01em] text-white">
-            {item.servicePill}
-          </span>
+            {/* 24×24 circular indicator chip */}
+            <span
+              className="flex h-[24px] w-[24px] shrink-0 items-center justify-center rounded-full"
+              style={{
+                background: "linear-gradient(#FF7043 0%, #F24E1E 100%)",
+                boxShadow: "rgba(255, 255, 255, 0.18) 0px 1px 0px 0px inset",
+              }}
+            >
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                <path d="M5 1.5L9 8.5H1L5 1.5Z" fill="#FFFFFF" />
+              </svg>
+            </span>
+            <span className="whitespace-nowrap text-[13px] font-medium leading-none tracking-[-0.01em] text-white">
+              {item.servicePill}
+            </span>
+          </div>
         </div>
-      </div>
 
-      {/* Bare transparent hit plate (220px × 72px, zero border/background) */}
-      <div className="flex h-[72px] w-[220px] items-center justify-center px-[16px]">
-        <div
-          className={cn(
-            "flex h-[44px] w-full items-center justify-center gap-2.5",
-            "grayscale opacity-[0.55]",
-            "transition-[filter,opacity] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
-            "group-hover/logo:grayscale-0 group-hover/logo:opacity-100",
-            "group-focus-visible/logo:grayscale-0 group-focus-visible/logo:opacity-100"
-          )}
-        >
-          {item.logoSrc ? (
-            <>
-              <img
-                src={item.logoSrc}
-                alt={item.showNameBesideIcon ? "" : item.name}
-                width={180}
-                height={40}
-                loading="lazy"
-                decoding="async"
-                className={cn(
-                  "w-auto object-contain shrink-0",
-                  item.showNameBesideIcon ? "max-w-[44px]" : "max-w-[180px]",
-                  item.logoHeightClass ?? "h-[32px]",
-                  item.invertOnLight && "invert dark:invert-0"
+        {/* Bare transparent hit plate (220px × 72px, zero border/background) */}
+        <div className="flex h-[72px] w-[220px] items-center justify-center px-[16px]">
+          <div
+            className={cn(
+              "flex h-[44px] w-full items-center justify-center gap-2.5",
+              "grayscale opacity-[0.55]",
+              "transition-[filter,opacity,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
+              "group-hover/logo:grayscale-0 group-hover/logo:opacity-100 group-hover/logo:scale-[1.03]",
+              "group-focus-within/logo:grayscale-0 group-focus-within/logo:opacity-100"
+            )}
+          >
+            {item.logoSrc ? (
+              <>
+                <img
+                  src={item.logoSrc}
+                  alt={item.showNameBesideIcon ? "" : item.name}
+                  width={180}
+                  height={40}
+                  loading="lazy"
+                  decoding="async"
+                  className={cn(
+                    "w-auto object-contain shrink-0",
+                    item.showNameBesideIcon ? "max-w-[44px]" : "max-w-[180px]",
+                    item.logoHeightClass ?? "h-[32px]",
+                    item.invertOnLight && "invert dark:invert-0"
+                  )}
+                />
+                {item.showNameBesideIcon && (
+                  <span className="text-[16px] font-semibold tracking-[-0.025em] text-[#111111] dark:text-[#F5F5F5] whitespace-nowrap">
+                    {item.name}
+                  </span>
                 )}
-              />
-              {item.showNameBesideIcon && (
-                <span className="text-[16px] font-semibold tracking-[-0.025em] text-[#111111] dark:text-[#F5F5F5] whitespace-nowrap">
+              </>
+            ) : (
+              <>
+                <BrandMarkSvg mark={item.mark} color={item.accentColor} />
+                <span className="text-[17px] font-semibold tracking-[-0.025em] text-[#111111] dark:text-[#F5F5F5] whitespace-nowrap">
                   {item.name}
                 </span>
-              )}
-            </>
-          ) : (
-            <>
-              <BrandMarkSvg mark={item.mark} color={item.accentColor} />
-              <span className="text-[17px] font-semibold tracking-[-0.025em] text-[#111111] dark:text-[#F5F5F5] whitespace-nowrap">
-                {item.name}
-              </span>
-            </>
-          )}
+              </>
+            )}
+          </div>
         </div>
-      </div>
+      </Link>
     </li>
   );
 }

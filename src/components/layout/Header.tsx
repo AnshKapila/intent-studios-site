@@ -8,7 +8,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { SITE } from "@/data/site";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Button } from "@/components/ui/Button";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { cn } from "@/lib/utils";
 import { INTENT_EASE } from "@/lib/motion";
 
@@ -141,9 +140,8 @@ export function Header() {
             })}
           </nav>
 
-          {/* Desktop Theme Toggle + CTA */}
+          {/* Desktop CTA */}
           <div className="hidden lg:flex items-center gap-3">
-            <ThemeToggle />
             <Button
               href={SITE.primaryCta.href}
               variant="primary"
@@ -154,9 +152,8 @@ export function Header() {
             </Button>
           </div>
 
-          {/* Tablet / Mobile Theme Toggle + CTA + Menu button */}
+          {/* Tablet / Mobile CTA + Menu button */}
           <div className="flex lg:hidden items-center gap-2">
-            <ThemeToggle />
             <div className="hidden sm:block">
               <Button href={SITE.primaryCta.href} variant="primary" size="md">
                 Book a call

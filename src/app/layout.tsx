@@ -5,7 +5,6 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MotionProvider } from "@/components/providers/MotionProvider";
-import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { SITE } from "@/data/site";
 
 const inter = Inter({
@@ -40,10 +39,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#111111" },
-  ],
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };
@@ -71,18 +67,6 @@ export const metadata: Metadata = {
   },
 };
 
-const THEME_INIT_SCRIPT = `
-(function(){
-  try {
-    var t = localStorage.getItem('intent-theme');
-    var mode = t === 'dark' ? 'dark' : 'light';
-    document.documentElement.dataset.theme = mode;
-    document.documentElement.classList.toggle('dark', mode === 'dark');
-    document.documentElement.style.colorScheme = mode;
-  } catch (e) {}
-})();
-`;
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -92,25 +76,20 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="light"
-      suppressHydrationWarning
+      style={{ colorScheme: "light" }}
       className={`${inter.variable} ${terminaTest.variable} ${instrumentSerif.variable}`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-      </head>
-      <body className="min-h-screen bg-white text-[#111111] dark:bg-[#111111] dark:text-white antialiased selection:bg-[#F24E1E] selection:text-white transition-colors duration-200">
-        <ThemeProvider>
-          <MotionProvider>
-            <a href="#main-content" className="skip-link">
-              Skip to main content
-            </a>
-            <Header />
-            <main id="main-content" className="min-h-screen">
-              {children}
-            </main>
-            <Footer />
-          </MotionProvider>
-        </ThemeProvider>
+      <body className="min-h-screen bg-white text-[#111111] antialiased selection:bg-[#F24E1E] selection:text-white">
+        <MotionProvider>
+          <a href="#main-content" className="skip-link">
+            Skip to main content
+          </a>
+          <Header />
+          <main id="main-content" className="min-h-screen">
+            {children}
+          </main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

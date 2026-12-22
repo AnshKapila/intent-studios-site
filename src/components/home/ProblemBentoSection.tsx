@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Plus, Sparkles } from "lucide-react";
+import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { cn } from "@/lib/utils";
@@ -10,6 +10,8 @@ interface ProblemMessage {
   id: string;
   align: "left" | "right";
   initials: string;
+  /** Optional Pixar-style caricature avatar image path once uploaded */
+  avatarSrc?: string;
   avatarBg: string;
   avatarText: string;
   role: string;
@@ -165,44 +167,74 @@ function MessageRow({
         isRight ? "flex-row-reverse" : "flex-row"
       )}
     >
-      {/* Minimalist circular avatar */}
+      {/* Minimalist circular avatar (ready for Pixar-style caricature photos via avatarSrc) */}
       <div
         aria-hidden="true"
         style={{ backgroundColor: item.avatarBg, color: item.avatarText }}
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#111111]/10 text-[11px] font-semibold tracking-[-0.02em] select-none"
+        className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#111111]/12 dark:border-white/15 text-[11px] font-semibold tracking-[-0.02em] shadow-sm select-none"
       >
-        {item.initials}
+        {item.avatarSrc ? (
+          <img
+            src={item.avatarSrc}
+            alt=""
+            width={44}
+            height={44}
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          item.initials
+        )}
       </div>
 
-      {/* Bubble + Reaction bar */}
+      {/* Frosted Glass Mask Bubble + Gradient Text Accent + Reaction bar */}
       <div
         className={cn(
           "flex max-w-[500px] flex-col",
           isRight ? "items-end" : "items-start"
         )}
       >
-        <div className="w-full rounded-[14px] border border-[#111111]/[0.09] dark:border-white/12 bg-white/72 dark:bg-white/[0.045] backdrop-blur-xl px-5 py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_10px_28px_-14px_rgba(17,17,17,0.1)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_32px_-16px_rgba(0,0,0,0.45)] transition-[border-color,background-color,box-shadow] duration-200 hover:border-[#111111]/20 hover:bg-white/85 dark:hover:border-white/22 dark:hover:bg-white/[0.07]">
-          {/* Top metadata line (Studio Maydit exact square-dot separator) */}
-          <div className="flex flex-wrap items-center gap-2 text-[12.5px] leading-none tracking-[-0.01em]">
-            <span className="font-medium text-[#52504C] dark:text-[#A0A0A0]">{item.role}</span>
-            <span
-              aria-hidden="true"
-              className="h-1 w-1 shrink-0 bg-[#111111]/70 dark:bg-white/60"
-            />
-            <span className="font-semibold text-[#111111] dark:text-[#F5F5F5]">{item.topic}</span>
-          </div>
+        <div className="relative w-full overflow-hidden rounded-[16px] border border-white/80 dark:border-white/14 bg-white/55 dark:bg-white/[0.06] backdrop-blur-2xl px-5 py-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_14px_34px_-14px_rgba(17,17,17,0.12)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_14px_34px_-14px_rgba(0,0,0,0.5)] transition-[border-color,background-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-[#F24E1E]/30 hover:bg-white/75 dark:hover:border-white/24 dark:hover:bg-white/[0.09]">
+          {/* Internal glass specular sheen + subtle warm gradient mask */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-85 dark:opacity-55"
+            style={{
+              background:
+                "linear-gradient(135deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.12) 48%, rgba(255,209,194,0.22) 100%)",
+            }}
+          />
 
-          {/* Quote with inline tinted highlight mark */}
-          <p className="mt-2.5 text-[15px] font-medium leading-[1.45] tracking-[-0.012em] text-[#111111] dark:text-[#F5F5F5]">
-            {item.quotePrefix}
-            <mark
-              style={{ backgroundColor: item.highlightBg }}
-              className="rounded-[2px] px-1 py-0.5 text-[#111111]"
-            >
-              {item.highlight}
-            </mark>
-            {item.quoteSuffix}
-          </p>
+          <div className="relative z-10">
+            {/* Top metadata line */}
+            <div className="flex flex-wrap items-center gap-2 text-[12.5px] leading-none tracking-[-0.01em]">
+              <span className="font-medium text-[#52504C] dark:text-[#A3A09A]">
+                {item.role}
+              </span>
+              <span
+                aria-hidden="true"
+                className="h-1 w-1 shrink-0 bg-[#111111]/60 dark:bg-white/50"
+              />
+              <span className="font-semibold text-[#111111] dark:text-white">
+                {item.topic}
+              </span>
+            </div>
+
+            {/* Quote with gradient-tinted glass highlight & brand gradient text */}
+            <p className="mt-2.5 text-[15px] font-medium leading-[1.5] tracking-[-0.012em] text-[#111111]/90 dark:text-white/90">
+              {item.quotePrefix}
+              <span
+                className="inline rounded-[6px] px-1.5 py-0.5 font-semibold"
+                style={{
+                  backgroundImage: `linear-gradient(90deg, ${item.highlightBg}CC 0%, rgba(255,209,194,0.45) 100%)`,
+                }}
+              >
+                <span className="bg-gradient-to-r from-[#111111] via-[#7A270B] to-[#F24E1E] dark:from-white dark:via-[#FFD1C2] dark:to-[#F24E1E] bg-clip-text text-transparent">
+                  {item.highlight}
+                </span>
+              </span>
+              {item.quoteSuffix}
+            </p>
+          </div>
         </div>
 
         {/* Interactive reaction pills */}
@@ -242,29 +274,45 @@ function MessageRow({
 function StudioReplyRow() {
   return (
     <div className="flex flex-row-reverse items-start gap-3">
-      {/* Dark Intent Studios circular mark */}
+      {/* Official Intent Studios Brand Favicon / Logo Icon Avatar */}
       <div
         aria-hidden="true"
-        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#111111] text-white"
+        className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#111111]/15 dark:border-white/15 bg-[#111111] p-2 shadow-sm"
       >
-        <Sparkles className="h-4 w-4 text-[#F24E1E]" />
+        <img
+          src="/favicon.svg"
+          alt=""
+          width={24}
+          height={24}
+          className="h-full w-full object-contain"
+        />
       </div>
 
-      {/* High-contrast studio wrap-up glass card */}
-      <div className="w-full max-w-[360px] rounded-[14px] border border-[#111111]/25 dark:border-white/25 bg-white/82 dark:bg-white/[0.07] backdrop-blur-xl px-5 py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_14px_32px_-16px_rgba(17,17,17,0.14)]">
-        <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#52504C] dark:text-[#A0A0A0]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#F24E1E]" aria-hidden="true" />
-          Intent Studios
+      {/* High-contrast studio wrap-up frosted glass card */}
+      <div className="relative w-full max-w-[360px] overflow-hidden rounded-[16px] border border-[#111111]/20 dark:border-white/22 bg-white/75 dark:bg-white/[0.08] backdrop-blur-2xl px-5 py-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_16px_36px_-16px_rgba(17,17,17,0.16)]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-75 dark:opacity-40"
+          style={{
+            background:
+              "linear-gradient(135deg, rgba(255,255,255,0.7) 0%, rgba(255,209,194,0.28) 100%)",
+          }}
+        />
+        <div className="relative z-10">
+          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#52504C] dark:text-[#A3A09A]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#F24E1E]" aria-hidden="true" />
+            Intent Studios
+          </div>
+          <p className="mt-2 text-[18px] font-semibold leading-[1.3] tracking-[-0.02em] bg-gradient-to-r from-[#111111] via-[#5A200E] to-[#F24E1E] dark:from-white dark:via-[#FFD1C2] dark:to-[#F24E1E] bg-clip-text text-transparent">
+            We hear this every week.
+          </p>
+          <a
+            href="#services-deck"
+            className="mt-2 inline-flex items-center gap-1 text-[14px] font-medium text-[#111111] dark:text-[#F5F5F5] underline decoration-[#111111]/80 dark:decoration-white/50 underline-offset-4 transition-colors hover:text-[#F24E1E] hover:decoration-[#F24E1E]"
+          >
+            Here’s how we fix it ↓
+          </a>
         </div>
-        <p className="mt-2 text-[18px] font-semibold leading-[1.3] tracking-[-0.02em] text-[#111111] dark:text-[#F5F5F5]">
-          We hear this every week.
-        </p>
-        <a
-          href="#services-deck"
-          className="mt-2 inline-flex items-center gap-1 text-[14px] font-medium text-[#111111] dark:text-[#F5F5F5] underline decoration-[#111111]/80 dark:decoration-white/50 underline-offset-4 transition-colors hover:text-[#F24E1E] hover:decoration-[#F24E1E]"
-        >
-          Here’s how we fix it ↓
-        </a>
       </div>
     </div>
   );
@@ -412,13 +460,13 @@ export function ProblemBentoSection() {
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
           >
-            {/* Subtle warm ambient light behind the glass dialogue cards */}
+            {/* Rich multi-stop ambient gradient behind the frosted glass dialogue cards */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-10 rounded-full blur-[72px] opacity-65 dark:opacity-25"
+              className="pointer-events-none absolute -inset-4 rounded-[28px] blur-[52px] opacity-85 dark:opacity-35"
               style={{
                 background:
-                  "radial-gradient(60% 60% at 55% 45%, rgba(255, 209, 194, 0.52) 0%, rgba(228, 237, 244, 0.42) 55%, rgba(255, 255, 255, 0) 100%)",
+                  "radial-gradient(45% 42% at 22% 24%, rgba(242, 78, 30, 0.22) 0%, rgba(255, 209, 194, 0.45) 45%, transparent 100%), radial-gradient(45% 45% at 78% 45%, rgba(158, 199, 227, 0.42) 0%, transparent 100%), radial-gradient(50% 45% at 45% 82%, rgba(234, 230, 245, 0.72) 0%, rgba(252, 230, 212, 0.45) 55%, transparent 100%)",
               }}
             />
             {/* Top fade mask */}

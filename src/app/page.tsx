@@ -11,6 +11,7 @@ import { WhoWeHelpScarletSection } from "@/components/home/WhoWeHelpScarletSecti
 import { FounderIslandSection } from "@/components/home/FounderIslandSection";
 import { FounderCircleBentoSection } from "@/components/home/FounderCircleBentoSection";
 import { FaqSection } from "@/components/sections/FaqSection";
+import { OnlinePresenceSection } from "@/components/home/OnlinePresenceSection";
 import { ClosingBand } from "@/components/sections/ClosingBand";
 
 export const metadata: Metadata = {
@@ -57,6 +58,9 @@ export default function HomePage() {
 
       {/* 11. Homepage FAQ */}
       <FaqSection items={HOME_FAQ} />
+
+      {/* 11b. Online Presence / Content Engine (Taffy 4-Column Interactive Reference Structure) */}
+      <OnlinePresenceSection />
 
       {/* 12. Closing Band (Wireframe Block 8 dark centered CTA) + 13. Footer (layout) */}
       <ClosingBand />

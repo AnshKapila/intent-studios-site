@@ -25,6 +25,7 @@ export const SITE = {
     linkedinHandle: "linkedin.com/in/anshkapila",
     behance: "https://www.behance.net/anshkapila",
     contra: "https://contra.com/anshkapila/work",
+    dribbble: "https://dribbble.com/anshkapila",
     shortNote:
       "I partner directly with select teams to translate vision into high-performing digital realities. With a deep focus on business logic and meticulous user experience, no detail goes unnoticed.",
     longStory: [
@@ -36,6 +37,7 @@ export const SITE = {
   navLinks: [
     { label: "Work", href: "/work/" },
     { label: "Services", href: "/services/" },
+    { label: "Resources", href: "/resources/" },
     { label: "About", href: "/about/" },
     { label: "Contact", href: "/contact/" },
   ],

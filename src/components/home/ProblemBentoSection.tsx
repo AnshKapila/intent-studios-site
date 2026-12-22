@@ -278,52 +278,90 @@ function MessageRow({
   );
 }
 
-function StudioReplyRow() {
+function StudioReplyRow({
+  headline,
+  ctaLabel = "Here’s how we fix it ↓",
+}: {
+  headline: string;
+  ctaLabel?: string;
+}) {
   return (
     <div className="flex flex-row-reverse items-start gap-3">
-      {/* Official Intent Studios Brand Favicon / Logo Icon Avatar */}
+      {/* Official Intent Studios Aperture Mark (crisp white + orange dot on #111111 badge) */}
       <div
         aria-hidden="true"
-        className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#111111]/15 dark:border-white/15 bg-[#111111] p-2 shadow-sm"
+        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#F24E1E]/35 bg-[#111111] p-2.5 shadow-[0_6px_18px_-4px_rgba(242,78,30,0.35)]"
       >
-        <img
-          src="/favicon.svg"
-          alt=""
-          width={24}
-          height={24}
-          className="h-full w-full object-contain"
-        />
+        <svg
+          viewBox="0 0 181 181"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="h-full w-full"
+        >
+          <path d="M170.091 90.361C170.091 109.776 163.007 128.524 150.168 143.088C137.328 157.651 119.616 167.029 100.354 169.463" stroke="#FFFFFF" strokeWidth="21.2614" />
+          <path d="M121.183 121.175C114.011 128.347 104.563 132.793 94.4651 133.748C84.3675 134.702 74.2531 132.106 65.8644 126.405" stroke="#FFFFFF" strokeWidth="21.2614" />
+          <path d="M90.361 170.091C70.9459 170.091 52.1979 163.007 37.6344 150.168C23.0709 137.328 13.6928 119.616 11.2594 100.354" stroke="#FFFFFF" strokeWidth="21.2614" />
+          <path d="M59.5434 121.175C52.3715 114.003 47.9253 104.555 46.9708 94.4573C46.0163 84.3597 48.6133 74.2453 54.3142 65.8566" stroke="#FFFFFF" strokeWidth="21.2614" />
+          <path d="M90.361 10.6307C109.776 10.6307 128.524 17.715 143.088 30.5544C157.651 43.3939 167.029 61.1061 169.463 80.3681" stroke="#FFFFFF" strokeWidth="21.2614" />
+          <path d="M121.183 59.5356C128.355 66.7075 132.801 76.1561 133.756 86.2537C134.71 96.3513 132.113 106.466 126.412 114.854" stroke="#FFFFFF" strokeWidth="21.2614" />
+          <path d="M10.6307 90.361C10.6307 70.9459 17.715 52.1979 30.5544 37.6344C43.3939 23.0709 61.1061 13.6928 80.3681 11.2594" stroke="#FFFFFF" strokeWidth="21.2614" />
+          <path d="M59.5434 59.5356C66.7153 52.3637 76.1639 47.9175 86.2615 46.963C96.3591 46.0085 106.473 48.6054 114.862 54.3064" stroke="#FFFFFF" strokeWidth="21.2614" />
+          <circle cx="90.3808" cy="90.3632" r="18" fill="#F24E1E" />
+        </svg>
       </div>
 
-      {/* High-contrast studio wrap-up frosted glass card */}
-      <div className="relative w-full max-w-[360px] overflow-hidden rounded-[16px] border border-[#111111]/20 dark:border-white/22 bg-white/75 dark:bg-white/[0.08] backdrop-blur-2xl px-5 py-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_16px_36px_-16px_rgba(17,17,17,0.16)]">
+      {/* Distinct Warm-Peach Highlighted Frosted Glass Card (clearly separated from client bubbles) */}
+      <div className="relative w-full max-w-[390px] overflow-hidden rounded-[16px] border border-[#F24E1E]/32 dark:border-[#F24E1E]/40 bg-gradient-to-br from-[#FFF5F0]/92 via-[#FFE9DF]/85 to-[#FFD1C2]/72 dark:from-[#2C1810]/90 dark:via-[#23140E]/90 dark:to-[#1B110C]/92 backdrop-blur-2xl px-5 py-4 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_14px_34px_-14px_rgba(242,78,30,0.22)]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-75 dark:opacity-40"
+          className="pointer-events-none absolute inset-0 opacity-75 dark:opacity-45"
           style={{
             background:
-              "linear-gradient(135deg, rgba(255,255,255,0.7) 0%, rgba(255,209,194,0.28) 100%)",
+              "linear-gradient(135deg, rgba(255,255,255,0.6) 0%, rgba(242,78,30,0.08) 100%)",
           }}
         />
         <div className="relative z-10">
-          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#52504C] dark:text-[#A3A09A]">
+          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#9A3211] dark:text-[#FFD1C2]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#F24E1E]" aria-hidden="true" />
             Intent Studios
           </div>
-          <p className="mt-2 text-[18px] font-semibold leading-[1.3] tracking-[-0.02em] bg-gradient-to-r from-[#111111] via-[#5A200E] to-[#F24E1E] dark:from-white dark:via-[#FFD1C2] dark:to-[#F24E1E] bg-clip-text text-transparent">
-            We hear this every week.
+          <p className="mt-2 text-[16px] sm:text-[17px] font-semibold leading-[1.35] tracking-[-0.02em] bg-gradient-to-r from-[#111111] via-[#7A270B] to-[#F24E1E] dark:from-white dark:via-[#FFD1C2] dark:to-[#F24E1E] bg-clip-text text-transparent">
+            {headline}
           </p>
           <a
             href="#services-deck"
-            className="mt-2 inline-flex items-center gap-1 text-[14px] font-medium text-[#111111] dark:text-[#F5F5F5] underline decoration-[#111111]/80 dark:decoration-white/50 underline-offset-4 transition-colors hover:text-[#F24E1E] hover:decoration-[#F24E1E]"
+            className="mt-2 inline-flex items-center gap-1 text-[13.5px] font-medium text-[#111111] dark:text-white underline decoration-[#F24E1E]/60 underline-offset-4 transition-colors hover:text-[#F24E1E] hover:decoration-[#F24E1E]"
           >
-            Here’s how we fix it ↓
+            {ctaLabel}
           </a>
         </div>
       </div>
     </div>
   );
 }
+
+const THREAD_REPLIES: Record<number, { headline: string; ctaLabel?: string }> = {
+  // Appears after 2 client messages
+  1: {
+    headline: "We fix the story first — so visitors know why to buy in 3 seconds.",
+    ctaLabel: "See Website & Funnel Design ↓",
+  },
+  // Appears after 1 client message
+  2: {
+    headline: "Onboarding shouldn’t lose users. We map every screen to real clarity.",
+    ctaLabel: "Explore Product UI/UX ↓",
+  },
+  // Appears after 3 client messages
+  5: {
+    headline: "One cohesive studio system across brand, web, product & AI visuals.",
+    ctaLabel: "See Branding & AI Content ↓",
+  },
+  // Appears after 1 client message at the end of the pass
+  6: {
+    headline: "We hear this every week — senior craft without agency bloat.",
+    ctaLabel: "Here’s how we fix it ↓",
+  },
+};
 
 export function ProblemBentoSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -495,30 +533,42 @@ export function ProblemBentoSection() {
               aria-label="Common client challenges across websites, funnels, products, branding, AI visuals, and social media"
               className="relative h-[540px] lg:h-[min(78svh,700px)] overflow-y-auto overscroll-contain pr-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
-              {/* First pass */}
+              {/* First pass (with Intent Studios replies interleaved at 2, 1, 3, 1 message gaps) */}
               <div ref={firstSetRef} className="space-y-5 pt-8 pb-5">
-                {PROBLEM_MESSAGES.map((item) => (
-                  <MessageRow
-                    key={item.id}
-                    item={item}
-                    likedMap={likedMap}
-                    onToggleReaction={toggleReaction}
-                  />
+                {PROBLEM_MESSAGES.map((item, idx) => (
+                  <div key={item.id} className="space-y-5">
+                    <MessageRow
+                      item={item}
+                      likedMap={likedMap}
+                      onToggleReaction={toggleReaction}
+                    />
+                    {THREAD_REPLIES[idx] && (
+                      <StudioReplyRow
+                        headline={THREAD_REPLIES[idx].headline}
+                        ctaLabel={THREAD_REPLIES[idx].ctaLabel}
+                      />
+                    )}
+                  </div>
                 ))}
-                <StudioReplyRow />
               </div>
 
               {/* Seamless duplicate pass for continuous video-style downward scroll */}
               <div aria-hidden="true" className="space-y-5 pb-12">
-                {PROBLEM_MESSAGES.map((item) => (
-                  <MessageRow
-                    key={`dup-${item.id}`}
-                    item={item}
-                    likedMap={likedMap}
-                    onToggleReaction={toggleReaction}
-                  />
+                {PROBLEM_MESSAGES.map((item, idx) => (
+                  <div key={`dup-${item.id}`} className="space-y-5">
+                    <MessageRow
+                      item={item}
+                      likedMap={likedMap}
+                      onToggleReaction={toggleReaction}
+                    />
+                    {THREAD_REPLIES[idx] && (
+                      <StudioReplyRow
+                        headline={THREAD_REPLIES[idx].headline}
+                        ctaLabel={THREAD_REPLIES[idx].ctaLabel}
+                      />
+                    )}
+                  </div>
                 ))}
-                <StudioReplyRow />
               </div>
             </div>
           </div>

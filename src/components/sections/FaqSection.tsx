@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { SITE, type FaqItem } from "@/data/site";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Button } from "@/components/ui/Button";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { INTENT_EASE } from "@/lib/motion";
 
 interface FaqSectionProps {
@@ -29,7 +30,7 @@ export function FaqSection({
       <div className="intent-container w-full">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16 items-start">
           {/* Left Column: Eyebrow, Heading, Intro & Quick Contact Card */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-10">
+          <ScrollReveal className="lg:col-span-5 flex flex-col justify-between gap-10">
             <div className="space-y-6">
               <SectionEyebrow>{eyebrow}</SectionEyebrow>
 
@@ -60,7 +61,7 @@ export function FaqSection({
                 </Button>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* Right Column: Hairline Accordion — opens on hover & snaps back on hover-out (+ click/keyboard accessible) */}
           <div

@@ -1,5 +1,6 @@
 import { SITE } from "@/data/site";
 import { Button } from "@/components/ui/Button";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 interface ClosingBandProps {
   headline?: string;
@@ -18,7 +19,7 @@ export function ClosingBand({
       <div className="absolute inset-0 glow-edge-bottom-right opacity-40 dark:opacity-100" aria-hidden="true" />
 
       <div className="intent-container relative z-10">
-        <div className="mx-auto max-w-2xl text-center">
+        <ScrollReveal className="mx-auto max-w-2xl text-center">
           <h2 className="type-h2 text-[#111111] dark:text-white">
             {headline}{" "}
             <span className="font-editorial font-normal text-[#F24E1E] dark:text-[#FFD1C2]">
@@ -38,7 +39,7 @@ export function ClosingBand({
               {SITE.secondaryCta.label}
             </Button>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

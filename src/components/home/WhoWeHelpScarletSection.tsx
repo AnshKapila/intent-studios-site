@@ -4,6 +4,7 @@ import { useState } from "react";
 import { PHOTOS, type LocalPhotoAsset } from "@/data/media";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { Button } from "@/components/ui/Button";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { cn } from "@/lib/utils";
 
 interface AudienceTab {
@@ -75,7 +76,7 @@ export function WhoWeHelpScarletSection() {
     >
       <div className="intent-container space-y-12">
         {/* Scarlet 3-zone Editorial Header */}
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+        <ScrollReveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-3">
             <SectionEyebrow>Who we help</SectionEyebrow>
           </div>
@@ -94,7 +95,7 @@ export function WhoWeHelpScarletSection() {
               practical AI make the biggest measurable difference.
             </p>
           </div>
-        </div>
+        </ScrollReveal>
 
         {/* Scarlet 3-Column Interactive Vertical-Slide Showcase */}
         <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch">

@@ -2,6 +2,7 @@
 
 import { ArrowUpRight } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import styles from "./ClientQuoteOrbitSection.module.css";
 
 interface Testimonial {
@@ -349,10 +350,12 @@ export function ClientQuoteOrbitSection() {
       aria-labelledby="client-voices-title"
     >
       <div className={`intent-container ${styles.container}`}>
-        <h2 id="client-voices-title" className={`type-h2 ${styles.heading}`}>
-          Don’t just take{" "}
-          <span className="font-editorial font-normal">our word</span> for it.
-        </h2>
+        <ScrollReveal>
+          <h2 id="client-voices-title" className={`type-h2 ${styles.heading}`}>
+            Don’t just take{" "}
+            <span className="font-editorial font-normal">our word</span> for it.
+          </h2>
+        </ScrollReveal>
 
         <div
           ref={orbitRef}

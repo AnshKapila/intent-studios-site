@@ -56,11 +56,11 @@ export default function HomePage() {
       {/* 10. Intent Circle Community Bento Grid */}
       <FounderCircleBentoSection />
 
+      {/* 10b. Online Presence / Content Engine (Above FAQ) */}
+      <OnlinePresenceSection />
+
       {/* 11. Homepage FAQ */}
       <FaqSection items={HOME_FAQ} />
-
-      {/* 11b. Online Presence / Content Engine (Taffy 4-Column Interactive Reference Structure) */}
-      <OnlinePresenceSection />
 
       {/* 12. Closing Band (Wireframe Block 8 dark centered CTA) + 13. Footer (layout) */}
       <ClosingBand />

@@ -1,5 +1,6 @@
 import { SITE } from "@/data/site";
 import { Button } from "@/components/ui/Button";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 /**
  * Differentiated #F24E1E Orange Founder Island inspired by intentstudios.in,
@@ -13,7 +14,8 @@ export function FounderIslandSection() {
       className="relative overflow-hidden border-t border-[#111111]/10 dark:border-white/10 bg-[#F7F4F1] dark:bg-[#111111] py-16 lg:py-24 transition-colors duration-200"
     >
       <div className="intent-container">
-        <div className="overflow-hidden rounded-[16px] bg-[#F24E1E] p-6 sm:p-8 lg:p-10 text-white shadow-[0_24px_60px_-20px_rgba(242,78,30,0.35)]">
+        <ScrollReveal>
+          <div className="overflow-hidden rounded-[16px] bg-[#F24E1E] p-6 sm:p-8 lg:p-10 text-white shadow-[0_24px_60px_-20px_rgba(242,78,30,0.35)]">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-stretch lg:gap-10">
             {/* Left Group: Real Founder Photo + Bio */}
             <div className="flex flex-1 min-w-0 flex-col gap-6 sm:flex-row sm:items-center lg:gap-8">
@@ -97,6 +99,7 @@ export function FounderIslandSection() {
             </div>
           </div>
         </div>
+        </ScrollReveal>
       </div>
     </section>
   );

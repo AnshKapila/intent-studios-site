@@ -59,7 +59,7 @@ const COMMUNITY_FORMATS = [
 
 export function FounderCircleBentoSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const hasEntered = useInView(sectionRef, { once: true, amount: 0.12 });
+  const hasEntered = useInView(sectionRef, { once: true, amount: 0.1 });
   const reduceMotion = useReducedMotion() === true;
   const isVisible = reduceMotion || hasEntered;
 
@@ -76,7 +76,7 @@ export function FounderCircleBentoSection() {
     animate: isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 },
     transition: reduceMotion
       ? { duration: 0 }
-      : { duration: 0.4, delay, ease: EASE_OUT },
+      : { duration: 0.8, delay, ease: EASE_OUT },
   });
 
   return (

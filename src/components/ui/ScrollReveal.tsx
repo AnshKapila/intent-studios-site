@@ -12,14 +12,14 @@ interface ScrollRevealProps {
 }
 
 /**
- * ClipCut-inspired smooth downward/upward text entry animation on scroll:
- * subtle vertical slide + soft blur-to-crisp focus reveal, strictly honoring prefers-reduced-motion.
+ * Smooth downward/upward text entry animation on scroll:
+ * 800ms ease-out reveal triggered as soon as 10% of the element enters the viewport.
  */
 export function ScrollReveal({
   children,
   className,
   delay = 0,
-  y = 20,
+  y = 22,
 }: ScrollRevealProps) {
   const prefersReducedMotion = useReducedMotion();
 
@@ -31,8 +31,8 @@ export function ScrollReveal({
     <motion.div
       initial={{ opacity: 0, y, filter: "blur(5px)" }}
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.65, delay, ease: INTENT_EASE }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.8, delay, ease: INTENT_EASE }}
       className={className}
     >
       {children}

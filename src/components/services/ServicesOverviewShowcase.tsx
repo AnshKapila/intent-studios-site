@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import type { LocalPhotoAsset } from "@/data/media";
 import { Button } from "@/components/ui/Button";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { INTENT_EASE } from "@/lib/motion";
 
 export interface ServiceOverviewItem {
@@ -35,7 +36,7 @@ export function ServicesOverviewShowcase({
       className="bg-white py-14 dark:bg-[#111111] sm:py-16"
     >
       <div className="intent-container">
-        <div className="mb-8 grid gap-4 sm:mb-10 sm:grid-cols-[minmax(0,1fr)_minmax(280px,0.8fr)] sm:items-end sm:gap-10">
+        <ScrollReveal className="mb-8 grid gap-4 sm:mb-10 sm:grid-cols-[minmax(0,1fr)_minmax(280px,0.8fr)] sm:items-end sm:gap-10">
           <div>
             <p className="mb-3 text-[13px] font-medium leading-5 text-[#F24E1E]">
               What we offer
@@ -51,7 +52,7 @@ export function ServicesOverviewShowcase({
             Brand, web, product, and content work—shaped around what your team
             needs next.
           </p>
-        </div>
+        </ScrollReveal>
 
         <div className="flex flex-col gap-3">
           {services.map((service) => {

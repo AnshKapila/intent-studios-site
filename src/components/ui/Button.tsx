@@ -30,7 +30,7 @@ const variantClasses: Record<ButtonVariant, string> = {
   primary:
     "bg-[#F24E1E] text-white border border-[#F24E1E] hover:bg-[#111111] hover:border-[#111111] dark:hover:border-white/20",
   secondary:
-    "bg-white text-[#111111] border border-[#111111]/16 hover:border-[#111111]/35 hover:bg-[#F7F4F1] dark:bg-[#1F1E1C] dark:text-white dark:border-white/18 dark:hover:bg-[#2A2926] dark:hover:border-white/35",
+    "bg-white/40 text-[#111111] border border-[#111111]/18 backdrop-blur-md hover:border-[#111111] hover:bg-[#111111] hover:text-white dark:bg-white/[0.06] dark:text-white dark:border-white/20 dark:hover:bg-white dark:hover:text-[#111111] dark:hover:border-white",
   tertiary:
     "bg-transparent text-[#111111] dark:text-white border border-transparent underline decoration-[#111111]/30 dark:decoration-white/30 underline-offset-4 hover:text-[#F24E1E] hover:decoration-[#F24E1E] px-0",
   ghost:
@@ -66,6 +66,7 @@ export function Button({
   className,
   ariaLabel,
 }: ButtonProps) {
+  const shouldShowArrow = showArrow || variant === "secondary";
   const isKineticPrimary =
     (variant === "primary" || variant === "light-primary") && showArrow;
   const isSwapPill =
@@ -128,7 +129,7 @@ export function Button({
           {children}
         </span>
       </span>
-      {showArrow && (
+      {shouldShowArrow && (
         <ArrowRight
           className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[3px]"
           aria-hidden="true"
@@ -138,7 +139,7 @@ export function Button({
   ) : (
     <>
       <span>{children}</span>
-      {showArrow && (
+      {shouldShowArrow && (
         <ArrowRight
           className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[3px]"
           aria-hidden="true"

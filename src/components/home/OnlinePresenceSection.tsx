@@ -227,9 +227,9 @@ export function OnlinePresenceSection() {
                   </div>
                 </div>
 
-                {/* Bottom Secondary-Style Action Pill */}
+                {/* Bottom Secondary-Style Glassmorphic Action Pill */}
                 <div className="mt-5 px-1 pt-1">
-                  <span className="inline-flex h-[40px] items-center gap-2 rounded-full border border-[#111111]/16 bg-[#F7F4F1] px-4 text-[13px] font-medium text-[#111111] transition-[background-color,border-color,color] duration-200 group-hover:border-[#111111] group-hover:bg-[#111111] group-hover:text-white dark:border-white/18 dark:bg-[#1F1E1C] dark:text-white dark:group-hover:border-white dark:group-hover:bg-white dark:group-hover:text-[#111111]">
+                  <span className="inline-flex h-[40px] items-center gap-2 rounded-full border border-[#111111]/18 bg-white/40 px-4 text-[13px] font-medium text-[#111111] backdrop-blur-md transition-[background-color,border-color,color] duration-200 group-hover:border-[#111111] group-hover:bg-[#111111] group-hover:text-white dark:border-white/20 dark:bg-white/[0.06] dark:text-white dark:group-hover:border-white dark:group-hover:bg-white dark:group-hover:text-[#111111]">
                     <span>{channel.cta}</span>
                     <ArrowUpRight
                       className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

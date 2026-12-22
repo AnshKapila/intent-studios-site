@@ -339,9 +339,9 @@ export function WorkFilterGrid() {
                   </p>
                 </div>
 
-                {/* Secondary-style pill button */}
+                {/* Secondary-style translucent glassmorphic pill button */}
                 <div>
-                  <span className="inline-flex h-[38px] items-center gap-2 rounded-full border border-[#111111]/16 bg-white px-4 text-[13px] font-medium text-[#111111] transition-[background-color,border-color,color] duration-200 group-hover:border-[#111111] group-hover:bg-[#111111] group-hover:text-white dark:border-white/18 dark:bg-[#1F1E1C] dark:text-white dark:group-hover:border-white dark:group-hover:bg-white dark:group-hover:text-[#111111]">
+                  <span className="inline-flex h-[40px] items-center gap-2 rounded-full border border-[#111111]/18 bg-white/40 px-4 text-[13px] font-medium text-[#111111] backdrop-blur-md transition-[background-color,border-color,color] duration-200 group-hover:border-[#111111] group-hover:bg-[#111111] group-hover:text-white dark:border-white/20 dark:bg-white/[0.06] dark:text-white dark:group-hover:border-white dark:group-hover:bg-white dark:group-hover:text-[#111111]">
                     <span>View project</span>
                     <ArrowRight
                       className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"

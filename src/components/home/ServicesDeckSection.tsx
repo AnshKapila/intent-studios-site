@@ -113,15 +113,15 @@ function StickyServiceCard({
               }
         }
         className={cn(
-          "w-full overflow-hidden rounded-[16px] border border-white/[0.12] bg-[#181817]/90 backdrop-blur-2xl p-4 sm:p-5 will-change-transform lg:h-[600px] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_28px_70px_-24px_rgba(0,0,0,0.7)] transition-[border-color] duration-200 hover:border-white/22",
+          "w-full overflow-hidden rounded-[16px] border border-white/[0.12] bg-[#181817]/92 backdrop-blur-2xl p-4 sm:p-5 will-change-transform lg:h-[min(510px,calc(100svh-124px))] lg:min-h-[430px] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_28px_70px_-24px_rgba(0,0,0,0.7)] transition-[border-color] duration-200 hover:border-white/22",
           isHighlighted ? "ring-1 ring-[#F24E1E]/70" : ""
         )}
       >
         <div className="grid h-full gap-4 lg:grid-cols-2">
-          {/* Left Column: Index pinned top-left, content + tags + CTA anchored bottom-left with ClipCut dark typography */}
-          <div className="flex h-full min-h-0 flex-col justify-between gap-6 p-4 sm:p-6 lg:p-8">
+          {/* Left Column: Index pinned top-left, content + tags + CTA anchored cleanly inside any screen */}
+          <div className="flex h-full min-h-0 flex-col justify-between gap-4 p-3 sm:p-5 lg:p-6">
             <div className="flex shrink-0 items-start justify-between gap-4">
-              <span className="tabular-nums text-[32px] sm:text-[40px] font-medium leading-none tracking-[-0.03em] text-white">
+              <span className="tabular-nums text-[28px] sm:text-[36px] font-medium leading-none tracking-[-0.03em] text-white">
                 {service.index}
               </span>
               <span className="type-p3 pt-1 text-[#FFD1C2]">
@@ -129,12 +129,12 @@ function StickyServiceCard({
               </span>
             </div>
 
-            <div className="space-y-5">
-              <div className="space-y-2.5">
+            <div className="space-y-4">
+              <div className="space-y-2">
                 <h3 className="type-h3 text-white">
                   {service.name}
                 </h3>
-                <p className="type-p2 max-w-lg text-white/75">
+                <p className="type-p2 max-w-lg text-[14.5px] leading-[1.5] text-white/75">
                   {service.outcomeLine}
                 </p>
               </div>
@@ -144,20 +144,21 @@ function StickyServiceCard({
                 {tags.map((tag) => (
                   <span
                     key={tag}
-                    className="inline-flex items-center rounded-full border border-white/12 bg-white/[0.06] px-3 py-1.5 text-[12px] font-medium leading-none text-white/88 backdrop-blur-sm"
+                    className="inline-flex items-center rounded-full border border-white/12 bg-white/[0.06] px-2.5 py-1 text-[11.5px] font-medium leading-none text-white/88 backdrop-blur-sm"
                   >
                     {tag}
                   </span>
                 ))}
               </div>
 
-              {/* Card CTA + Website Type sub-links */}
-              <div className="flex flex-wrap items-center gap-4 pt-1">
+              {/* Card CTA (Consistent Glassmorphic Secondary Button + Arrow) + Website Type sub-links */}
+              <div className="relative z-20 flex flex-wrap items-center gap-4 pt-1">
                 <Button
                   href={service.href}
                   variant="secondary"
                   size="md"
-                  className="bg-white/10 text-white border-white/18 hover:bg-white hover:text-[#111111] hover:border-white dark:bg-white/10 dark:text-white dark:border-white/18 dark:hover:bg-white dark:hover:text-[#111111]"
+                  showArrow
+                  className="bg-white/[0.07] text-white border-white/22 hover:bg-white hover:text-[#111111] hover:border-white dark:bg-white/[0.07] dark:text-white dark:border-white/22"
                 >
                   {`Explore ${service.shortName}`}
                 </Button>

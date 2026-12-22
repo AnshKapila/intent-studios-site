@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -17,15 +17,31 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isAtTop, setIsAtTop] = useState(true);
   const [isOverDark, setIsOverDark] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
+  const lastScrollYRef = useRef(0);
 
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
 
   useEffect(() => {
+    lastScrollYRef.current = window.scrollY;
+
     const updateNavSurface = () => {
       const y = window.scrollY;
       setIsAtTop(y < 24);
+
+      const delta = y - lastScrollYRef.current;
+      if (y <= 120) {
+        setIsHidden(false);
+        lastScrollYRef.current = y;
+      } else if (delta > 14) {
+        setIsHidden(true);
+        lastScrollYRef.current = y;
+      } else if (delta < -14) {
+        setIsHidden(false);
+        lastScrollYRef.current = y;
+      }
 
       const darkSections = document.querySelectorAll<HTMLElement>(
         '[data-nav-theme="dark"]'
@@ -65,12 +81,14 @@ export function Header() {
 
   const forceDark = isOverDark && !menuOpen;
   const transparentTop = isAtTop && !menuOpen;
+  const hideNav = isHidden && !menuOpen;
 
   return (
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 h-[72px] transition-[background-color,border-color,backdrop-filter] duration-200",
+          "fixed inset-x-0 top-0 z-50 h-[72px] transition-[transform,background-color,border-color,backdrop-filter] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          hideNav ? "-translate-y-full" : "translate-y-0",
           transparentTop
             ? "bg-transparent border-b border-transparent"
             : forceDark

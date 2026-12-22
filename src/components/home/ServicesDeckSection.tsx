@@ -151,14 +151,13 @@ function StickyServiceCard({
                 ))}
               </div>
 
-              {/* Card CTA (Consistent Glassmorphic Secondary Button + Arrow) + Website Type sub-links */}
+              {/* Card CTA (Undisputed Primary Forma Kinetic Pill inside each service card) + Website Type sub-links */}
               <div className="relative z-20 flex flex-wrap items-center gap-4 pt-1">
                 <Button
                   href={service.href}
-                  variant="secondary"
+                  variant="primary"
                   size="md"
                   showArrow
-                  className="bg-white/[0.07] text-white border-white/22 hover:bg-white hover:text-[#111111] hover:border-white dark:bg-white/[0.07] dark:text-white dark:border-white/22"
                 >
                   {`Explore ${service.shortName}`}
                 </Button>
@@ -230,7 +229,13 @@ export function ServicesDeckSection() {
               </span>
             </h2>
 
-            <Button href="/services/" variant="primary" size="md" showArrow>
+            <Button
+              href="/services/"
+              variant="secondary"
+              size="md"
+              showArrow
+              className="bg-white/[0.07] text-white border-white/22 hover:bg-white hover:text-[#111111] hover:border-white dark:bg-white/[0.07] dark:text-white dark:border-white/22"
+            >
               See All Services
             </Button>
           </div>

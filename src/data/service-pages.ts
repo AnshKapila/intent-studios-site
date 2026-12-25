@@ -232,7 +232,7 @@ export const SERVICE_PAGE_CONFIGS: Record<ServiceSlug, ServicePageConfig> = {
   "product-design": {
     slug: "product-design",
     galleryLayout: "product",
-    heroPhoto: PHOTOS.darkLightTunnel,
+    heroPhoto: PHOTOS.productDesignOverview,
     heroCaption: "Clarity-first SaaS interfaces, mobile apps & scalable design systems",
     heroBadge: "Figma · Design Tokens · React UI",
     frictionLine: "15-minute call directly with Ansh — bring your current app, PRD, or prototype.",

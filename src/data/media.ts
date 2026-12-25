@@ -292,6 +292,16 @@ export const PHOTOS: Record<string, LocalPhotoAsset> = {
     source: "user-provided",
     subject: "website-design",
   },
+  productDesignOverview: {
+    src: "/images/product-design-overview-prototypes.png",
+    srcSet: "/images/product-design-overview-prototypes.png 1472w",
+    width: 1472,
+    height: 768,
+    alt: "Product design prototypes for a fitness dashboard and mobile apps displayed on laptop and phones",
+    objectPosition: "50% 50%",
+    source: "user-provided",
+    subject: "product-design",
+  },
   sunlitLamp: {
     src: "/images/photo-d88.webp",
     srcSet: "/images/photo-d88-500.webp 500w, /images/photo-d88-960.webp 960w, /images/photo-d88.webp 1280w",

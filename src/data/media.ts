@@ -82,6 +82,16 @@ export const PHOTOS: Record<string, LocalPhotoAsset> = {
     source: "user-provided",
     subject: "content-social",
   },
+  shortFormSeries: {
+    src: "/images/ai-short-form-series-production.png",
+    srcSet: "/images/ai-short-form-series-production.png 1024w",
+    width: 1024,
+    height: 768,
+    alt: "AI video series production workspace with a storyboard, video edit, and vertical phone preview",
+    objectPosition: "50% 50%",
+    source: "user-provided",
+    subject: "ai-short-form-series",
+  },
   sunlitLamp: {
     src: "/images/photo-d88.webp",
     srcSet: "/images/photo-d88-500.webp 500w, /images/photo-d88-960.webp 960w, /images/photo-d88.webp 1280w",

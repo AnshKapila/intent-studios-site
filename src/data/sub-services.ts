@@ -953,7 +953,7 @@ export const SUB_SERVICES: SubServicePageData[] = [
       "Paid ad buying or generic stock-footage quote reels.",
     proofLabel: "Sample AI short-form episode available to preview on a discovery call",
     timeline: "2–3 weeks pilot · Monthly episodes",
-    photo: PHOTOS.coffeePourWarm,
+    photo: PHOTOS.shortFormSeries,
     highlights: [
       {
         title: "Consistent characters & visual world",

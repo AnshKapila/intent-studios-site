@@ -845,7 +845,7 @@ export const SUB_SERVICES: SubServicePageData[] = [
     notAFit:
       "Financial modeling or investor introductions.",
     timeline: "1–2 weeks",
-    photo: PHOTOS.studioNotebook,
+    photo: PHOTOS.pitchDeckWellness,
     highlights: [
       {
         title: "One clear idea per slide",

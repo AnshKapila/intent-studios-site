@@ -320,7 +320,7 @@ export const SUB_SERVICES: SubServicePageData[] = [
       "Local Google Ads management or social media ad buying.",
     proofLabel: "Proof: FitYard Gym (Website Design, AI Imagery & Local SEO)",
     timeline: "2–4 weeks",
-    photo: PROJECT_PHOTOS["ironform-athletics"],
+    photo: PHOTOS.localBusinessFitYard,
     highlights: [
       {
         title: "Mobile-first local discovery",

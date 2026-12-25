@@ -252,6 +252,16 @@ export const PHOTOS: Record<string, LocalPhotoAsset> = {
     source: "user-provided",
     subject: "catalog-b2b-website-design",
   },
+  localBusinessFitYard: {
+    src: "/images/local-business-fityard-website.png",
+    srcSet: "/images/local-business-fityard-website.png 1152w",
+    width: 1152,
+    height: 768,
+    alt: "FitYard local fitness website shown on laptop and phone inside a gym",
+    objectPosition: "50% 50%",
+    source: "user-provided",
+    subject: "local-business-website-design",
+  },
   sunlitLamp: {
     src: "/images/photo-d88.webp",
     srcSet: "/images/photo-d88-500.webp 500w, /images/photo-d88-960.webp 960w, /images/photo-d88.webp 1280w",

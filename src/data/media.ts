@@ -152,6 +152,16 @@ export const PHOTOS: Record<string, LocalPhotoAsset> = {
     source: "user-provided",
     subject: "packaging-design",
   },
+  printCollateralWellness: {
+    src: "/images/print-collateral-wellness-branding.png",
+    srcSet: "/images/print-collateral-wellness-branding.png 1365w",
+    width: 1365,
+    height: 768,
+    alt: "Jivana wellness brand brochure and product catalog with coordinated print collateral",
+    objectPosition: "50% 50%",
+    source: "user-provided",
+    subject: "print-collateral-design",
+  },
   sunlitLamp: {
     src: "/images/photo-d88.webp",
     srcSet: "/images/photo-d88-500.webp 500w, /images/photo-d88-960.webp 960w, /images/photo-d88.webp 1280w",

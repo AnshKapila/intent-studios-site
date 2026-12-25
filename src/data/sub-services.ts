@@ -794,7 +794,7 @@ export const SUB_SERVICES: SubServicePageData[] = [
       "One-off cheap flyer/poster jobs disconnected from a broader brand or collateral scope.",
     proofLabel: "Proof: SMI Brochure & Product Catalog",
     timeline: "1–3 weeks",
-    photo: PHOTOS.scatteredCard,
+    photo: PHOTOS.printCollateralWellness,
     highlights: [
       {
         title: "Editorial catalog & brochure pacing",

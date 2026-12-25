@@ -672,7 +672,7 @@ export const SUB_SERVICES: SubServicePageData[] = [
       "Cheap standalone ₹5k logo contests or 20-concept logo-mill requests.",
     proofLabel: "Proof: SMI Stone (Complete Identity, Packaging & Brochure System)",
     timeline: "2–4 weeks",
-    photo: PHOTOS.paperEdgesDark,
+    photo: PHOTOS.brandIdentityStudio,
     highlights: [
       {
         title: "Positioning & visual direction",

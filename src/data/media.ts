@@ -132,6 +132,16 @@ export const PHOTOS: Record<string, LocalPhotoAsset> = {
     source: "user-provided",
     subject: "ai-product-visuals",
   },
+  brandIdentityStudio: {
+    src: "/images/brand-identity-studio-workspace.png",
+    srcSet: "/images/brand-identity-studio-workspace.png 1365w",
+    width: 1365,
+    height: 768,
+    alt: "Warm green brand identity workspace with a visual system displayed across laptop, packaging, and print",
+    objectPosition: "50% 50%",
+    source: "user-provided",
+    subject: "brand-identity",
+  },
   sunlitLamp: {
     src: "/images/photo-d88.webp",
     srcSet: "/images/photo-d88-500.webp 500w, /images/photo-d88-960.webp 960w, /images/photo-d88.webp 1280w",

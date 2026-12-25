@@ -1056,7 +1056,7 @@ export const SUB_SERVICES: SubServicePageData[] = [
     notAFit:
       "Deceptive impersonation or paid ad account management.",
     timeline: "1–2 weeks setup · Monthly batch",
-    photo: PHOTOS.studioNotebook,
+    photo: PHOTOS.talkingHeadVideo,
     highlights: [
       {
         title: "Natural pacing & motion graphics",

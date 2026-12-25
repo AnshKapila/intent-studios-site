@@ -102,6 +102,16 @@ export const PHOTOS: Record<string, LocalPhotoAsset> = {
     source: "user-provided",
     subject: "social-media-content",
   },
+  talkingHeadVideo: {
+    src: "/images/ai-talking-head-video-production.png",
+    srcSet: "/images/ai-talking-head-video-production.png 1668w",
+    width: 1668,
+    height: 768,
+    alt: "AI talking-head video workspace with a presenter preview on laptop and phone",
+    objectPosition: "50% 50%",
+    source: "user-provided",
+    subject: "ai-talking-head-video",
+  },
   sunlitLamp: {
     src: "/images/photo-d88.webp",
     srcSet: "/images/photo-d88-500.webp 500w, /images/photo-d88-960.webp 960w, /images/photo-d88.webp 1280w",

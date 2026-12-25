@@ -232,6 +232,16 @@ export const PHOTOS: Record<string, LocalPhotoAsset> = {
     source: "user-provided",
     subject: "consultant-website-design",
   },
+  ngoWebsiteUdayanCare: {
+    src: "/images/ngo-website-udayan-care.png",
+    srcSet: "/images/ngo-website-udayan-care.png 1152w",
+    width: 1152,
+    height: 768,
+    alt: "Udayan Care nonprofit website with impact stories, donation actions, and mobile layout",
+    objectPosition: "50% 50%",
+    source: "user-provided",
+    subject: "ngo-website-design",
+  },
   sunlitLamp: {
     src: "/images/photo-d88.webp",
     srcSet: "/images/photo-d88-500.webp 500w, /images/photo-d88-960.webp 960w, /images/photo-d88.webp 1280w",

@@ -216,7 +216,7 @@ export const SUB_SERVICES: SubServicePageData[] = [
       "Fundraising ad campaigns or grant-writing services.",
     proofLabel: "Proof: The Roadsides (Community & Initiative Showcase)",
     timeline: "3–5 weeks",
-    photo: PHOTOS.stackedBooks,
+    photo: PHOTOS.ngoWebsiteUdayanCare,
     highlights: [
       {
         title: "Transparent donor trust signals",

@@ -268,7 +268,7 @@ export const SUB_SERVICES: SubServicePageData[] = [
       "Complex ERP software development or paid B2B ad campaigns.",
     proofLabel: "Proof: SMI Stone (B2B Catalog, Brand & Brochure System)",
     timeline: "4–6 weeks",
-    photo: PROJECT_PHOTOS["meridian-gear"],
+    photo: PHOTOS.catalogB2BMetline,
     highlights: [
       {
         title: "Clean category & SKU architecture",

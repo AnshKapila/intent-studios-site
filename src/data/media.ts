@@ -242,6 +242,16 @@ export const PHOTOS: Record<string, LocalPhotoAsset> = {
     source: "user-provided",
     subject: "ngo-website-design",
   },
+  catalogB2BMetline: {
+    src: "/images/catalog-b2b-metline-showcase.png",
+    srcSet: "/images/catalog-b2b-metline-showcase.png 1152w",
+    width: 1152,
+    height: 768,
+    alt: "Metline houseware B2B product catalog displayed on laptop and phone beside cookware",
+    objectPosition: "50% 50%",
+    source: "user-provided",
+    subject: "catalog-b2b-website-design",
+  },
   sunlitLamp: {
     src: "/images/photo-d88.webp",
     srcSet: "/images/photo-d88-500.webp 500w, /images/photo-d88-960.webp 960w, /images/photo-d88.webp 1280w",

@@ -742,7 +742,7 @@ export const SUB_SERVICES: SubServicePageData[] = [
       "Physical printing/manufacturing fulfillment (we deliver verified pre-press files for your printer).",
     proofLabel: "Proof: SMI Stone (Packaging & Product Presentation)",
     timeline: "2–4 weeks",
-    photo: PHOTOS.cosmeticBottle,
+    photo: PHOTOS.packagingDesignStudio,
     highlights: [
       {
         title: "Shelf & e-commerce legibility",

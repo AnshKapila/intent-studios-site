@@ -222,6 +222,16 @@ export const PHOTOS: Record<string, LocalPhotoAsset> = {
     source: "user-provided",
     subject: "business-website-design",
   },
+  consultantWebsiteForwardOrg: {
+    src: "/images/consultant-website-forward-org.png",
+    srcSet: "/images/consultant-website-forward-org.png 1152w",
+    width: 1152,
+    height: 768,
+    alt: "The Forward Org consultant website and leadership scorecard displayed on laptop and tablet",
+    objectPosition: "50% 50%",
+    source: "user-provided",
+    subject: "consultant-website-design",
+  },
   sunlitLamp: {
     src: "/images/photo-d88.webp",
     srcSet: "/images/photo-d88-500.webp 500w, /images/photo-d88-960.webp 960w, /images/photo-d88.webp 1280w",

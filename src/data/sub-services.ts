@@ -164,7 +164,7 @@ export const SUB_SERVICES: SubServicePageData[] = [
       "Personal branding ad funnels or done-for-you outbound lead generation.",
     proofLabel: "Proof: The Forward Org (AI Strategy & Leadership Advisory)",
     timeline: "2–4 weeks",
-    photo: PROJECT_PHOTOS["northline-advisory"],
+    photo: PHOTOS.consultantWebsiteForwardOrg,
     highlights: [
       {
         title: "Authority-first positioning",

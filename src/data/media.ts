@@ -202,6 +202,16 @@ export const PHOTOS: Record<string, LocalPhotoAsset> = {
     source: "user-provided",
     subject: "mobile-app-design",
   },
+  ecommerceTerraViva: {
+    src: "/images/ecommerce-website-terraviva-store.png",
+    srcSet: "/images/ecommerce-website-terraviva-store.png 1365w",
+    width: 1365,
+    height: 768,
+    alt: "TerraViva wellness online store shown on laptop and phone with product browsing and shopping controls",
+    objectPosition: "50% 50%",
+    source: "user-provided",
+    subject: "ecommerce-website-design",
+  },
   sunlitLamp: {
     src: "/images/photo-d88.webp",
     srcSet: "/images/photo-d88-500.webp 500w, /images/photo-d88-960.webp 960w, /images/photo-d88.webp 1280w",

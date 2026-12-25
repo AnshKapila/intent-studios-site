@@ -51,7 +51,7 @@ export const SUB_SERVICES: SubServicePageData[] = [
       "Paid ads management, performance marketing retainers, or low-budget template reskins.",
     proofLabel: "Proof: Eqologiq (Headless Next.js + WooCommerce D2C storefront)",
     timeline: "4–6 weeks",
-    photo: PROJECT_PHOTOS["kora-botanicals"],
+    photo: PHOTOS.ecommerceTerraViva,
     highlights: [
       {
         title: "Product page hierarchy built to convert",

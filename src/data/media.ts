@@ -112,6 +112,16 @@ export const PHOTOS: Record<string, LocalPhotoAsset> = {
     source: "user-provided",
     subject: "ai-talking-head-video",
   },
+  facelessContent: {
+    src: "/images/ai-faceless-content-production.png",
+    srcSet: "/images/ai-faceless-content-production.png 1363w",
+    width: 1363,
+    height: 768,
+    alt: "Faceless creator's cozy studio desk with an illustrated video edit, storyboard, and phone previews",
+    objectPosition: "50% 50%",
+    source: "user-provided",
+    subject: "ai-faceless-content",
+  },
   sunlitLamp: {
     src: "/images/photo-d88.webp",
     srcSet: "/images/photo-d88-500.webp 500w, /images/photo-d88-960.webp 960w, /images/photo-d88.webp 1280w",

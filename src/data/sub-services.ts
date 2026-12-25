@@ -1107,7 +1107,7 @@ export const SUB_SERVICES: SubServicePageData[] = [
     notAFit:
       "Low-effort automated spam channels or paid ad management.",
     timeline: "1–2 weeks setup · Monthly batch",
-    photo: PHOTOS.darkLightTunnel,
+    photo: PHOTOS.facelessContent,
     highlights: [
       {
         title: "Ownable 2D/3D visual style",

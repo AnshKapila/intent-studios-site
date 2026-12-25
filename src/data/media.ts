@@ -172,6 +172,16 @@ export const PHOTOS: Record<string, LocalPhotoAsset> = {
     source: "user-provided",
     subject: "pitch-deck-design",
   },
+  mvpStartupDesign: {
+    src: "/images/mvp-startup-product-design-workspace.png",
+    srcSet: "/images/mvp-startup-product-design-workspace.png 1151w",
+    width: 1151,
+    height: 768,
+    alt: "TerraViva startup app wireframes and product screens shown on a laptop and phone",
+    objectPosition: "50% 50%",
+    source: "user-provided",
+    subject: "mvp-product-design",
+  },
   sunlitLamp: {
     src: "/images/photo-d88.webp",
     srcSet: "/images/photo-d88-500.webp 500w, /images/photo-d88-960.webp 960w, /images/photo-d88.webp 1280w",

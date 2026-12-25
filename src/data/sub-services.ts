@@ -616,7 +616,7 @@ export const SUB_SERVICES: SubServicePageData[] = [
     notAFit:
       "Feature-bloated enterprise specs or standalone audit reports.",
     timeline: "3–5 weeks",
-    photo: PROJECT_PHOTOS["vector-ledger"],
+    photo: PHOTOS.mvpStartupDesign,
     highlights: [
       {
         title: "Ruthless MVP scope focus",

@@ -107,7 +107,7 @@ export const SUB_SERVICES: SubServicePageData[] = [
     notAFit:
       "Lead generation campaigns, cold outreach, or paid ad management.",
     timeline: "3–5 weeks",
-    photo: PHOTOS.studioNotebook,
+    photo: PHOTOS.businessWebsiteWorkspace,
     highlights: [
       {
         title: "Clear positioning in five seconds",

@@ -212,6 +212,16 @@ export const PHOTOS: Record<string, LocalPhotoAsset> = {
     source: "user-provided",
     subject: "ecommerce-website-design",
   },
+  businessWebsiteWorkspace: {
+    src: "/images/business-website-creative-workspace.png",
+    srcSet: "/images/business-website-creative-workspace.png 1152w",
+    width: 1152,
+    height: 768,
+    alt: "Intent Studios business website displayed on a laptop in a warm minimalist creative workspace",
+    objectPosition: "50% 50%",
+    source: "user-provided",
+    subject: "business-website-design",
+  },
   sunlitLamp: {
     src: "/images/photo-d88.webp",
     srcSet: "/images/photo-d88-500.webp 500w, /images/photo-d88-960.webp 960w, /images/photo-d88.webp 1280w",

@@ -1005,7 +1005,7 @@ export const SUB_SERVICES: SubServicePageData[] = [
       "Paid social advertising, media buying, or viral-gimmick growth hacking.",
     proofLabel: "Proof: Client Instagram & visual content systems",
     timeline: "Monthly retainer",
-    photo: PHOTOS.sunlitLamp,
+    photo: PHOTOS.socialMediaContent,
     highlights: [
       {
         title: "Strategy & editorial calendar",

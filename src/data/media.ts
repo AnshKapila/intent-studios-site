@@ -92,6 +92,16 @@ export const PHOTOS: Record<string, LocalPhotoAsset> = {
     source: "user-provided",
     subject: "ai-short-form-series",
   },
+  socialMediaContent: {
+    src: "/images/social-media-content-production.png",
+    srcSet: "/images/social-media-content-production.png 1364w",
+    width: 1364,
+    height: 768,
+    alt: "Social media content planning workspace with an Instagram profile, content calendar, laptop, and phone",
+    objectPosition: "50% 50%",
+    source: "user-provided",
+    subject: "social-media-content",
+  },
   sunlitLamp: {
     src: "/images/photo-d88.webp",
     srcSet: "/images/photo-d88-500.webp 500w, /images/photo-d88-960.webp 960w, /images/photo-d88.webp 1280w",

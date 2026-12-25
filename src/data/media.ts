@@ -272,6 +272,16 @@ export const PHOTOS: Record<string, LocalPhotoAsset> = {
     source: "user-provided",
     subject: "landing-page-design",
   },
+  websiteMaintenanceFitYard: {
+    src: "/images/website-maintenance-fityard-operations.png",
+    srcSet: "/images/website-maintenance-fityard-operations.png 1152w",
+    width: 1152,
+    height: 768,
+    alt: "Website maintenance dashboard monitoring FitYard site deployments, uptime, and health",
+    objectPosition: "50% 50%",
+    source: "user-provided",
+    subject: "website-maintenance",
+  },
   sunlitLamp: {
     src: "/images/photo-d88.webp",
     srcSet: "/images/photo-d88-500.webp 500w, /images/photo-d88-960.webp 960w, /images/photo-d88.webp 1280w",

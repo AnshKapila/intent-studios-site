@@ -439,7 +439,7 @@ export const SUB_SERVICES: SubServicePageData[] = [
     notAFit:
       "Full ground-up rebuilds, custom backend software engineering, or paid marketing.",
     timeline: "Monthly / Quarterly retainer",
-    photo: PHOTOS.scatteredCard,
+    photo: PHOTOS.websiteMaintenanceFitYard,
     highlights: [
       {
         title: "Predictable response times",

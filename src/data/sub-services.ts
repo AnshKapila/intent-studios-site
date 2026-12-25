@@ -565,7 +565,7 @@ export const SUB_SERVICES: SubServicePageData[] = [
       "Standalone UX audits or custom backend API engineering.",
     proofLabel: "Proof: ClickPick Merchant Dashboard & Fitness Champion Gym Dashboard",
     timeline: "4–8 weeks",
-    photo: PROJECT_PHOTOS["pulseflow-os"],
+    photo: PHOTOS.webAppDashboard,
     highlights: [
       {
         title: "Data-dense screen clarity",

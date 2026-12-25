@@ -182,6 +182,16 @@ export const PHOTOS: Record<string, LocalPhotoAsset> = {
     source: "user-provided",
     subject: "mvp-product-design",
   },
+  webAppDashboard: {
+    src: "/images/web-app-dashboard-terraviva.png",
+    srcSet: "/images/web-app-dashboard-terraviva.png 1151w",
+    width: 1151,
+    height: 768,
+    alt: "TerraViva wellness commerce dashboard with revenue metrics and product analytics on a laptop",
+    objectPosition: "50% 50%",
+    source: "user-provided",
+    subject: "web-app-dashboard-design",
+  },
   sunlitLamp: {
     src: "/images/photo-d88.webp",
     srcSet: "/images/photo-d88-500.webp 500w, /images/photo-d88-960.webp 960w, /images/photo-d88.webp 1280w",

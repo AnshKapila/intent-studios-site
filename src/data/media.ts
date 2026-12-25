@@ -262,6 +262,16 @@ export const PHOTOS: Record<string, LocalPhotoAsset> = {
     source: "user-provided",
     subject: "local-business-website-design",
   },
+  landingPageEzinore: {
+    src: "/images/landing-page-ezinore-workspace.png",
+    srcSet: "/images/landing-page-ezinore-workspace.png 1152w",
+    width: 1152,
+    height: 768,
+    alt: "Ezinore conversion landing page displayed on laptop and smartphone",
+    objectPosition: "50% 50%",
+    source: "user-provided",
+    subject: "landing-page-design",
+  },
   sunlitLamp: {
     src: "/images/photo-d88.webp",
     srcSet: "/images/photo-d88-500.webp 500w, /images/photo-d88-960.webp 960w, /images/photo-d88.webp 1280w",

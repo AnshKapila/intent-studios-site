@@ -389,7 +389,7 @@ export const SUB_SERVICES: SubServicePageData[] = [
     notAFit:
       "Running your Meta/Google ad accounts or media buying (we design & build the page itself).",
     timeline: "1–2 weeks",
-    photo: PHOTOS.darkLightTunnel,
+    photo: PHOTOS.landingPageEzinore,
     highlights: [
       {
         title: "One page, one clear action",

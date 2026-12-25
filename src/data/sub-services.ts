@@ -1159,7 +1159,7 @@ export const SUB_SERVICES: SubServicePageData[] = [
       "AI-generated fake founder headshots or paid ad buying.",
     proofLabel: "Proof: Bergaria Luxury (Zero-Shoot Perfume Catalogue & Campaign)",
     timeline: "1–2 weeks",
-    photo: PHOTOS.cosmeticBottle,
+    photo: PHOTOS.productVisualsStudio,
     highlights: [
       {
         title: "True-to-label product fidelity",

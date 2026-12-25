@@ -122,6 +122,16 @@ export const PHOTOS: Record<string, LocalPhotoAsset> = {
     source: "user-provided",
     subject: "ai-faceless-content",
   },
+  productVisualsStudio: {
+    src: "/images/ai-product-visuals-ad-studio.png",
+    srcSet: "/images/ai-product-visuals-ad-studio.png 1365w",
+    width: 1365,
+    height: 768,
+    alt: "AI perfume ad studio with a fragrance bottle campaign on laptop, phone, and tablet previews",
+    objectPosition: "50% 50%",
+    source: "user-provided",
+    subject: "ai-product-visuals",
+  },
   sunlitLamp: {
     src: "/images/photo-d88.webp",
     srcSet: "/images/photo-d88-500.webp 500w, /images/photo-d88-960.webp 960w, /images/photo-d88.webp 1280w",

@@ -578,7 +578,7 @@ export const SERVICE_PAGE_CONFIGS: Record<ServiceSlug, ServicePageConfig> = {
   "ai-content": {
     slug: "ai-content",
     galleryLayout: "content",
-    heroPhoto: PHOTOS.coffeePourWarm,
+    heroPhoto: PHOTOS.videoProduction,
     heroCaption: "AI-produced video ads, short-form series & brand visuals without a shoot",
     heroBadge: "AI Video Ads · Short Series · Social · Visuals",
     frictionLine: "Content production only (no paid ad buying) — 15-minute call directly with Ansh.",

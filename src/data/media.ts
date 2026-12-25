@@ -7,7 +7,7 @@ export interface LocalPhotoAsset {
   height: number;
   alt: string;
   objectPosition?: string;
-  source: "library-057" | "stand-in";
+  source: "library-057" | "stand-in" | "user-provided";
   subject: string;
 }
 
@@ -71,6 +71,16 @@ export const PHOTOS: Record<string, LocalPhotoAsset> = {
     objectPosition: "58% 45%",
     source: "library-057",
     subject: "editorial-content",
+  },
+  videoProduction: {
+    src: "/images/content-social-video-production.png",
+    srcSet: "/images/content-social-video-production.png 1365w",
+    width: 1365,
+    height: 768,
+    alt: "Video creator workspace with a laptop editor, storyboard, camera, and phone preview",
+    objectPosition: "50% 50%",
+    source: "user-provided",
+    subject: "content-social",
   },
   sunlitLamp: {
     src: "/images/photo-d88.webp",
@@ -251,7 +261,7 @@ export const SERVICE_PHOTOS: Record<ServiceSlug, LocalPhotoAsset> = {
   "website-design": PHOTOS.studioNotebook,
   "product-design": PHOTOS.darkLightTunnel,
   branding: PHOTOS.paperEdgesDark,
-  "ai-content": PHOTOS.coffeePourWarm,
+  "ai-content": PHOTOS.videoProduction,
 };
 
 const SERVICE_GALLERY_PHOTOS: Record<ServiceSlug, LocalPhotoAsset[]> = {

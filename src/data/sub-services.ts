@@ -513,7 +513,7 @@ export const SUB_SERVICES: SubServicePageData[] = [
       "Standalone UX audit PDFs or native iOS/Android backend engineering.",
     proofLabel: "Proof: ClickPick (Campus Print App) & VigorX (Fitness Habit App)",
     timeline: "4–6 weeks",
-    photo: PROJECT_PHOTOS["sola-pilates-club"],
+    photo: PHOTOS.mobileAppTerraViva,
     highlights: [
       {
         title: "End-to-end user flows & wireframes",

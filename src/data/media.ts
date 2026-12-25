@@ -192,6 +192,16 @@ export const PHOTOS: Record<string, LocalPhotoAsset> = {
     source: "user-provided",
     subject: "web-app-dashboard-design",
   },
+  mobileAppTerraViva: {
+    src: "/images/mobile-app-terraviva-user-flows.png",
+    srcSet: "/images/mobile-app-terraviva-user-flows.png 1150w",
+    width: 1150,
+    height: 768,
+    alt: "TerraViva mobile app prototype with user flows and app screens shown on laptop and phone",
+    objectPosition: "50% 50%",
+    source: "user-provided",
+    subject: "mobile-app-design",
+  },
   sunlitLamp: {
     src: "/images/photo-d88.webp",
     srcSet: "/images/photo-d88-500.webp 500w, /images/photo-d88-960.webp 960w, /images/photo-d88.webp 1280w",

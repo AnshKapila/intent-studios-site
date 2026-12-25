@@ -302,6 +302,16 @@ export const PHOTOS: Record<string, LocalPhotoAsset> = {
     source: "user-provided",
     subject: "product-design",
   },
+  brandingOverview: {
+    src: "/images/branding-overview-brand-boards.png",
+    srcSet: "/images/branding-overview-brand-boards.png 1475w",
+    width: 1475,
+    height: 768,
+    alt: "Furrytail pet-care identity board and Sulipsa Chowdhury personal brand system displayed together",
+    objectPosition: "50% 50%",
+    source: "user-provided",
+    subject: "branding",
+  },
   sunlitLamp: {
     src: "/images/photo-d88.webp",
     srcSet: "/images/photo-d88-500.webp 500w, /images/photo-d88-960.webp 960w, /images/photo-d88.webp 1280w",

@@ -405,7 +405,7 @@ export const SERVICE_PAGE_CONFIGS: Record<ServiceSlug, ServicePageConfig> = {
   branding: {
     slug: "branding",
     galleryLayout: "brand",
-    heroPhoto: PHOTOS.paperEdgesDark,
+    heroPhoto: PHOTOS.brandingOverview,
     heroCaption: "Unmistakable visual worlds built to outlast category noise",
     heroBadge: "Identity · Packaging · Print · Pitch Decks",
     frictionLine: "15-minute call directly with Ansh — align on positioning before touching a logo.",

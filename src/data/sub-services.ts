@@ -901,7 +901,7 @@ export const SUB_SERVICES: SubServicePageData[] = [
       "Paid ad account management, Meta/Google media buying, or performance marketing retainers.",
     proofLabel: "Sample reels & brand commercial concepts available on request",
     timeline: "1–2 weeks",
-    photo: PROJECT_PHOTOS["velour-roast"],
+    photo: PHOTOS.videoProduction,
     highlights: [
       {
         title: "Multi-hook creative volume",

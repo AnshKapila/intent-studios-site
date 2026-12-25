@@ -59,7 +59,7 @@ export const SERVICE_PAGE_CONFIGS: Record<ServiceSlug, ServicePageConfig> = {
   "website-design": {
     slug: "website-design",
     galleryLayout: "website",
-    heroPhoto: PHOTOS.studioNotebook,
+    heroPhoto: PHOTOS.websiteDesignOverview,
     heroCaption: "Conversion architecture, custom UI & production code",
     heroBadge: "Next.js · Shopify · Technical SEO",
     frictionLine: "15-minute call directly with Ansh — honest fit check, zero pitch decks.",

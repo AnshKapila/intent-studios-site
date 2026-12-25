@@ -282,6 +282,16 @@ export const PHOTOS: Record<string, LocalPhotoAsset> = {
     source: "user-provided",
     subject: "website-maintenance",
   },
+  websiteDesignOverview: {
+    src: "/images/website-design-overview-portfolios.png",
+    srcSet: "/images/website-design-overview-portfolios.png 1475w",
+    width: 1475,
+    height: 768,
+    alt: "Website portfolio concepts for a housewares catalog, local fitness site, and sustainability landing page displayed across devices",
+    objectPosition: "50% 50%",
+    source: "user-provided",
+    subject: "website-design",
+  },
   sunlitLamp: {
     src: "/images/photo-d88.webp",
     srcSet: "/images/photo-d88-500.webp 500w, /images/photo-d88-960.webp 960w, /images/photo-d88.webp 1280w",

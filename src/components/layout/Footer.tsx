@@ -165,7 +165,6 @@ export function Footer() {
         <div className="flex flex-col gap-3 border-t border-[#111111]/10 dark:border-white/10 py-6 text-[13px] text-[#52504C] dark:text-[#A0A0A0] sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             <span>© {new Date().getFullYear()} Intent Studios.</span>
-            <span className="text-[#7C756D] dark:text-[#737373]">Photographs via Wikimedia Commons (temporary stand-ins).</span>
           </div>
           <div className="flex items-center gap-6">
             <Link href="/privacy/" className="hover:text-[#111111] dark:hover:text-[#F5F5F5] transition-colors duration-150">

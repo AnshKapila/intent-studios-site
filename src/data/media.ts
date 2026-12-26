@@ -72,6 +72,16 @@ export const PHOTOS: Record<string, LocalPhotoAsset> = {
     source: "user-provided",
     subject: "product-design",
   },
+  furrytailSulipsaSculpturalPlinths: {
+    src: "/images/furrytail-sulipsa-sculptural-plinths.png",
+    srcSet: "/images/furrytail-sulipsa-sculptural-plinths.png 1374w",
+    width: 1374,
+    height: 1145,
+    alt: "Furrytail pet-care packaging and Sulipsa personal brand identity displayed on sculptural plinths",
+    objectPosition: "50% 50%",
+    source: "user-provided",
+    subject: "branding",
+  },
   paperEdgesDark: {
     src: "/images/photo-c826.webp",
     srcSet: "/images/photo-c826-500.webp 500w, /images/photo-c826-960.webp 960w, /images/photo-c826.webp 1280w",
@@ -510,7 +520,7 @@ export const PROJECT_PHOTOS: Record<string, LocalPhotoAsset> = {
 export const SERVICE_PHOTOS: Record<ServiceSlug, LocalPhotoAsset> = {
   "website-design": PHOTOS.digitalCraftOnCharcoal,
   "product-design": PHOTOS.fitnessAppProductDesignStudy,
-  branding: PHOTOS.paperEdgesDark,
+  branding: PHOTOS.furrytailSulipsaSculpturalPlinths,
   "ai-content": PHOTOS.videoProduction,
 };
 

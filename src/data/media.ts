@@ -52,6 +52,16 @@ export const PHOTOS: Record<string, LocalPhotoAsset> = {
     source: "library-057",
     subject: "website-strategy",
   },
+  digitalCraftOnCharcoal: {
+    src: "/images/digital-craft-on-charcoal.png",
+    srcSet: "/images/digital-craft-on-charcoal.png 1374w",
+    width: 1374,
+    height: 1145,
+    alt: "Laptop and smartphone displaying crafted website designs on a charcoal desk",
+    objectPosition: "50% 50%",
+    source: "stand-in",
+    subject: "website-design",
+  },
   paperEdgesDark: {
     src: "/images/photo-c826.webp",
     srcSet: "/images/photo-c826-500.webp 500w, /images/photo-c826-960.webp 960w, /images/photo-c826.webp 1280w",
@@ -119,7 +129,7 @@ export const PROJECT_PHOTOS: Record<string, LocalPhotoAsset> = {
 };
 
 export const SERVICE_PHOTOS: Record<ServiceSlug, LocalPhotoAsset> = {
-  "website-design": PHOTOS.studioNotebook,
+    "website-design": PHOTOS.digitalCraftOnCharcoal,
   "product-design": PHOTOS.darkLightTunnel,
   "brand-identity": PHOTOS.paperEdgesDark,
   "content-social": PHOTOS.coffeePourWarm,

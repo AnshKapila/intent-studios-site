@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default function WorkPage() {
-  const heroPhoto = PHOTOS.studioNotebook;
+  const heroPhoto = PHOTOS.curatedDesignPortfolioGallery;
 
   return (
     <>

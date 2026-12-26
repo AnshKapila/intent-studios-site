@@ -152,6 +152,16 @@ export const PHOTOS: Record<string, LocalPhotoAsset> = {
     source: "user-provided",
     subject: "digital-design",
   },
+  curatedDesignPortfolioGallery: {
+    src: "/images/curated-design-portfolio-gallery.png",
+    srcSet: "/images/curated-design-portfolio-gallery.png 1586w",
+    width: 1586,
+    height: 992,
+    alt: "Curated design portfolio gallery featuring website, product, and brand work displayed on sculptural plinths",
+    objectPosition: "50% 50%",
+    source: "user-provided",
+    subject: "work-portfolio",
+  },
   paperEdgesDark: {
     src: "/images/photo-c826.webp",
     srcSet: "/images/photo-c826-500.webp 500w, /images/photo-c826-960.webp 960w, /images/photo-c826.webp 1280w",

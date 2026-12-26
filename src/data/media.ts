@@ -62,6 +62,16 @@ export const PHOTOS: Record<string, LocalPhotoAsset> = {
     source: "user-provided",
     subject: "website-design",
   },
+  fitnessAppProductDesignStudy: {
+    src: "/images/fitness-app-product-design-study.png",
+    srcSet: "/images/fitness-app-product-design-study.png 1374w",
+    width: 1374,
+    height: 1145,
+    alt: "Fitness app product design study displayed across a tablet and smartphones beside wireframes",
+    objectPosition: "50% 50%",
+    source: "user-provided",
+    subject: "product-design",
+  },
   paperEdgesDark: {
     src: "/images/photo-c826.webp",
     srcSet: "/images/photo-c826-500.webp 500w, /images/photo-c826-960.webp 960w, /images/photo-c826.webp 1280w",
@@ -499,7 +509,7 @@ export const PROJECT_PHOTOS: Record<string, LocalPhotoAsset> = {
 
 export const SERVICE_PHOTOS: Record<ServiceSlug, LocalPhotoAsset> = {
   "website-design": PHOTOS.digitalCraftOnCharcoal,
-  "product-design": PHOTOS.darkLightTunnel,
+  "product-design": PHOTOS.fitnessAppProductDesignStudy,
   branding: PHOTOS.paperEdgesDark,
   "ai-content": PHOTOS.videoProduction,
 };

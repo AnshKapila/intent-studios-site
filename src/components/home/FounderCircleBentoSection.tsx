@@ -34,9 +34,9 @@ const RESOURCES = [
 ] as const;
 
 const REFERENCE_PHOTOS = [
-  PHOTOS.stackedBooks,
-  PHOTOS.darkLightTunnel,
-  PHOTOS.sunlitLamp,
+  PHOTOS.burntOrangeBrandIdentityStudy,
+  PHOTOS.geometricPaperAcrylicShadow,
+  PHOTOS.minimalistLaptopUiWireframe,
 ] as const;
 
 const COMMUNITY_FORMATS = [

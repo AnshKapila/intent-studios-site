@@ -26,7 +26,7 @@ const AUDIENCE_TABS: AudienceTab[] = [
       "Independent advisors, coaches, and specialists who need visitors to instantly grasp what they consult in, trust their authority, and know exactly how to connect or book a call.",
     focusValue: "Authority branding & client connection clarity",
     timeline: "2 – 4 weeks",
-    photo: PHOTOS.stackedBooks,
+    photo: PHOTOS.confidentStrategyAdvisorVideoCall,
   },
   {
     index: "2",
@@ -36,7 +36,7 @@ const AUDIENCE_TABS: AudienceTab[] = [
       "Consumer product founders tired of looking like every other ad in the feed. We pair distinct brand worlds and art-directed AI visuals with high-converting storefronts built for mobile checkout.",
     focusValue: "Storefront UX, identity & campaign visuals",
     timeline: "4 – 6 weeks",
-    photo: PHOTOS.cosmeticBottle,
+    photo: PHOTOS.founderCuratingPremiumSkincare,
   },
   {
     index: "3",
@@ -46,7 +46,7 @@ const AUDIENCE_TABS: AudienceTab[] = [
       "Early-stage and Series A teams that need senior product UI, design systems, and clear positioning sites shipped at startup speed — without slow agency overhead or handoff drift.",
     focusValue: "Product UI/UX, design systems & launch sites",
     timeline: "4 – 6 weeks",
-    photo: PHOTOS.darkLightTunnel,
+    photo: PHOTOS.foundersRefiningSaasDashboard,
   },
   {
     index: "4",
@@ -56,7 +56,7 @@ const AUDIENCE_TABS: AudienceTab[] = [
       "Consultancies, studios, and advisory practices that win clients offline through reputation but lose warm leads online to outdated websites that undersell their actual caliber.",
     focusValue: "Trust architecture & discovery call funnels",
     timeline: "3 – 4 weeks",
-    photo: PHOTOS.studioNotebook,
+    photo: PHOTOS.architecturalPortfolioConsultation,
   },
 ];
 

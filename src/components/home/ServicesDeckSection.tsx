@@ -85,11 +85,6 @@ function StickyServiceCard({
 
   const scale = useTransform(stackProgress, [start, end], [1, isLast ? 1 : 0.74]);
   const rotateX = useTransform(stackProgress, [start, end], [0, isLast ? 0 : 48]);
-  const opacity = useTransform(
-    stackProgress,
-    [start, start + (end - start) * 0.75, end],
-    [1, 1, isLast ? 1 : 0.45]
-  );
 
   return (
     <div
@@ -108,12 +103,11 @@ function StickyServiceCard({
                 transformPerspective: 2000,
                 scale,
                 rotateX,
-                opacity,
                 transformOrigin: "center top",
               }
         }
         className={cn(
-          "w-full overflow-hidden rounded-[16px] border border-white/[0.12] bg-[#181817]/92 backdrop-blur-2xl p-4 sm:p-5 will-change-transform lg:h-[min(510px,calc(100svh-124px))] lg:min-h-[430px] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_28px_70px_-24px_rgba(0,0,0,0.7)] transition-[border-color] duration-200 hover:border-white/22",
+          "w-full overflow-hidden rounded-[16px] border border-white/[0.12] bg-[#181817] p-4 sm:p-5 will-change-transform lg:h-[min(510px,calc(100svh-124px))] lg:min-h-[430px] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_28px_70px_-24px_rgba(0,0,0,0.7)] transition-[border-color] duration-200 hover:border-white/22",
           isHighlighted ? "ring-1 ring-[#F24E1E]/70" : ""
         )}
       >
